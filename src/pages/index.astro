@@ -1,0 +1,136 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPublishedArticles } from "../lib/site";
+
+const base = import.meta.env.BASE_URL;
+const articles = await getPublishedArticles();
+
+const volumes = [
+  {
+    id: "cognition",
+    number: "01",
+    title: "认知",
+    total: 6,
+    description: "先分清工具边界，再决定从哪里开始。",
+    placeholder: "Power BI 和 Excel 到底差在哪",
+  },
+  {
+    id: "cleaning",
+    number: "02",
+    title: "清洗",
+    total: 10,
+    description: "把一行一条记录的前提重新建立起来。",
+    placeholder: "合并单元格、日期类型与缺失值",
+  },
+  {
+    id: "modeling",
+    number: "03",
+    title: "建模",
+    total: 10,
+    description: "让表之间的关系和计算口径稳定下来。",
+    placeholder: "关系、度量值与口径",
+  },
+  {
+    id: "visualization",
+    number: "04",
+    title: "可视化",
+    total: 8,
+    description: "先回答问题，再选择图表和排版。",
+    placeholder: "从问题选择图表",
+  },
+  {
+    id: "delivery",
+    number: "05",
+    title: "落地",
+    total: 6,
+    description: "从一次分析，走向可以重复交付的报表。",
+    placeholder: "刷新、发布与交付",
+  },
+];
+
+const volumesWithArticles = volumes.map((volume) => ({
+  ...volume,
+  articles: articles.filter((article) => article.data.category === volume.title),
+}));
+
+const publishedTotal = volumesWithArticles.reduce(
+  (total, volume) => total + volume.articles.length,
+  0,
+);
+const plannedTotal = volumes.reduce((total, volume) => total + volume.total, 0);
+const displayTitle = (title: string) => title.replace(/^\d+\s+/, "");
+---
+
+<BaseLayout
+  title="Power BI 零基础教程 | 从清洗到建模"
+  description="一份冷静、克制的 Power BI 中文入门教程。先处理脏数据，再建立可复用的模型。"
+>
+  <div class="home-main page-shell">
+    <section class="hero" aria-labelledby="home-title">
+      <p class="eyebrow">Power BI / Field notes</p>
+      <h1 id="home-title">把脏数据，变成可复用的模型。</h1>
+      <p class="hero__copy">
+        从合并单元格、日期类型这些最常见的坑开始，沿着认知、清洗、建模、可视化和落地五辑，把一次次表格处理沉淀成可复用、可复核的数据分析流程。每篇标出字段、坑与难度，先看成本，再开始处理。
+      </p>
+      <div class="hero__meta" aria-label="教程概况">
+        <span>5 个分析阶段</span>
+        <span>{String(publishedTotal).padStart(2, "0")} 篇数据集笔记</span>
+        <span>{publishedTotal} / {plannedTotal} 已发布</span>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog__head">
+        <h2 class="catalog__title" id="catalog-title">分析目录</h2>
+        <span class="catalog__count">按学习顺序排列</span>
+      </div>
+      {
+        volumesWithArticles.map((volume) => (
+          <section class="volume" id={volume.id} aria-labelledby={`${volume.id}-title`}>
+            <div class="volume__label">
+              <span class="volume__number">{volume.number}</span>
+              <h2 id={`${volume.id}-title`}>{volume.title}</h2>
+              <span
+                class:list={[
+                  "volume__progress",
+                  volume.articles.length === 0 && "volume__progress--pending",
+                ]}
+                aria-label={`${volume.title}进度`}
+              >
+                {volume.articles.length > 0
+                  ? `${volume.articles.length}/${volume.total}`
+                  : "待更新"}
+              </span>
+            </div>
+            <p class="volume__description">{volume.description}</p>
+            <ul class="lesson-list">
+              {
+                volume.articles.length > 0 ? (
+                  volume.articles.map((article) => (
+                    <li>
+                      <a class="lesson" href={`${base}${article.data.slug}/`}>
+                        <span class="lesson__order">
+                          {String(article.data.order).padStart(2, "0")}
+                        </span>
+                        <span class="lesson__title">{displayTitle(article.data.title)}</span>
+                        <span class="lesson__status">阅读 →</span>
+                      </a>
+                    </li>
+                  ))
+                ) : (
+                  <li>
+                    <span class="lesson lesson--pending">
+                      <span class="lesson__order">—</span>
+                      <span class="lesson__title">{volume.placeholder}</span>
+                      <span class="lesson__status">待更新</span>
+                    </span>
+                  </li>
+                )
+              }
+            </ul>
+          </section>
+        ))
+      }
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="页面不存在 | Power BI 零基础教程"
+  description="这个地址不在当前教程目录里。"
+  noindex
+>
+  <div class="not-found-main page-shell">
+    <section class="not-found-card" aria-labelledby="not-found-title">
+      <p class="eyebrow">HTTP / 404</p>
+      <h1 id="not-found-title">这条记录不在数据集中。</h1>
+      <p>可能是链接写错了，或这篇内容还没有接入。当前可读的三篇笔记都在教程目录里。</p>
+      <a class="button" href={base}>回到教程目录</a>
+    </section>
+  </div>
+</BaseLayout>

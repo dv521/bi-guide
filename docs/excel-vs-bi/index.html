@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Excel 存结果，Power BI 存步骤"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/excel-vs-bi/"><meta property="og:title" content="01 Power BI 和 Excel 到底差在哪 | Power BI 零基础教程"><meta property="og:description" content="Excel 存结果，Power BI 存步骤"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/excel-vs-bi/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="认知"><meta property="article:modified_time" content="2026-12-06T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>01 Power BI 和 Excel 到底差在哪 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.KDQebmpN.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>01 Power BI 和 Excel 到底差在哪</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 入门 · 更新 2026.12.06</span></p><p class="article-header__summary">Excel 存结果，Power BI 存步骤</p><div class="article-meta"><span>第 01 讲</span><span>认知</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#差在三件事" data-toc-link="差在三件事">差在三件事</a><a class="toc__link" href="#正确做法三步" data-toc-link="正确做法三步">正确做法（三步）</a><a class="toc__link" href="#最常见的错误" data-toc-link="最常见的错误">最常见的错误</a><a class="toc__link" href="#一个必须先说的限制" data-toc-link="一个必须先说的限制">一个必须先说的限制</a><a class="toc__link" href="#总结" data-toc-link="总结">总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>不是图表更好看。是「刷新一次，全变」。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>多数人第一次打开 Power BI，拖两个图出来，会觉得：这不就是 Excel 图表吗，还更难用。</p>
+<p>三个月后又默默回去用 Excel。</p>
+<p>问题不在工具，在<strong>你把 Power BI 当成了画图工具</strong>。它不是。</p>
+<h2 id="差在三件事">差在三件事</h2>
+<p><strong>一、它记得你的处理过程</strong></p>
+<p>Excel 里你把一列拆成两列，是「做过一次」；下个月新数据来了，你要再做一次。</p>
+<p>Power BI 里你拆列，是「记下了一条规则」；新数据进来，点一下刷新，它按同一条规则再跑一遍。</p>
+<p>这是本质区别：<strong>Excel 存结果，Power BI 存步骤。</strong></p>
+<p><strong>二、它能同时理解多张表</strong></p>
+<p>Excel 里两张表要对起来，靠 VLOOKUP 一行行匹配；表一大就卡死，而且改一次公式全表重算。</p>
+<p>Power BI 里你先告诉它「这两张表靠订单号关联」，之后所有图自动按关系汇总。这是数据模型，不是公式。</p>
+<p><strong>三、图和数是分开的</strong></p>
+<p>Excel 的图是「图着某一区域的数据」，区域一变图就散。</p>
+<p>Power BI 的图是「图着一个度量值」，比如「销售额 = SUM(订单[金额])」。你放什么切片器，它就算什么条件下的销售额。</p>
+<h2 id="正确做法三步">正确做法（三步）</h2>
+<ol>
+<li><strong>想清楚一行是什么</strong>——一行是一个人、一天，还是一笔订单。想不清就先别导。</li>
+<li><strong>在 Power Query 里把表洗干净</strong>——列名、类型、空行、合并单元格。</li>
+<li><strong>建关系，再写度量值</strong>——先有关系，再有图；顺序反了，后面全是补丁。</li>
+</ol>
+<h2 id="最常见的错误">最常见的错误</h2>
+<blockquote>
+<p>一边导入数据，一边就开始拖图。</p>
+</blockquote>
+<p>拖出来的图看着像对的，其实口径已经错了——因为数据还没洗，关系还没建。</p>
+<p><strong>图错不难发现，数错最难发现。</strong></p>
+<h2 id="一个必须先说的限制">一个必须先说的限制</h2>
+<p>Power BI Desktop <strong>只有 Windows 版</strong>。Mac 上没有官方桌面版，只能用虚拟机、或者用云端服务。</p>
+<p>这不是小事。你要是 Mac 用户，先解决环境，再谈学习——否则第一天就卡住。</p>
+<h2 id="总结">总结</h2>
+<p>Excel 是把数据做成表，Power BI 是把数据做成<strong>可重复的模型</strong>。</p>
+<p>前者解决「这一次怎么算出来」，后者解决「下次数据变了怎么办」。</p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 1 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><span class="article-nav__item article-nav__item--empty"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">已经是第一篇</span></span><a class="article-nav__item article-nav__item--next" href="/bi-guide/merged-cells/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">合并单元格，是数据处理的毒</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

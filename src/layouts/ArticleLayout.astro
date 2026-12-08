@@ -1,0 +1,63 @@
+---
+import { render } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import BaseLayout from "./BaseLayout.astro";
+import ArticleToc from "../components/ArticleToc.astro";
+import ArticleNav from "../components/ArticleNav.astro";
+import CourseCard from "../components/CourseCard.astro";
+import { getPublishedArticles } from "../lib/site";
+
+interface Props {
+  article: CollectionEntry<"articles">;
+}
+
+const { article } = Astro.props;
+const { Content, headings } = await render(article);
+const base = import.meta.env.BASE_URL;
+const articles = await getPublishedArticles();
+const articleIndex = articles.findIndex((entry) => entry.id === article.id);
+const previous = articleIndex > 0 ? articles[articleIndex - 1] : undefined;
+const next =
+  articleIndex >= 0 && articleIndex < articles.length - 1
+    ? articles[articleIndex + 1]
+    : undefined;
+const updated = new Intl.DateTimeFormat("zh-CN", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+})
+  .format(new Date(`${article.data.updated}T00:00:00+08:00`))
+  .replaceAll("/", ".");
+---
+
+<BaseLayout
+  title={`${article.data.title} | Power BI 零基础教程`}
+  description={article.data.summary}
+  ogType="article"
+  articleSection={article.data.category}
+  modifiedTime={`${article.data.updated}T00:00:00+08:00`}
+>
+  <div class="article-main page-shell">
+    <article class="article-shell">
+      <a class="breadcrumb" href={base}>← 全部教程</a>
+      <header class="article-header">
+        <h1>{article.data.title}</h1>
+        <p class="dataset-meta" aria-label="数据集信息">
+          <span class="dataset-meta__label">数据集信息</span>
+          <span>字段 {article.data.fields} · 坑 {article.data.pitfalls} · 难度 {article.data.level} · 更新 {updated}</span>
+        </p>
+        <p class="article-header__summary">{article.data.summary}</p>
+        <div class="article-meta">
+          <span>第 {String(article.data.order).padStart(2, "0")} 讲</span>
+          <span>{article.data.category}</span>
+        </div>
+      </header>
+      <ArticleToc headings={headings} />
+      <div class="prose">
+        <Content />
+      </div>
+      <ArticleNav previous={previous} next={next} />
+      <CourseCard />
+    </article>
+  </div>
+</BaseLayout>

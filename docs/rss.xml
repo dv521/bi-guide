@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Power BI 零基础教程</title>
+    <link>https://dv521.github.io/bi-guide/</link>
+    <description>一份冷静、克制的 Power BI 中文数据分析入门教程。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 05 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <item>
+      <title>05 日期变成文本，最坑的一步</title>
+      <link>https://dv521.github.io/bi-guide/date-as-text/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/date-as-text/</guid>
+      <description>2024/1/1 和 45292 是同一个日期</description>
+      <category>清洗</category>
+      <pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>04 合并单元格，是数据处理的毒</title>
+      <link>https://dv521.github.io/bi-guide/merged-cells/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/merged-cells/</guid>
+      <description>一行本该是一条记录，合并之后这个前提就没了</description>
+      <category>清洗</category>
+      <pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>01 Power BI 和 Excel 到底差在哪</title>
+      <link>https://dv521.github.io/bi-guide/excel-vs-bi/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/excel-vs-bi/</guid>
+      <description>Excel 存结果，Power BI 存步骤</description>
+      <category>认知</category>
+      <pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

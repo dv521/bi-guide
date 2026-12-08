@@ -1,0 +1,74 @@
+---
+interface Heading {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const items = headings.filter((heading) => heading.depth === 2);
+---
+
+<nav class="toc" aria-label="文章目录">
+  <div class="toc__inner">
+    <span class="toc__label">本篇目录</span>
+    <div class="toc__list">
+      {
+        items.map((heading) => (
+          <a class="toc__link" href={`#${heading.slug}`} data-toc-link={heading.slug}>
+            {heading.text}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</nav>
+
+<script>
+  const links = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-toc-link]"),
+  );
+  const sections = links
+    .map((link) => document.getElementById(link.dataset.tocLink ?? ""))
+    .filter((section): section is HTMLElement => Boolean(section));
+
+  function setActive(id: string) {
+    for (const link of links) {
+      const isActive = link.dataset.tocLink === id;
+      link.classList.toggle("is-active", isActive);
+      if (isActive) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  function updateActiveSection() {
+    let activeId = sections[0]?.id;
+
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= 136) activeId = section.id;
+      else break;
+    }
+
+    if (activeId) setActive(activeId);
+  }
+
+  let scheduled = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scheduled) return;
+      scheduled = true;
+      requestAnimationFrame(() => {
+        updateActiveSection();
+        scheduled = false;
+      });
+    },
+    { passive: true },
+  );
+
+  updateActiveSection();
+</script>

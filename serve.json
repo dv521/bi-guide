@@ -1,0 +1,32 @@
+{
+  "rewrites": [
+    {
+      "source": "/bi-guide",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bi-guide/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/bi-guide/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/bi-guide/about/",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/bi-guide/merged-cells",
+      "destination": "/merged-cells/index.html"
+    },
+    {
+      "source": "/bi-guide/merged-cells/",
+      "destination": "/merged-cells/index.html"
+    },
+    {
+      "source": "/bi-guide/_astro/:file",
+      "destination": "/_astro/:file"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  previous?: CollectionEntry<"articles">;
+  next?: CollectionEntry<"articles">;
+}
+
+const { previous, next } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const hrefFor = (slug: string) => `${base}${slug}/`;
+const titleFor = (title: string) => title.replace(/^\d+\s+/, "");
+---
+
+<nav class="article-nav" aria-label="文章翻页">
+  {
+    previous ? (
+      <a class="article-nav__item" href={hrefFor(previous.data.slug)}>
+        <span class="article-nav__eyebrow">← 上一篇</span>
+        <span class="article-nav__title">{titleFor(previous.data.title)}</span>
+      </a>
+    ) : (
+      <span class="article-nav__item article-nav__item--empty">
+        <span class="article-nav__eyebrow">← 上一篇</span>
+        <span class="article-nav__title">已经是第一篇</span>
+      </span>
+    )
+  }
+  {
+    next ? (
+      <a class="article-nav__item article-nav__item--next" href={hrefFor(next.data.slug)}>
+        <span class="article-nav__eyebrow">下一篇 →</span>
+        <span class="article-nav__title">{titleFor(next.data.title)}</span>
+      </a>
+    ) : (
+      <span class="article-nav__item article-nav__item--empty article-nav__item--next">
+        <span class="article-nav__eyebrow">下一篇 →</span>
+        <span class="article-nav__title">已经是最后一篇</span>
+      </span>
+    )
+  }
+</nav>

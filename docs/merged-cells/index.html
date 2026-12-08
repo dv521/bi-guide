@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="一行本该是一条记录，合并之后这个前提就没了"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/merged-cells/"><meta property="og:title" content="04 合并单元格，是数据处理的毒 | Power BI 零基础教程"><meta property="og:description" content="一行本该是一条记录，合并之后这个前提就没了"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/merged-cells/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="清洗"><meta property="article:modified_time" content="2026-12-06T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>04 合并单元格，是数据处理的毒 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.KDQebmpN.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>04 合并单元格，是数据处理的毒</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 5 · 坑 3 · 难度 入门 · 更新 2026.12.06</span></p><p class="article-header__summary">一行本该是一条记录，合并之后这个前提就没了</p><div class="article-meta"><span>第 04 讲</span><span>清洗</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#为什么它是毒" data-toc-link="为什么它是毒">为什么它是毒</a><a class="toc__link" href="#正确做法三步" data-toc-link="正确做法三步">正确做法（三步）</a><a class="toc__link" href="#最常见的错误" data-toc-link="最常见的错误">最常见的错误</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>一行本该是一条记录。合并之后，这个前提就没了。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>一张期末成绩表，看着整整齐齐：班级那一列把「初一」合并了六行，姓名、语文、数学、英语逐行填。</p>
+<p>打印出来没问题，这份表<strong>无法用来算任何数</strong>。</p>
+<h2 id="为什么它是毒">为什么它是毒</h2>
+<p>数据处理里，一切汇总都基于一个假设：<strong>一行 = 一条记录</strong>。</p>
+<ul>
+<li>一行是一个人、一天、一笔订单、一次考试</li>
+<li>每一列是一个字段，每个格子只装一个值</li>
+</ul>
+<p>合并单元格打破了这个假设：它让「一个格子」跨越了多行，于是：</p>
+<ul>
+<li>筛选「初一」时，只有第一行被选中，其余五行被当成空值</li>
+<li>排序以后，合并区域错位，班级和人对不上</li>
+<li>做透视表，空值行全被丢进「空白」类目</li>
+<li>导入 Power BI，关系建不起来，因为键值缺了一半</li>
+</ul>
+<p><strong>它不是不好看，是数据结构被破坏了。</strong></p>
+<h2 id="正确做法三步">正确做法（三步）</h2>
+<ol>
+<li><strong>先取消合并</strong>——Excel 里选中区域，「取消合并单元格」</li>
+<li><strong>向下填充</strong>——把空出来的格子补上上一行的值（Power Query 里是「填充 → 向下」）</li>
+<li><strong>再导入</strong>——洗完再进模型，别把脏数据带进 Power Query 之后</li>
+</ol>
+<p>第 2 步最容易被跳过。取消合并只是把格子拆开，值还在第一行，下面的还是空。</p>
+<h2 id="最常见的错误">最常见的错误</h2>
+<blockquote>
+<p>在合并的原始表上直接做透视表，看到总数没错，就以为没问题。</p>
+</blockquote>
+<p>总数往往是对的，因为金额都填了；错的是<strong>分类汇总</strong>——按班级、按月份、按门店拆开看时，一半数据落到「空白」里。</p>
+<p>你交上去的报表，总数对、结构错，最难查。</p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>给人看的表可以合并，给机器算的表不能。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 4 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/excel-vs-bi/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">Power BI 和 Excel 到底差在哪</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/date-as-text/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">日期变成文本，最坑的一步</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>
