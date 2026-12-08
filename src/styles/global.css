@@ -944,10 +944,19 @@ a.article-nav__item:hover {
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
-/* 375px 下导航会被挤掉，先只留图形；≥430px 再显示品牌名 */
-@media (max-width: 429px) {
-  .site-logo__text { display: none; }
-  .site-logo { padding-left: 6px; }
+/* 手机上改成两行：第一行 品牌 + 右上角 Logo，第二行导航，谁都不挤 */
+@media (max-width: 559px) {
+  .site-header__inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "brand logo" "nav nav";
+    gap: 4px 10px;
+    padding-block: 9px;
+  }
+  .brand { grid-area: brand; }
+  .site-logo { grid-area: logo; margin-left: 0; padding-left: 0; }
+  .primary-nav { grid-area: nav; justify-content: flex-start; }
+  .nav-pill { padding: 5px 10px; font-size: 13px; }
 }
 @media (min-width: 640px) {
   .site-logo img { width: 27px; height: 27px; }
