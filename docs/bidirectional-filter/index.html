@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="箭头能指两个方向，不代表应该这样"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/bidirectional-filter/"><meta property="og:title" content="15 双向筛选看着好用，其实是隐患 | Power BI 零基础教程"><meta property="og:description" content="箭头能指两个方向，不代表应该这样"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/bidirectional-filter/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="建模"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>15 双向筛选看着好用，其实是隐患 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>15 双向筛选看着好用，其实是隐患</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 进阶 · 更新 2026.12.08</span></p><p class="article-header__summary">箭头能指两个方向，不代表应该这样</p><div class="article-meta"><span>第 15 讲</span><span>建模</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#单向是什么意思" data-toc-link="单向是什么意思">单向是什么意思</a><a class="toc__link" href="#什么时候真的需要双向" data-toc-link="什么时候真的需要双向">什么时候真的需要双向</a><a class="toc__link" href="#三个真实代价" data-toc-link="三个真实代价">三个真实代价</a><a class="toc__link" href="#正确做法三步" data-toc-link="正确做法三步">正确做法（三步）</a><a class="toc__link" href="#最常见的错误" data-toc-link="最常见的错误">最常见的错误</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>箭头能指两个方向，不代表应该这样。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>两张表建了关系，按 A 表的字段汇总 B 表，怎么也算不出来。</p>
+<p>上网一查，有人说「把关系改成双向」——一改，数字出现了。</p>
+<p>于是以后凡是算不出来，就改成双向。</p>
+<p>半年后，模型里十几条双向关系，一个度量值算出来偏大 30%，查了两天，最后发现是形成了循环。</p>
+<h2 id="单向是什么意思">单向是什么意思</h2>
+<p>默认的关系是<strong>单向筛选</strong>：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>客户表（一） ──1──→──*── 订单表（多）</span></span></code></pre>
+<p>筛选从「一」端流向「多」端：在图上选「华东」→ 订单表只留下华东客户的订单。</p>
+<p>反过来<strong>不流</strong>：在订单表上筛某笔订单，客户表不会跟着被筛。</p>
+<p>这个默认是对的——<strong>维度（客户、商品、日期）是拿来筛的，事实（订单）是被筛的</strong>。</p>
+<h2 id="什么时候真的需要双向">什么时候真的需要双向</h2>
+<p>只有一种典型情况：<strong>两张事实表共用一个维度，你要用其中一张去筛另一张。</strong></p>
+<p>例如：</p>
+<ul>
+<li>促销表（哪些商品参加了活动）</li>
+<li>销售表（实际卖了什么）</li>
+</ul>
+<p>想看「参加活动的商品卖得怎么样」——活动商品清单要能筛销售表。</p>
+<p>做法有两个：</p>
+<p><strong>推荐：用维表搭桥</strong></p>
+<p>把「商品」做成独立维表，促销表和销售表都连到商品维表，关系都是单向。筛选自然流过去，不用双向。</p>
+<p><strong>次选：对单条关系开双向</strong></p>
+<p>只在那一条关系上开，其他别动。开的时候想清楚：从「多」端筛「一」端，会不会同时筛到别的表？</p>
+<h2 id="三个真实代价">三个真实代价</h2>
+<p><strong>一、结果会放大</strong></p>
+<p>一个客户有多张订单，双向筛选后，客户表被订单筛，客户表再去筛别的表——一笔订单可能把客户维度「打散」，同一笔金额被算多次。</p>
+<p><strong>二、可能形成循环</strong></p>
+<p>A→B→C→A，Power BI 会报「存在循环依赖」，必须找一条断开。</p>
+<p><strong>三、性能变差</strong></p>
+<p>双向关系会让查询计划复杂化，大表上能明显感觉到慢。</p>
+<h2 id="正确做法三步">正确做法（三步）</h2>
+<ol>
+<li><strong>默认保持单向</strong>，先确认「一」端是唯一的、键没有重复</li>
+<li><strong>算不出来先查关系</strong>：是没建、类型不一致，还是缺了桥接表——九成问题在这三处</li>
+<li><strong>确实需要反向筛选时，用维表搭桥</strong>；实在要开双向，只开一条，并核对总数前后是否一致</li>
+</ol>
+<h2 id="最常见的错误">最常见的错误</h2>
+<blockquote>
+<p>一开始就全局开双向，图省事。</p>
+</blockquote>
+<p>省下的是十分钟，埋下的是「数字偶尔不对、查不出来为什么」。</p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>筛选应该从维表流向事实表。双向是例外，不是默认；能用桥接表解决的，就别开双向。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 15 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/date-table/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">没有日期表，就没有同比</span></a><span class="article-nav__item article-nav__item--empty article-nav__item--next"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">已经是最后一篇</span></span></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

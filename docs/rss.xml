@@ -7,6 +7,22 @@
     <language>zh-CN</language>
     <lastBuildDate>Mon, 07 Dec 2026 16:00:00 GMT</lastBuildDate>
     <item>
+      <title>15 双向筛选看着好用，其实是隐患</title>
+      <link>https://dv521.github.io/bi-guide/bidirectional-filter/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/bidirectional-filter/</guid>
+      <description>箭头能指两个方向，不代表应该这样</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>14 没有日期表，就没有同比</title>
+      <link>https://dv521.github.io/bi-guide/date-table/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/date-table/</guid>
+      <description>时间分析不是加一列日期，是建一张连续的日历</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>13 四种图，够用了</title>
       <link>https://dv521.github.io/bi-guide/four-charts/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/four-charts/</guid>

@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="时间分析不是加一列日期，是建一张连续的日历"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/date-table/"><meta property="og:title" content="14 没有日期表，就没有同比 | Power BI 零基础教程"><meta property="og:description" content="时间分析不是加一列日期，是建一张连续的日历"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/date-table/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="建模"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>14 没有日期表，就没有同比 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>14 没有日期表，就没有同比</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 进阶 · 更新 2026.12.08</span></p><p class="article-header__summary">时间分析不是加一列日期，是建一张连续的日历</p><div class="article-meta"><span>第 14 讲</span><span>建模</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#为什么不能直接用业务表的日期" data-toc-link="为什么不能直接用业务表的日期">为什么不能直接用业务表的日期</a><a class="toc__link" href="#日期表长什么样" data-toc-link="日期表长什么样">日期表长什么样</a><a class="toc__link" href="#三步建起来" data-toc-link="三步建起来">三步建起来</a><a class="toc__link" href="#两个必须知道的坑" data-toc-link="两个必须知道的坑">两个必须知道的坑</a><a class="toc__link" href="#正确做法三步" data-toc-link="正确做法三步">正确做法（三步）</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>时间分析不是加一列日期，是建一张连续的日历。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>订单表里有「下单日期」这一列，你直接用它做时间轴：</p>
+<ul>
+<li>按月销售额：能做</li>
+<li>今年 vs 去年：做不出来，或者做出来是错的</li>
+<li>累计、同比、环比：全都卡住</li>
+</ul>
+<h2 id="为什么不能直接用业务表的日期">为什么不能直接用业务表的日期</h2>
+<p>业务表里的日期是<strong>有缺口的</strong>：某天没订单，这天就不存在。</p>
+<p>于是时间轴上：</p>
+<ul>
+<li>1 月有 22 个数据点，2 月只有 18 个 → 折线的间距是假的</li>
+<li>「上月」找不到 → <code>SAMEPERIODLASTYEAR</code> 返回空</li>
+<li>想做「连续 7 天」的图，中间断掉</li>
+</ul>
+<p><strong>时间分析要求日期是连续的、唯一的、覆盖全周期的。</strong></p>
+<h2 id="日期表长什么样">日期表长什么样</h2>
+<p>一张单独的表，一行一天：</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>年</th>
+<th>季度</th>
+<th>月</th>
+<th>月名</th>
+<th>周</th>
+<th>是否工作日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025-01-01</td>
+<td>2025</td>
+<td>Q1</td>
+<td>1</td>
+<td>一月</td>
+<td>1</td>
+<td>否</td>
+</tr>
+<tr>
+<td>2025-01-02</td>
+<td>2025</td>
+<td>Q1</td>
+<td>1</td>
+<td>一月</td>
+<td>1</td>
+<td>是</td>
+</tr>
+<tr>
+<td>…</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>范围要覆盖：<strong>最早一笔业务日期 到 最晚一笔业务日期</strong>（前后各留一年更稳）。</p>
+<h2 id="三步建起来">三步建起来</h2>
+<ol>
+<li><strong>建表</strong>：Power Query 里 <code>List.Dates</code> 生成连续日期，或 DAX <code>CALENDAR(DATE(2023,1,1), DATE(2027,12,31))</code></li>
+<li><strong>补列</strong>：年、季度、月、月名、周、是否工作日——这些列以后做图和切片器都要用</li>
+<li><strong>建关系 + 标记</strong>：日期表的 <code>Date</code> 连到业务表的日期列（一对多），然后右键日期表 →「标记为日期表」</li>
+</ol>
+<p>最后这一步最容易漏。不标记，时间智能函数（同比、YTD、累计）不认识它。</p>
+<h2 id="两个必须知道的坑">两个必须知道的坑</h2>
+<p><strong>一、别用 Power BI 的「自动日期/时间」</strong></p>
+<p>默认开启时，每个日期列都会在后台偷偷生成一张隐藏的日期表。一个 500 万行的表有 3 个日期列，文件可能凭空大几十 MB，刷新也变慢。</p>
+<p>选项 → 当前文件 → 数据加载 → <strong>取消「自动日期/时间」</strong>，然后用自己的日期表。</p>
+<p><strong>二、日期表不能有重复、不能断</strong></p>
+<ul>
+<li>重复日期 → 关系变成多对多，时间函数结果不可控</li>
+<li>断档 → 同比算到断档那里就停</li>
+</ul>
+<p>建完先查：行数是否等于天数（比如 2023-01-01 到 2027-12-31 应该是 1826 行）。</p>
+<h2 id="正确做法三步">正确做法（三步）</h2>
+<ol>
+<li><strong>先关自动日期/时间</strong></li>
+<li><strong>建连续日期表，覆盖业务全周期</strong>，补好年/季/月/周列</li>
+<li><strong>建关系并标记为日期表</strong>，然后用日期表的列做所有时间轴</li>
+</ol>
+<p>之后同比就一句：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>去年同期 = CALCULATE([销售额], SAMEPERIODLASTYEAR('日期表'[Date]))</span></span></code></pre>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>日期表是一根连续的时间尺。尺子断了、有重复，所有时间计算都会失准。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 14 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/four-charts/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">四种图，够用了</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/bidirectional-filter/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">双向筛选看着好用，其实是隐患</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>
