@@ -962,3 +962,10 @@ a.article-nav__item:hover {
   .site-logo img { width: 27px; height: 27px; }
   .site-logo__text { font-size: 13px; }
 }
+
+/* 首屏大标题：按语义分两行，避免把词拆开 */
+.hero-line { display: block; }
+.hero h1 { font-size: clamp(30px, 8.6vw, 46px); line-height: 1.18; }
+@media (max-width: 400px) {
+  .hero h1 { font-size: clamp(27px, 8.2vw, 36px); }
+}
