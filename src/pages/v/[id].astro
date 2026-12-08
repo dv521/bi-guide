@@ -1,0 +1,120 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedArticles, basePath } from "../../lib/site";
+import { volumes } from "../../lib/volumes";
+
+export async function getStaticPaths() {
+  return volumes.map((volume) => ({ params: { id: volume.id }, props: { volume } }));
+}
+
+const { volume } = Astro.props;
+const articles = (await getPublishedArticles()).filter(
+  (article) => article.data.category === volume.title,
+);
+const index = volumes.findIndex((v) => v.id === volume.id);
+const prev = volumes[index - 1];
+const next = volumes[index + 1];
+const displayTitle = (title: string) => title.replace(/^\d+\s+/, "");
+const base = basePath;
+---
+
+<BaseLayout
+  title={`${volume.title} · Power BI 零基础教程`}
+  description={`${volume.description}（${volume.title}辑 ${articles.length}/${volume.total}）`}
+>
+  <div class="page-shell article-page">
+    <a class="breadcrumb" href={base}>← 全部教程</a>
+
+    <header class="volume-head">
+      <p class="eyebrow">第 {volume.number} 辑</p>
+      <h1>{volume.title}</h1>
+      <p class="volume-head__desc">{volume.description}</p>
+      <p class="volume-head__meta">
+        {articles.length} / {volume.total} 已发布
+      </p>
+    </header>
+
+    <ul class="lesson-list">
+      {
+        articles.length > 0 ? (
+          articles.map((article) => (
+            <li>
+              <a class="lesson" href={`${base}${article.data.slug}/`}>
+                <span class="lesson__order">
+                  {String(article.data.order).padStart(2, "0")}
+                </span>
+                <span class="lesson__title">{displayTitle(article.data.title)}</span>
+                <span class="lesson__status">阅读 →</span>
+              </a>
+            </li>
+          ))
+        ) : (
+          <li>
+            <span class="lesson lesson--pending">
+              <span class="lesson__order">—</span>
+              <span class="lesson__title">{volume.placeholder}</span>
+              <span class="lesson__status">待更新</span>
+            </span>
+          </li>
+        )
+      }
+    </ul>
+
+    <nav class="volume-nav" aria-label="切换辑">
+      {
+        prev ? (
+          <a href={`${base}v/${prev.id}/`}>
+            ← 第 {prev.number} 辑 · {prev.title}
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a href={`${base}v/${next.id}/`}>
+            第 {next.number} 辑 · {next.title} →
+          </a>
+        ) : (
+          <span />
+        )
+      }
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .volume-head {
+    padding: 8px 0 26px;
+    border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.08));
+    margin-bottom: 18px;
+  }
+  .volume-head h1 {
+    font-size: clamp(30px, 7vw, 44px);
+    margin: 4px 0 8px;
+  }
+  .volume-head__desc {
+    color: var(--text-soft, #55524b);
+    margin: 0 0 10px;
+  }
+  .volume-head__meta {
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--text-soft, #55524b);
+    margin: 0;
+  }
+  .volume-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 34px 0 10px;
+    font-size: 14px;
+  }
+  .volume-nav a {
+    color: var(--accent, #0b7f8c);
+    text-decoration: none;
+  }
+  .volume-nav a:hover {
+    text-decoration: underline;
+  }
+</style>

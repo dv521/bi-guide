@@ -192,7 +192,17 @@ try {
     url: `${siteOrigin}/bi-guide/merged-cells/`,
     width: 1280,
   });
-  console.log("Captured 4 screenshots in out-shots/");
+  await capture({
+    name: "volume-mobile-375.png",
+    url: `${siteOrigin}/bi-guide/v/modeling/`,
+    width: 375,
+  });
+  await capture({
+    name: "search-mobile-375.png",
+    url: `${siteOrigin}/bi-guide/search/`,
+    width: 375,
+  });
+  console.log("Captured 6 screenshots in out-shots/");
 } finally {
   chrome.kill("SIGTERM");
   await Promise.race([

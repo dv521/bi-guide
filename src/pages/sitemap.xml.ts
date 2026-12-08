@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { articleUrl, escapeXml, getPublishedArticles, pageUrl } from "../lib/site";
+import { volumes } from "../lib/volumes";
 
 export const GET: APIRoute = async () => {
   const articles = await getPublishedArticles();
@@ -7,6 +8,8 @@ export const GET: APIRoute = async () => {
   const entries = [
     { loc: pageUrl(), lastmod: latestUpdate },
     { loc: pageUrl("about/"), lastmod: latestUpdate },
+    { loc: pageUrl("search/"), lastmod: latestUpdate },
+    ...volumes.map((volume) => ({ loc: pageUrl(`v/${volume.id}/`), lastmod: latestUpdate })),
     ...articles.map((article) => ({
       loc: articleUrl(article.data.slug),
       lastmod: article.data.updated,

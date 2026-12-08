@@ -1,0 +1,186 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title="搜索 · Power BI 零基础教程"
+  description="在四十篇 Power BI 教程里搜关键词：清洗、建模、度量值、图表。"
+>
+  <div class="page-shell article-page">
+    <a class="breadcrumb" href={base}>← 全部教程</a>
+
+    <header class="search-head">
+      <h1>搜教程</h1>
+      <p class="search-head__hint">输入关键词，比如「空值」「逆透视」「同比」「占比」。</p>
+    </header>
+
+    <div class="search-box">
+      <input
+        id="q"
+        type="search"
+        placeholder="搜关键词"
+        autocomplete="off"
+        enterkeyhint="search"
+        aria-label="搜索教程"
+      />
+    </div>
+
+    <p class="search-status" id="status" role="status" aria-live="polite"></p>
+    <ul class="search-results" id="results"></ul>
+
+    <noscript>
+      <p class="search-status">搜索需要开启 JavaScript；也可以直接回首页看目录。</p>
+    </noscript>
+  </div>
+
+  <script>
+    interface Doc {
+      t: string;
+      s: string;
+      c: string;
+      o: number;
+      m: string;
+      b: string;
+    }
+
+    const base = document.body.dataset.base ?? "/";
+    const input = document.getElementById("q") as HTMLInputElement;
+    const status = document.getElementById("status") as HTMLElement;
+    const results = document.getElementById("results") as HTMLElement;
+    let docs: Doc[] = [];
+
+    const esc = (s: string) =>
+      s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+    function render(hits: { doc: Doc; score: number }[], query: string) {
+      if (!query) {
+        results.innerHTML = "";
+        status.textContent = docs.length ? `共 ${docs.length} 篇，输入关键词开始搜。` : "";
+        return;
+      }
+      if (!hits.length) {
+        results.innerHTML = "";
+        status.textContent = `没有找到「${query}」。试试更短的关键词，比如「日期」「关系」。`;
+        return;
+      }
+      status.textContent = `找到 ${hits.length} 篇`;
+
+      results.innerHTML = hits
+        .map(({ doc }) => {
+          const idx = doc.b.toLowerCase().indexOf(query.toLowerCase());
+          const snippet =
+            idx >= 0
+              ? "…" + esc(doc.b.slice(Math.max(0, idx - 30), idx + 70)) + "…"
+              : esc(doc.m);
+          return `<li>
+            <a class="search-item" href="${base}${doc.s}/">
+              <span class="search-item__meta">${esc(doc.c)} · ${String(doc.o).padStart(2, "0")}</span>
+              <span class="search-item__title">${esc(doc.t)}</span>
+              <span class="search-item__snippet">${snippet}</span>
+            </a>
+          </li>`;
+        })
+        .join("");
+    }
+
+    function search(query: string) {
+      const q = query.trim().toLowerCase();
+      if (!q) return render([], "");
+      const tokens = q.split(/\s+/).filter(Boolean);
+
+      const hits = docs
+        .map((doc) => {
+          const title = doc.t.toLowerCase();
+          const summary = doc.m.toLowerCase();
+          const body = doc.b.toLowerCase();
+          let score = 0;
+          for (const token of tokens) {
+            if (title.includes(token)) score += 10;
+            if (summary.includes(token)) score += 5;
+            if (body.includes(token)) score += 1;
+          }
+          return { doc, score };
+        })
+        .filter((hit) => hit.score > 0)
+        .sort((a, b) => b.score - a.score || a.doc.o - b.doc.o);
+
+      render(hits, query.trim());
+    }
+
+    async function boot() {
+      try {
+        const res = await fetch(`${base}search.json`);
+        docs = await res.json();
+      } catch {
+        docs = [];
+      }
+      status.textContent = docs.length ? `共 ${docs.length} 篇，输入关键词开始搜。` : "索引加载失败。";
+    }
+
+    input.addEventListener("input", (event) => {
+      search((event.target as HTMLInputElement).value);
+    });
+    boot();
+  </script>
+</BaseLayout>
+
+<style>
+  .search-head h1 {
+    font-size: clamp(28px, 6vw, 40px);
+    margin: 6px 0 6px;
+  }
+  .search-head__hint {
+    color: var(--text-soft, #55524b);
+    margin: 0 0 20px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 17px;
+    border-radius: 12px;
+    border: 1px solid var(--line, rgba(0, 0, 0, 0.12));
+    background: #fff;
+    color: var(--text, #1a1916);
+  }
+  .search-box input:focus {
+    outline: 2px solid var(--accent, #0b7f8c);
+    outline-offset: 1px;
+  }
+  .search-status {
+    font-size: 13px;
+    color: var(--text-soft, #55524b);
+    margin: 14px 0 6px;
+  }
+  .search-results {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .search-item {
+    display: block;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.08));
+    text-decoration: none;
+    color: inherit;
+  }
+  .search-item__meta {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--text-soft, #55524b);
+  }
+  .search-item__title {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 3px 0 4px;
+  }
+  .search-item__snippet {
+    display: block;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-soft, #55524b);
+  }
+</style>
