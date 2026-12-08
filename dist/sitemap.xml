@@ -2,15 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://dv521.github.io/bi-guide/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://dv521.github.io/bi-guide/about/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://dv521.github.io/bi-guide/excel-vs-bi/</loc>
     <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/wrong-edition/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/first-import/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
   <url>
     <loc>https://dv521.github.io/bi-guide/merged-cells/</loc>
@@ -19,5 +27,17 @@
   <url>
     <loc>https://dv521.github.io/bi-guide/date-as-text/</loc>
     <lastmod>2026-12-06</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/null-is-not-zero/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/unpivot/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/append-vs-merge/</loc>
+    <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>

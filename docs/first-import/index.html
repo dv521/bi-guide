@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="列名、类型、空行，第一分钟就要处理完"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/first-import/"><meta property="og:title" content="03 第一次导入数据，先看这三列 | Power BI 零基础教程"><meta property="og:description" content="列名、类型、空行，第一分钟就要处理完"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/first-import/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="认知"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>03 第一次导入数据，先看这三列 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>03 第一次导入数据，先看这三列</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 6 · 坑 4 · 难度 入门 · 更新 2026.12.08</span></p><p class="article-header__summary">列名、类型、空行，第一分钟就要处理完</p><div class="article-meta"><span>第 03 讲</span><span>认知</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#导入后先看三件事" data-toc-link="导入后先看三件事">导入后先看三件事</a><a class="toc__link" href="#正确做法三步" data-toc-link="正确做法三步">正确做法（三步）</a><a class="toc__link" href="#最常见的错误" data-toc-link="最常见的错误">最常见的错误</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>导进来就拖图，是九成错误的起点。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>数据导进来了，表在右侧字段列表里，看着挺正常。</p>
+<p>拖一个「金额」到图表里，出来一个数：<strong>1,284,000</strong>。</p>
+<p>财务那边说应该是 <strong>1,198,500</strong>。差 8 万多，但你已经不知道该从哪查起。</p>
+<h2 id="导入后先看三件事">导入后先看三件事</h2>
+<p><strong>第一，列名对不对</strong></p>
+<p>列名是给人看的，也是最容易带坑的地方：</p>
+<ul>
+<li>列名里有空格、括号、特殊符号（<code>销售额 (元)</code>、<code>金额 合计</code>）→ 后面写 DAX 要加引号，容易错</li>
+<li>两列同名（Excel 里允许，模型里会变成 <code>金额</code>、<code>金额2</code>）→ 你根本分不清哪个是哪个</li>
+<li>列名占了两行（第一行大标题、第二行单位）→ 导进来表头是错的</li>
+</ul>
+<p><strong>第二，数据类型对不对</strong></p>
+<ul>
+<li>「订单号」被识别成数字 → 前面的 0 会被吃掉（<code>00123</code> 变 <code>123</code>）</li>
+<li>「日期」被识别成文本 → 排序、筛选、同比全废</li>
+<li>「金额」被识别成文本 → 求和算不了，只会计数</li>
+</ul>
+<p><strong>第三，有没有小计行、空行、合并单元格</strong></p>
+<p>Excel 表最常见的结构性问题：</p>
+<ul>
+<li>中间夹一行「合计」→ 加到汇总里，数字直接翻倍</li>
+<li>末尾一堆空行 → 计数虚高，平均值被拉低</li>
+<li>合并单元格 → 分组字段一半是空值</li>
+</ul>
+<h2 id="正确做法三步">正确做法（三步）</h2>
+<ol>
+<li><strong>进 Power Query 先看首行</strong>——「将第一行用作标题」是否正确，列名有没有被拆成两行</li>
+<li><strong>逐列检查图标</strong>——<code>ABC</code> 是文本、<code>123</code> 是整数、日历图标是日期、<code>1.2</code> 是小数；不对就当场改</li>
+<li><strong>删掉非数据行</strong>——小计行、空行、备注行，在 Power Query 里就删掉，不要留到模型里</li>
+</ol>
+<p>做完这三步再关掉 Power Query（「关闭并应用」）。</p>
+<h2 id="最常见的错误">最常见的错误</h2>
+<blockquote>
+<p>在 Excel 里把表「整理好看」，再导入。</p>
+</blockquote>
+<p>合并单元格、加大标题、插小计行——这些都是为了<strong>打印</strong>，不是为了<strong>计算</strong>。</p>
+<p>导入前要做的是「拆干净」，不是「排整齐」。</p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>列名、类型、空行——这三点在导入后的第一分钟就要处理完，越晚代价越大。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 3 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/wrong-edition/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">装错版本，后面全白做</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/merged-cells/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">合并单元格，是数据处理的毒</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

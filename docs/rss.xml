@@ -5,7 +5,31 @@
     <link>https://dv521.github.io/bi-guide/</link>
     <description>一份冷静、克制的 Power BI 中文数据分析入门教程。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 05 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <item>
+      <title>08 追加和合并，别搞反</title>
+      <link>https://dv521.github.io/bi-guide/append-vs-merge/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/append-vs-merge/</guid>
+      <description>上下接用追加，左右拼用合并</description>
+      <category>清洗</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>07 逆透视：把月份列转成行</title>
+      <link>https://dv521.github.io/bi-guide/unpivot/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/unpivot/</guid>
+      <description>宽表给人看，长表给机器算</description>
+      <category>清洗</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>06 空值不是 0</title>
+      <link>https://dv521.github.io/bi-guide/null-is-not-zero/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/null-is-not-zero/</guid>
+      <description>空值是信息，填 0 等于把信息销毁</description>
+      <category>清洗</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>05 日期变成文本，最坑的一步</title>
       <link>https://dv521.github.io/bi-guide/date-as-text/</link>
@@ -21,6 +45,22 @@
       <description>一行本该是一条记录，合并之后这个前提就没了</description>
       <category>清洗</category>
       <pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>03 第一次导入数据，先看这三列</title>
+      <link>https://dv521.github.io/bi-guide/first-import/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/first-import/</guid>
+      <description>列名、类型、空行，第一分钟就要处理完</description>
+      <category>认知</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>02 装错版本，后面全白做</title>
+      <link>https://dv521.github.io/bi-guide/wrong-edition/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/wrong-edition/</guid>
+      <description>Desktop 管建模、服务管共享、手机只能看</description>
+      <category>认知</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
       <title>01 Power BI 和 Excel 到底差在哪</title>
