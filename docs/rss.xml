@@ -7,6 +7,46 @@
     <language>zh-CN</language>
     <lastBuildDate>Mon, 07 Dec 2026 16:00:00 GMT</lastBuildDate>
     <item>
+      <title>13 四种图，够用了</title>
+      <link>https://dv521.github.io/bi-guide/four-charts/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/four-charts/</guid>
+      <description>选图不是美学问题，是你要让人看见什么</description>
+      <category>可视化</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>12 占比算不对，是筛选没管住</title>
+      <link>https://dv521.github.io/bi-guide/filter-context/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/filter-context/</guid>
+      <description>CALCULATE 只做一件事：改筛选再算</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>11 SUM 和 SUMX，差一行代码的钱</title>
+      <link>https://dv521.github.io/bi-guide/sum-vs-sumx/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/sum-vs-sumx/</guid>
+      <description>一个加一列，一个加每一行的算式</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>10 计算列和度量值，选错了会拖垮模型</title>
+      <link>https://dv521.github.io/bi-guide/column-vs-measure/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/column-vs-measure/</guid>
+      <description>一个存进表里，一个只在图上算</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>09 关系建反了，数据就少了一半</title>
+      <link>https://dv521.github.io/bi-guide/relation-direction/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/relation-direction/</guid>
+      <description>一对多的方向，是从「一」流向「多」</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>08 追加和合并，别搞反</title>
       <link>https://dv521.github.io/bi-guide/append-vs-merge/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/append-vs-merge/</guid>

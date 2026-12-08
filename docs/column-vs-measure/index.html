@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="一个存进表里，一个只在图上算"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/column-vs-measure/"><meta property="og:title" content="10 计算列和度量值，选错了会拖垮模型 | Power BI 零基础教程"><meta property="og:description" content="一个存进表里，一个只在图上算"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/column-vs-measure/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="建模"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>10 计算列和度量值，选错了会拖垮模型 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>10 计算列和度量值，选错了会拖垮模型</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 5 · 坑 3 · 难度 进阶 · 更新 2026.12.08</span></p><p class="article-header__summary">一个存进表里，一个只在图上算</p><div class="article-meta"><span>第 10 讲</span><span>建模</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#一句话区分" data-toc-link="一句话区分">一句话区分</a><a class="toc__link" href="#三个典型判断" data-toc-link="三个典型判断">三个典型判断</a><a class="toc__link" href="#计算列的三个代价" data-toc-link="计算列的三个代价">计算列的三个代价</a><a class="toc__link" href="#正确做法三步" data-toc-link="正确做法三步">正确做法（三步）</a><a class="toc__link" href="#最常见的错误" data-toc-link="最常见的错误">最常见的错误</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>一个存进表里，一个只在图上算。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>想算「销售额 = 单价 × 数量」，界面上有两个按钮：</p>
+<ul>
+<li><strong>新建列</strong></li>
+<li><strong>新建度量值</strong></li>
+</ul>
+<p>点哪个？</p>
+<p>点了新建列，文件变大、刷新变慢，但图能用。
+点了新建度量值，拖到图上没反应——因为它不能直接当字段用。</p>
+<p>两个都对，也都会错，取决于你要它干什么。</p>
+<h2 id="一句话区分">一句话区分</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>计算列</th>
+<th>度量值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>什么时候算</td>
+<td><strong>刷新时</strong>算一次，结果存进表</td>
+<td><strong>出图时</strong>算，每次根据筛选条件重算</td>
+</tr>
+<tr>
+<td>存在哪</td>
+<td>表里多一列</td>
+<td>不占表空间</td>
+</tr>
+<tr>
+<td>能不能当行标签</td>
+<td>能</td>
+<td>不能</td>
+</tr>
+<tr>
+<td>受筛选影响</td>
+<td>不随图表筛选变化（值已固定）</td>
+<td><strong>跟着筛选变</strong></td>
+</tr>
+<tr>
+<td>用什么函数</td>
+<td>行级（<code>[单价] * [数量]</code>）</td>
+<td>聚合（<code>SUM</code> / <code>SUMX</code>）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>口诀：要逐行算出来的值当字段用 → 计算列；要随筛选变化的汇总 → 度量值。</strong></p>
+<h2 id="三个典型判断">三个典型判断</h2>
+<p><strong>「销售额 = 单价 × 数量」</strong></p>
+<ul>
+<li>要用它做「销售额区间」分析（比如按金额分档）→ <strong>计算列</strong></li>
+<li>要放到卡片上、随城市/月份变化 → <strong>度量值</strong></li>
+</ul>
+<p><strong>「客户等级」</strong></p>
+<p>按累计消费额给客户分 A/B/C——这个需要逐行判断、而且要当行标签用 → <strong>计算列</strong>。</p>
+<p><strong>「同比」「占比」「累计」</strong></p>
+<p>全部是<strong>度量值</strong>。因为它们必须跟着筛选条件重算。</p>
+<h2 id="计算列的三个代价">计算列的三个代价</h2>
+<ol>
+<li><strong>体积</strong>：每行都存一份结果。500 万行的表加一列文本，文件可能大几百 MB</li>
+<li><strong>刷新变慢</strong>：刷新时要重新算全部行</li>
+<li><strong>关系会被它影响</strong>：计算列建了关系，以后改逻辑要重建关系</li>
+</ol>
+<p>所以：<strong>能用度量值就别用计算列</strong>。计算列是「不得不」的时候才用——常见于需要当行标签或当关系键。</p>
+<h2 id="正确做法三步">正确做法（三步）</h2>
+<ol>
+<li><strong>先问「它要不要跟着图表筛选变」</strong> —— 要，就是度量值</li>
+<li><strong>再问「它要不要当行/列标签或关系键」</strong> —— 要，才是计算列</li>
+<li><strong>两个都要？</strong> 建一个计算列当键，再建度量值做汇总，不要指望一个东西干两件事</li>
+</ol>
+<h2 id="最常见的错误">最常见的错误</h2>
+<blockquote>
+<p>为了「省事」，把所有计算都写成计算列。</p>
+</blockquote>
+<p>结果：模型体积翻倍、刷新从 20 秒变成 3 分钟，而且做同比时发现——计算列根本算不出同比。</p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>计算列是存下来的值，度量值是算出来的数。存下来的不会变，算出来的才跟着筛选变。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 10 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/relation-direction/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">关系建反了，数据就少了一半</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/sum-vs-sumx/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">SUM 和 SUMX，差一行代码的钱</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="一对多的方向，是从「一」流向「多」"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/relation-direction/"><meta property="og:title" content="09 关系建反了，数据就少了一半 | Power BI 零基础教程"><meta property="og:description" content="一对多的方向，是从「一」流向「多」"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/relation-direction/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="建模"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>09 关系建反了，数据就少了一半 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>09 关系建反了，数据就少了一半</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 进阶 · 更新 2026.12.08</span></p><p class="article-header__summary">一对多的方向，是从「一」流向「多」</p><div class="article-meta"><span>第 09 讲</span><span>建模</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#关系是什么" data-toc-link="关系是什么">关系是什么</a><a class="toc__link" href="#反向会怎样" data-toc-link="反向会怎样">反向会怎样</a><a class="toc__link" href="#三个必须检查的点" data-toc-link="三个必须检查的点">三个必须检查的点</a><a class="toc__link" href="#正确做法三步" data-toc-link="正确做法三步">正确做法（三步）</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>一对多的方向，是从「一」流向「多」。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>你有两张表：</p>
+<ul>
+<li><strong>客户表</strong>：客户编号、客户名、城市（100 行，一行一个客户）</li>
+<li><strong>订单表</strong>：订单号、客户编号、金额、日期（5000 行，一个客户可能有几十单）</li>
+</ul>
+<p>在 Power BI 里拖了一张图：按城市看销售额。</p>
+<p>结果：<strong>每个城市都少了</strong>，总数比 Excel 透视表算出来的低一截。</p>
+<h2 id="关系是什么">关系是什么</h2>
+<p>关系就是告诉模型：「这两张表靠哪一列对起来」。</p>
+<p>在关系视图里连接客户表和订单表，用的是 <code>客户编号</code>。</p>
+<p>关键在于<strong>方向</strong>：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>客户表（一）  ──1────*──  订单表（多）</span></span></code></pre>
+<p>一个客户对应多张订单——所以客户表是「一」端，订单表是「多」端。</p>
+<p>建好之后，你把客户表的「城市」拖到图表轴上，Power BI 会自动去订单表里找属于这个城市的订单，把金额加起来。</p>
+<h2 id="反向会怎样">反向会怎样</h2>
+<p>如果关系建成了订单表（一）→ 客户表（多），或者两张表之间没有关系、只靠字段名相同自动匹配：</p>
+<ul>
+<li>一些订单找不到对应的客户（客户表里没这个编号）→ <strong>被自动剔除</strong></li>
+<li>按城市汇总时，只统计到「客户表里存在的那些客户」的订单</li>
+</ul>
+<p>差额就是你消失的那部分数据。</p>
+<p>这不是 bug，是关系模型在按规则工作——<strong>找不到归属的行，不参与计算</strong>。</p>
+<h2 id="三个必须检查的点">三个必须检查的点</h2>
+<p><strong>第一，只有「多」端那一列可以重复</strong></p>
+<p>「一」端的键必须唯一（一个客户编号只出现一次）。有重复就会变成多对多，Power BI 会警告，聚合结果不可控。</p>
+<p><strong>第二，类型要一致</strong></p>
+<p>一边是文本 <code>"C001"</code>、一边是数字，建不上关系；建上了也是空。</p>
+<p><strong>第三，孤立的行去哪了</strong></p>
+<p>订单表里存在、客户表里没有的客户编号，就是「孤立行」。</p>
+<p>建关系前先查一遍：<code>订单表[客户编号]</code> 里有哪些不在 <code>客户表[客户编号]</code> 里。这批数据要么补进客户表，要么明确排除——但不能不知道。</p>
+<h2 id="正确做法三步">正确做法（三步）</h2>
+<ol>
+<li><strong>在关系视图里手动连</strong>，不要依赖自动检测的同名列</li>
+<li><strong>确认方向</strong>：「一」端连着「多」端，箭头从一指向多</li>
+<li><strong>建完马上核对总数</strong>：建关系前后，销售额合计应该一致；差了就说明有行被排除</li>
+</ol>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>一对多，一是客户、多是流水。方向对了，按维度汇总才对得上；方向错了，数据会安静地少一半。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 9 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/append-vs-merge/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">追加和合并，别搞反</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/column-vs-measure/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">计算列和度量值，选错了会拖垮模型</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

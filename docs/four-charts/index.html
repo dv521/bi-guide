@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="选图不是美学问题，是你要让人看见什么"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/four-charts/"><meta property="og:title" content="13 四种图，够用了 | Power BI 零基础教程"><meta property="og:description" content="选图不是美学问题，是你要让人看见什么"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/four-charts/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="可视化"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>13 四种图，够用了 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>13 四种图，够用了</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 入门 · 更新 2026.12.08</span></p><p class="article-header__summary">选图不是美学问题，是你要让人看见什么</p><div class="article-meta"><span>第 13 讲</span><span>可视化</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#四个问题对应四种图" data-toc-link="四个问题对应四种图">四个问题，对应四种图</a><a class="toc__link" href="#三个高频误用" data-toc-link="三个高频误用">三个高频误用</a><a class="toc__link" href="#图之前先想一句话" data-toc-link="图之前先想一句话">图之前先想一句话</a><a class="toc__link" href="#正确做法三步" data-toc-link="正确做法三步">正确做法（三步）</a><a class="toc__link" href="#最常见的错误" data-toc-link="最常见的错误">最常见的错误</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>选图不是美学问题，是「你要让人看见什么」。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>做报表时站在图表库前面，几十种图形：柱、条、折线、面积、饼、环、散点、气泡、瀑布、漏斗、树状、雷达……</p>
+<p>选了个看着高级的，领导第一句问：「这个圈是什么意思？」</p>
+<h2 id="四个问题对应四种图">四个问题，对应四种图</h2>
+<table>
+<thead>
+<tr>
+<th>你要让人看见</th>
+<th>用什么</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>比大小</strong></td>
+<td>柱状图 / 条形图</td>
+<td>长度最容易比较</td>
+</tr>
+<tr>
+<td><strong>看趋势</strong></td>
+<td>折线图</td>
+<td>连续的时间用线连起来</td>
+</tr>
+<tr>
+<td><strong>看结构</strong></td>
+<td>条形图（排序后）</td>
+<td>比饼图好读，标签不用挤</td>
+</tr>
+<tr>
+<td><strong>找关系</strong></td>
+<td>散点图</td>
+<td>两个变量放两轴，看有没有相关性</td>
+</tr>
+</tbody>
+</table>
+<p><strong>这四种能覆盖日常报表的九成需求。</strong> 剩下的留给特殊情况。</p>
+<h2 id="三个高频误用">三个高频误用</h2>
+<p><strong>一、饼图超过 4 块</strong></p>
+<p>人的眼睛不擅长比较角度。5 块以上，从哪块大哪块小全靠猜。</p>
+<p>要「看结构」，用排序后的条形图，一目了然。</p>
+<p><strong>二、折线上放日数据</strong></p>
+<p>一年 365 个点，屏幕上挤成一条毛刺。看不出趋势，只看得出「有波动」。</p>
+<p>日数据先用周或月聚合，再看趋势。</p>
+<p><strong>三、双 Y 轴硬凑</strong></p>
+<p>销售额（万）和增长率（%）放一张图，左边轴右边轴——两个轴的刻度可以随便调，想让它「交叉」就交叉。</p>
+<p>这类图最容易误导人，也最容易被追问「右边那个轴是什么意思」。</p>
+<h2 id="图之前先想一句话">图之前先想一句话</h2>
+<p>做图前先写一句：「我要让人看见 ____。」</p>
+<ul>
+<li>「我要让人看见<strong>华东拖后腿</strong>」→ 条形图，按金额排序，华东标红</li>
+<li>「我要让人看见<strong>这三个月在涨</strong>」→ 折线图，三个月，不要拉太长</li>
+<li>「我要让人看见<strong>退款率和大促有关</strong>」→ 双轴折线（同单位）或散点，不要用饼</li>
+</ul>
+<p>写不出这句话，说明你还没想清楚要说什么——这时候换什么图都没用。</p>
+<h2 id="正确做法三步">正确做法（三步）</h2>
+<ol>
+<li><strong>先写那句结论</strong>，再选图</li>
+<li><strong>能排序就排序</strong>（降序），让第一名和最后一名直接可见</li>
+<li><strong>删掉不用的东西</strong>：网格线、图例、小数位、多余的数据标签</li>
+</ol>
+<h2 id="最常见的错误">最常见的错误</h2>
+<blockquote>
+<p>一页放十几个图，每个图都小小的。</p>
+</blockquote>
+<p>报表不是画廊，是回答问题的地方。<strong>一页只回答一个问题</strong>，图大一点，结论写在标题里。</p>
+<p>标题写「各区域销售额」，不如写「华东连续三个月下滑」。</p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>先有结论，再选图。柱子比大小、折线看趋势、条形看结构、散点找关系——四种够用。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 13 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/filter-context/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">占比算不对，是筛选没管住</span></a><span class="article-nav__item article-nav__item--empty article-nav__item--next"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">已经是最后一篇</span></span></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>
