@@ -84,7 +84,7 @@ select {
   top: 0;
   z-index: 30;
   border-bottom: 1px solid var(--hairline);
-  background: rgba(7, 11, 20, 0.92);
+  background: rgba(251, 248, 242, 0.94);
 }
 
 .site-header__inner {
@@ -172,6 +172,8 @@ select {
   text-transform: uppercase;
 }
 
+.hero h1,
+.article-header h1 { text-wrap: balance; }
 .hero h1,
 .article-header h1,
 .about-intro h1 {
@@ -334,7 +336,7 @@ a.lesson:hover .lesson__title {
 
 .site-footer {
   border-top: 1px solid var(--hairline);
-  background-color: rgba(7, 11, 20, 0.54);
+  background-color: rgba(243, 238, 228, 0.72);
   background-image:
     linear-gradient(var(--color-grid-subtle) 1px, transparent 1px),
     linear-gradient(90deg, var(--color-grid-subtle) 1px, transparent 1px);
@@ -420,7 +422,7 @@ a.lesson:hover .lesson__title {
   z-index: 20;
   margin-inline: calc(var(--page-gutter) * -1);
   border-block: 1px solid var(--hairline);
-  background: rgba(7, 11, 20, 0.94);
+  background: rgba(251, 248, 242, 0.96);
 }
 
 .toc__inner {
@@ -518,8 +520,8 @@ a.lesson:hover .lesson__title {
   font-family: var(--font-mono);
   font-size: 10px;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  content: "SECTION";
+  letter-spacing: 0.16em;
+  content: "章节";
 }
 
 .prose strong {
@@ -560,7 +562,7 @@ a.lesson:hover .lesson__title {
 .prose pre {
   overflow-x: auto;
   padding: 18px;
-  background: rgba(0, 0, 0, 0.24);
+  background: rgba(23, 20, 16, 0.05);
   border: 1px solid var(--hairline);
   border-radius: var(--radius-code);
 }
@@ -625,7 +627,7 @@ a.lesson:hover .lesson__title {
   padding: 16px 18px;
   color: var(--color-ink);
   background: rgba(239, 116, 124, 0.045);
-  border: 1px solid rgba(239, 116, 124, 0.25);
+  border: 1px solid rgba(178, 58, 69, 0.28);
   border-left: 2px solid var(--color-warning);
   border-radius: var(--radius-card);
 }
@@ -695,8 +697,8 @@ a.lesson:hover .lesson__title {
 
 .button:hover {
   color: var(--color-accent-ink);
-  background: #65e7f0;
-  border-color: #65e7f0;
+  background: #0a6f7a;
+  border-color: #0a6f7a;
 }
 
 .text-link {
