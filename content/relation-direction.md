@@ -1,7 +1,7 @@
 ---
-title: "09 关系建反了，数据就少了一半"
+title: "17 关系建反了，数据就少了一半"
 slug: "relation-direction"
-order: 9
+order: 17
 category: "建模"
 summary: "一对多的方向，是从「一」流向「多」"
 fields: 4
@@ -79,4 +79,4 @@ draft: false
 
 ---
 
-*这是「Power BI 零基础」免费教程的第 9 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*
+*这是「Power BI 零基础」免费教程的第 17 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*

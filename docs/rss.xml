@@ -7,7 +7,63 @@
     <language>zh-CN</language>
     <lastBuildDate>Mon, 07 Dec 2026 16:00:00 GMT</lastBuildDate>
     <item>
-      <title>25 一页用七种颜色，就没人看得出重点</title>
+      <title>40 做得再好，也会有人接手</title>
+      <link>https://dv521.github.io/bi-guide/maintainability/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/maintainability/</guid>
+      <description>可维护=别人看得懂、敢改、改坏能回退</description>
+      <category>落地</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>39 不是所有人都会打开网页</title>
+      <link>https://dv521.github.io/bi-guide/export-subscribe/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/export-subscribe/</guid>
+      <description>订阅给老板，PDF 给转发，PPT 给汇报</description>
+      <category>落地</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>38 报表里要有一页「怎么用」</title>
+      <link>https://dv521.github.io/bi-guide/readme-page/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/readme-page/</guid>
+      <description>别人第一次打开，最需要的不是数据是说明</description>
+      <category>落地</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>37 一份报表，十个人看十份数据</title>
+      <link>https://dv521.github.io/bi-guide/row-level-security/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/row-level-security/</guid>
+      <description>一行公式、一次验证、服务端分配</description>
+      <category>落地</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>36 共享给谁，给到哪一层</title>
+      <link>https://dv521.github.io/bi-guide/sharing-permissions/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/sharing-permissions/</guid>
+      <description>「发个链接」是最容易出事的共享方式</description>
+      <category>落地</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>35 从自己电脑，到别人能打开</title>
+      <link>https://dv521.github.io/bi-guide/publish-refresh/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/publish-refresh/</guid>
+      <description>发布和刷新是两件事，都得配</description>
+      <category>落地</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>34 让人能自己点下去</title>
+      <link>https://dv521.github.io/bi-guide/interactions/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/interactions/</guid>
+      <description>下钻、工具提示、书签、按钮四样配齐</description>
+      <category>可视化</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>33 一页用七种颜色，就没人看得出重点</title>
       <link>https://dv521.github.io/bi-guide/color-discipline/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/color-discipline/</guid>
       <description>颜色是信息，不是装饰</description>
@@ -15,7 +71,7 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>24 手机上打不开的报表，等于没做</title>
+      <title>32 手机上打不开的报表，等于没做</title>
       <link>https://dv521.github.io/bi-guide/mobile-report/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/mobile-report/</guid>
       <description>一半以上的老板是在手机上看数的</description>
@@ -23,7 +79,7 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>23 图不好看，多半是没对齐</title>
+      <title>31 图不好看，多半是没对齐</title>
       <link>https://dv521.github.io/bi-guide/layout-alignment/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/layout-alignment/</guid>
       <description>排版不是审美，是让眼睛少花力气</description>
@@ -31,7 +87,7 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>22 切片器放十个，没人知道该点哪个</title>
+      <title>30 切片器放十个，没人知道该点哪个</title>
       <link>https://dv521.github.io/bi-guide/slicers/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/slicers/</guid>
       <description>筛选是给读者的工具，不是百宝箱</description>
@@ -39,7 +95,7 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>21 一页报表，只回答一个问题</title>
+      <title>29 一页报表，只回答一个问题</title>
       <link>https://dv521.github.io/bi-guide/one-page-one-question/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/one-page-one-question/</guid>
       <description>什么都想放，等于什么都没说清</description>
@@ -47,7 +103,7 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>20 图表标题别写「各区域销售额」</title>
+      <title>28 图表标题别写「各区域销售额」</title>
       <link>https://dv521.github.io/bi-guide/conclusion-titles/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/conclusion-titles/</guid>
       <description>标题是结论位，不是栏目名</description>
@@ -55,55 +111,7 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>19 度量值堆到 40 个，就没人敢改了</title>
-      <link>https://dv521.github.io/bi-guide/measure-governance/</link>
-      <guid isPermaLink="true">https://dv521.github.io/bi-guide/measure-governance/</guid>
-      <description>命名和分组不是洁癖，是让别人看得懂</description>
-      <category>建模</category>
-      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>18 报表打开要等半分钟，问题在模型</title>
-      <link>https://dv521.github.io/bi-guide/model-performance/</link>
-      <guid isPermaLink="true">https://dv521.github.io/bi-guide/model-performance/</guid>
-      <description>卡顿九成不是电脑不行，是模型太重</description>
-      <category>建模</category>
-      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>17 大宽表好做，但会越用越痛</title>
-      <link>https://dv521.github.io/bi-guide/star-schema/</link>
-      <guid isPermaLink="true">https://dv521.github.io/bi-guide/star-schema/</guid>
-      <description>一张表什么都有，一年后没人改得动</description>
-      <category>建模</category>
-      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>16 口径不定死，报表就永远对不上</title>
-      <link>https://dv521.github.io/bi-guide/metric-definition/</link>
-      <guid isPermaLink="true">https://dv521.github.io/bi-guide/metric-definition/</guid>
-      <description>同一个客单价，两个人能算出三个数</description>
-      <category>建模</category>
-      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>15 双向筛选看着好用，其实是隐患</title>
-      <link>https://dv521.github.io/bi-guide/bidirectional-filter/</link>
-      <guid isPermaLink="true">https://dv521.github.io/bi-guide/bidirectional-filter/</guid>
-      <description>箭头能指两个方向，不代表应该这样</description>
-      <category>建模</category>
-      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>14 没有日期表，就没有同比</title>
-      <link>https://dv521.github.io/bi-guide/date-table/</link>
-      <guid isPermaLink="true">https://dv521.github.io/bi-guide/date-table/</guid>
-      <description>时间分析不是加一列日期，是建一张连续的日历</description>
-      <category>建模</category>
-      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>13 四种图，够用了</title>
+      <title>27 四种图，够用了</title>
       <link>https://dv521.github.io/bi-guide/four-charts/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/four-charts/</guid>
       <description>选图不是美学问题，是你要让人看见什么</description>
@@ -111,7 +119,55 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>12 占比算不对，是筛选没管住</title>
+      <title>26 度量值堆到 40 个，就没人敢改了</title>
+      <link>https://dv521.github.io/bi-guide/measure-governance/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/measure-governance/</guid>
+      <description>命名和分组不是洁癖，是让别人看得懂</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>25 报表打开要等半分钟，问题在模型</title>
+      <link>https://dv521.github.io/bi-guide/model-performance/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/model-performance/</guid>
+      <description>卡顿九成不是电脑不行，是模型太重</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>24 大宽表好做，但会越用越痛</title>
+      <link>https://dv521.github.io/bi-guide/star-schema/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/star-schema/</guid>
+      <description>一张表什么都有，一年后没人改得动</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>23 口径不定死，报表就永远对不上</title>
+      <link>https://dv521.github.io/bi-guide/metric-definition/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/metric-definition/</guid>
+      <description>同一个客单价，两个人能算出三个数</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>22 双向筛选看着好用，其实是隐患</title>
+      <link>https://dv521.github.io/bi-guide/bidirectional-filter/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/bidirectional-filter/</guid>
+      <description>箭头能指两个方向，不代表应该这样</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>21 没有日期表，就没有同比</title>
+      <link>https://dv521.github.io/bi-guide/date-table/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/date-table/</guid>
+      <description>时间分析不是加一列日期，是建一张连续的日历</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>20 占比算不对，是筛选没管住</title>
       <link>https://dv521.github.io/bi-guide/filter-context/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/filter-context/</guid>
       <description>CALCULATE 只做一件事：改筛选再算</description>
@@ -119,7 +175,7 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>11 SUM 和 SUMX，差一行代码的钱</title>
+      <title>19 SUM 和 SUMX，差一行代码的钱</title>
       <link>https://dv521.github.io/bi-guide/sum-vs-sumx/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/sum-vs-sumx/</guid>
       <description>一个加一列，一个加每一行的算式</description>
@@ -127,7 +183,7 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>10 计算列和度量值，选错了会拖垮模型</title>
+      <title>18 计算列和度量值，选错了会拖垮模型</title>
       <link>https://dv521.github.io/bi-guide/column-vs-measure/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/column-vs-measure/</guid>
       <description>一个存进表里，一个只在图上算</description>
@@ -135,7 +191,7 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>09 关系建反了，数据就少了一半</title>
+      <title>17 关系建反了，数据就少了一半</title>
       <link>https://dv521.github.io/bi-guide/relation-direction/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/relation-direction/</guid>
       <description>一对多的方向，是从「一」流向「多」</description>
@@ -143,7 +199,47 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>08 追加和合并，别搞反</title>
+      <title>16 每月一个文件，别再手工拼</title>
+      <link>https://dv521.github.io/bi-guide/folder-combine/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/folder-combine/</guid>
+      <description>配一次文件夹取数，以后每月只点刷新</description>
+      <category>清洗</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>15 类型错了，后面全错</title>
+      <link>https://dv521.github.io/bi-guide/data-types/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/data-types/</guid>
+      <description>数值变文本求和是 0，日期变文本时间轴就废</description>
+      <category>清洗</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>14 看不见的字符，让两个值不相等</title>
+      <link>https://dv521.github.io/bi-guide/text-cleaning/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/text-cleaning/</guid>
+      <description>杭州和杭州带空格，在图上就是两个城市</description>
+      <category>清洗</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>13 重复行，比你想的难判</title>
+      <link>https://dv521.github.io/bi-guide/dedupe-keys/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/dedupe-keys/</guid>
+      <description>先定义「重复什么」，再谈删</description>
+      <category>清洗</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>12 一列塞了两件事，先拆开</title>
+      <link>https://dv521.github.io/bi-guide/split-columns/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/split-columns/</guid>
+      <description>地址、编号这类复合字段，拆完才能汇总</description>
+      <category>清洗</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>11 追加和合并，别搞反</title>
       <link>https://dv521.github.io/bi-guide/append-vs-merge/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/append-vs-merge/</guid>
       <description>上下接用追加，左右拼用合并</description>
@@ -151,7 +247,7 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>07 逆透视：把月份列转成行</title>
+      <title>10 逆透视：把月份列转成行</title>
       <link>https://dv521.github.io/bi-guide/unpivot/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/unpivot/</guid>
       <description>宽表给人看，长表给机器算</description>
@@ -159,7 +255,7 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>06 空值不是 0</title>
+      <title>09 空值不是 0</title>
       <link>https://dv521.github.io/bi-guide/null-is-not-zero/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/null-is-not-zero/</guid>
       <description>空值是信息，填 0 等于把信息销毁</description>
@@ -167,7 +263,7 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>05 日期变成文本，最坑的一步</title>
+      <title>08 日期变成文本，最坑的一步</title>
       <link>https://dv521.github.io/bi-guide/date-as-text/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/date-as-text/</guid>
       <description>2024/1/1 和 45292 是同一个日期</description>
@@ -175,12 +271,36 @@
       <pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>04 合并单元格，是数据处理的毒</title>
+      <title>07 合并单元格，是数据处理的毒</title>
       <link>https://dv521.github.io/bi-guide/merged-cells/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/merged-cells/</guid>
       <description>一行本该是一条记录，合并之后这个前提就没了</description>
       <category>清洗</category>
       <pubDate>Sat, 05 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>06 卡住了，按这个顺序查</title>
+      <link>https://dv521.github.io/bi-guide/troubleshoot-layers/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/troubleshoot-layers/</guid>
+      <description>九成报错跑不出这五个检查点</description>
+      <category>认知</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>05 六个词，先记住再做</title>
+      <link>https://dv521.github.io/bi-guide/six-terms/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/six-terms/</guid>
+      <description>术语不用全学，六个词够看懂界面</description>
+      <category>认知</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>04 拿到一张表，先走完这七步</title>
+      <link>https://dv521.github.io/bi-guide/seven-steps/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/seven-steps/</guid>
+      <description>不用先学函数，第一次做就按这个顺序走一遍</description>
+      <category>认知</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
       <title>03 第一次导入数据，先看这三列</title>

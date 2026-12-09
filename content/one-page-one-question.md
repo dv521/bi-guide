@@ -1,7 +1,7 @@
 ---
-title: "21 一页报表，只回答一个问题"
+title: "29 一页报表，只回答一个问题"
 slug: "one-page-one-question"
-order: 21
+order: 29
 category: "可视化"
 summary: "什么都想放，等于什么都没说清"
 fields: 4
@@ -69,4 +69,4 @@ draft: false
 
 ---
 
-*这是「Power BI 零基础」免费教程的第 21 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*
+*这是「Power BI 零基础」免费教程的第 29 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*

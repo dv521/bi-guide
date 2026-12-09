@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="地址、编号这类复合字段，拆完才能汇总"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/split-columns/"><meta property="og:title" content="12 一列塞了两件事，先拆开 | Power BI 零基础教程"><meta property="og:description" content="地址、编号这类复合字段，拆完才能汇总"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/split-columns/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="清洗"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>12 一列塞了两件事，先拆开 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>12 一列塞了两件事，先拆开</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 入门 · 更新 2026.12.08</span></p><p class="article-header__summary">地址、编号这类复合字段，拆完才能汇总</p><div class="article-meta"><span>第 12 讲</span><span>清洗</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#场景" data-toc-link="场景">场景</a><a class="toc__link" href="#power-query-里怎么拆三种情况" data-toc-link="power-query-里怎么拆三种情况">Power Query 里怎么拆（三种情况）</a><a class="toc__link" href="#拆完必须做的三件事" data-toc-link="拆完必须做的三件事">拆完必须做的三件事</a><a class="toc__link" href="#反过来多列并一列" data-toc-link="反过来多列并一列">反过来：多列并一列</a><a class="toc__link" href="#一个容易忽略的点拆完别急着删原列" data-toc-link="一个容易忽略的点拆完别急着删原列">一个容易忽略的点：拆完别急着删原列</a><a class="toc__link" href="#今天就做一次5-分钟" data-toc-link="今天就做一次5-分钟">今天就做一次（5 分钟）</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>「浙江省杭州市西湖区」不能直接按省汇总，得先拆。</p>
+</blockquote>
+<h2 id="场景">场景</h2>
+<p>地址列是 <code>浙江省杭州市西湖区文三路 100 号</code>，你要按省份统计。</p>
+<p>直接按这列分组，会得到几百个「浙江省…」开头的不同值，全算成独立类别。</p>
+<h2 id="power-query-里怎么拆三种情况">Power Query 里怎么拆（三种情况）</h2>
+<h3 id="情况一有固定分隔符">情况一：有固定分隔符</h3>
+<p><code>浙江省/杭州市/西湖区</code> 或 <code>浙江省-杭州市</code></p>
+<p><strong>操作</strong>：选中该列 → 主页 → <strong>拆分列</strong> → <strong>按分隔符</strong> → 选 <code>/</code> 或 <code>-</code> → 确定。</p>
+<p>选「每次出现分隔符时」会拆成多列；选「最左侧分隔符」只拆第一段。</p>
+<h3 id="情况二没有分隔符但字符位置固定">情况二：没有分隔符，但字符位置固定</h3>
+<p><code>浙A12345</code>（省份在第 1 位）</p>
+<p><strong>操作</strong>：主页 → 拆分列 → <strong>按字符数</strong> → 填 <code>1</code> → 确定。</p>
+<h3 id="情况三要提取其中一段">情况三：要提取其中一段</h3>
+<p>只想留下「市」</p>
+<p><strong>操作一（推荐）</strong>：先按分隔符拆成多列 → 删掉不要的列 → 重命名留下的那列。</p>
+<p><strong>操作二（不固定时）</strong>：转换 → <strong>提取</strong> → 文本范围/分隔符之前的文本/分隔符之后的文本。</p>
+<h2 id="拆完必须做的三件事">拆完必须做的三件事</h2>
+<p><strong>一、修整空格</strong></p>
+<p>拆出来的可能是 <code> 杭州市</code>。选中列 → 转换 → 格式 → <strong>修整</strong>（去掉首尾空格）。</p>
+<p>不修整，<code>杭州</code> 和 <code>杭州 </code> 会变成两个不同的市。</p>
+<p><strong>二、检查空值来源</strong></p>
+<p>拆完出现 <code>null</code>，通常是原值里分隔符数量不一致（<code>浙江省杭州市</code> 只有两段）。回去看原始数据的结构，别直接填 0。</p>
+<p><strong>三、改类型</strong></p>
+<p>拆出来的「市」是文本——保持文本，不要改数字（<code>100</code> 号会被转成数字，丢掉前导零）。</p>
+<h2 id="反过来多列并一列">反过来：多列并一列</h2>
+<p>有时要相反：<code>省</code>、<code>市</code>、<code>区</code> 三列，要合成完整地址。</p>
+<p><strong>操作</strong>：按住 Ctrl 多选三列 → 转换 → <strong>合并列</strong> → 选分隔符（如 <code>-</code>）→ 给新列命名。</p>
+<h2 id="一个容易忽略的点拆完别急着删原列">一个容易忽略的点：拆完别急着删原列</h2>
+<p>先留一列原始值，等确认拆对了再删。</p>
+<p>Power Query 每步都可撤销，但删了列之后对照就没了，排查会变难。</p>
+<h2 id="今天就做一次5-分钟">今天就做一次（5 分钟）</h2>
+<ol>
+<li>拿一张有「地址」或「订单编号-日期」这类复合字段的表</li>
+<li>导入 Power Query，用「按分隔符拆分」拆成两列</li>
+<li>点「关闭并应用」，回到报表看字段列表——两列都在了吗？类型对不对？</li>
+</ol>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>能拆就别手工改。按分隔符、按字符数、按位置，三条路覆盖九成情况；拆完记得修整空格。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 12 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/append-vs-merge/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">追加和合并，别搞反</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/dedupe-keys/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">重复行，比你想的难判</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

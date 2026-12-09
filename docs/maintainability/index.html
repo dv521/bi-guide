@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="可维护=别人看得懂、敢改、改坏能回退"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/maintainability/"><meta property="og:title" content="40 做得再好，也会有人接手 | Power BI 零基础教程"><meta property="og:description" content="可维护=别人看得懂、敢改、改坏能回退"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/maintainability/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="落地"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>40 做得再好，也会有人接手 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>40 做得再好，也会有人接手</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 进阶 · 更新 2026.12.08</span></p><p class="article-header__summary">可维护=别人看得懂、敢改、改坏能回退</p><div class="article-meta"><span>第 40 讲</span><span>落地</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#场景" data-toc-link="场景">场景</a><a class="toc__link" href="#四个动作让报表可维护" data-toc-link="四个动作让报表可维护">四个动作，让报表可维护</a><a class="toc__link" href="#交接清单有人接手时照着走" data-toc-link="交接清单有人接手时照着走">交接清单（有人接手时照着走）</a><a class="toc__link" href="#三个真实教训" data-toc-link="三个真实教训">三个真实教训</a><a class="toc__link" href="#今天就做一次10-分钟" data-toc-link="今天就做一次10-分钟">今天就做一次（10 分钟）</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>半年后改这张报表的人，可能是别人，也可能是忘了细节的你。</p>
+</blockquote>
+<h2 id="场景">场景</h2>
+<p>报表跑了半年。要加一个「退货原因」维度。</p>
+<p>打开文件，发现：</p>
+<ul>
+<li>度量值 60 个，不知道哪个在用</li>
+<li>有个叫「临时」的表，不敢删</li>
+<li>关系有 12 条，其中 2 条是双向，不知道为什么要开</li>
+<li>没有说明，没人记得「有效订单」怎么定义</li>
+</ul>
+<p>改了两个小时，改出了三个错误。</p>
+<h2 id="四个动作让报表可维护">四个动作，让报表可维护</h2>
+<h3 id="一建一张变更记录">一、建一张「变更记录」</h3>
+<p>报表里加一页（或一个文本框），三列：</p>
+<table>
+<thead>
+<tr>
+<th>日期</th>
+<th>改了什么</th>
+<th>谁改的</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-11-02</td>
+<td>客单价口径改为「有效订单」</td>
+<td>张三</td>
+</tr>
+<tr>
+<td>2026-11-20</td>
+<td>新增退货原因维度</td>
+<td>张三</td>
+</tr>
+<tr>
+<td>2026-12-05</td>
+<td>修复华南数据缺失（关系方向错）</td>
+<td>李四</td>
+</tr>
+</tbody>
+</table>
+<p><strong>每次改完记一行，比写文档管用。</strong></p>
+<h3 id="二命名统一加前缀">二、命名统一，加前缀</h3>
+<ul>
+<li>表：<code>事实_订单</code>、<code>维_客户</code>、<code>维_日期</code></li>
+<li>度量值：<code>销售额</code>、<code>客单价</code>、<code>销售额同比</code></li>
+<li>页面：<code>01 总览</code>、<code>02 区域</code>、<code>03 明细</code></li>
+</ul>
+<p><strong>看见名字就知道是什么，不用点进去。</strong></p>
+<h3 id="三删掉不用的东西">三、删掉不用的东西</h3>
+<ul>
+<li>没人看的页面（问一圈再删）</li>
+<li>没被引用的度量值（右键 → 查看依赖关系）</li>
+<li>备份表、中间表、测试表</li>
+</ul>
+<p><strong>留着不删，三个月后就没人敢删。</strong></p>
+<h3 id="四把口径和来源写进文件">四、把口径和来源写进文件</h3>
+<p>两个地方：</p>
+<ol>
+<li><strong>报表里的说明页</strong>（第 38 篇）</li>
+<li><strong><code>.pbix</code> 文件的「文件信息」</strong>：文件 → 选项 → 当前文件 → 标题、作者、说明</li>
+</ol>
+<p>再稳一点：报表目录里放一个 <code>README.md</code>，写清数据源路径、刷新方式、网关在哪台机器。</p>
+<h2 id="交接清单有人接手时照着走">交接清单（有人接手时照着走）</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> 数据源路径 / 数据库连接信息</li>
+<li class="task-list-item"><input type="checkbox" disabled> 网关装在哪台电脑、谁有登录权限</li>
+<li class="task-list-item"><input type="checkbox" disabled> 刷新计划：几点、失败会通知谁</li>
+<li class="task-list-item"><input type="checkbox" disabled> 指标口径表（说明页链接）</li>
+<li class="task-list-item"><input type="checkbox" disabled> 关键度量值清单：哪些是基础层、哪些是业务层</li>
+<li class="task-list-item"><input type="checkbox" disabled> 已知问题：哪些数是「暂时不准」的</li>
+<li class="task-list-item"><input type="checkbox" disabled> 谁在用什么：订阅列表、共享列表</li>
+</ul>
+<p><strong>七项齐了，接手的人能自己跑起来。</strong></p>
+<h2 id="三个真实教训">三个真实教训</h2>
+<p><strong>一、别用「最终版」「最终版2」</strong></p>
+<p>三个月后没人知道哪个是最终版。要改就在原处改，历史交给版本管理。</p>
+<p><strong>二、改口径要通知用的人</strong></p>
+<p>数字悄悄变了，看的人以为业务变了，可能做出错误决策。改完在群里说一句。</p>
+<p><strong>三、备份</strong></p>
+<p>改大版本前，把 <code>.pbix</code> 另存一份带日期（<code>销售看板_20261205.pbix</code>）。</p>
+<p><strong>这一条救了很多人一次。</strong></p>
+<h2 id="今天就做一次10-分钟">今天就做一次（10 分钟）</h2>
+<ol>
+<li>打开你最常用的报表文件，另存一份带日期的备份</li>
+<li>加一页「变更记录」，写上今天这一行</li>
+<li>数一数度量值里有没有名字带「测试」「临时」「最终」的——列出来，下次清理</li>
+</ol>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>可维护性不是文档写得多好，是别人打开文件能看懂、敢改、改坏了能回退。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 40 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/export-subscribe/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">不是所有人都会打开网页</span></a><span class="article-nav__item article-nav__item--empty article-nav__item--next"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">已经是最后一篇</span></span></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

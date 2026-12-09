@@ -1,7 +1,7 @@
 ---
-title: "08 追加和合并，别搞反"
+title: "11 追加和合并，别搞反"
 slug: "append-vs-merge"
-order: 8
+order: 11
 category: "清洗"
 summary: "上下接用追加，左右拼用合并"
 fields: 6
@@ -76,4 +76,4 @@ draft: false
 
 ---
 
-*这是「Power BI 零基础」免费教程的第 8 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*
+*这是「Power BI 零基础」免费教程的第 11 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*

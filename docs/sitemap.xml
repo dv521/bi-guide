@@ -45,6 +45,18 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
+    <loc>https://dv521.github.io/bi-guide/seven-steps/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/six-terms/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/troubleshoot-layers/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
     <loc>https://dv521.github.io/bi-guide/merged-cells/</loc>
     <lastmod>2026-12-06</lastmod>
   </url>
@@ -65,6 +77,26 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
+    <loc>https://dv521.github.io/bi-guide/split-columns/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/dedupe-keys/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/text-cleaning/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/data-types/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/folder-combine/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
     <loc>https://dv521.github.io/bi-guide/relation-direction/</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
@@ -78,10 +110,6 @@
   </url>
   <url>
     <loc>https://dv521.github.io/bi-guide/filter-context/</loc>
-    <lastmod>2026-12-08</lastmod>
-  </url>
-  <url>
-    <loc>https://dv521.github.io/bi-guide/four-charts/</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
@@ -109,6 +137,10 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
+    <loc>https://dv521.github.io/bi-guide/four-charts/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
     <loc>https://dv521.github.io/bi-guide/conclusion-titles/</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
@@ -130,6 +162,34 @@
   </url>
   <url>
     <loc>https://dv521.github.io/bi-guide/color-discipline/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/interactions/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/publish-refresh/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/sharing-permissions/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/row-level-security/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/readme-page/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/export-subscribe/</loc>
+    <lastmod>2026-12-08</lastmod>
+  </url>
+  <url>
+    <loc>https://dv521.github.io/bi-guide/maintainability/</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
 </urlset>

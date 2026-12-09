@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="数值变文本求和是 0，日期变文本时间轴就废"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/data-types/"><meta property="og:title" content="15 类型错了，后面全错 | Power BI 零基础教程"><meta property="og:description" content="数值变文本求和是 0，日期变文本时间轴就废"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/data-types/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="清洗"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>15 类型错了，后面全错 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>15 类型错了，后面全错</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 5 · 坑 4 · 难度 入门 · 更新 2026.12.08</span></p><p class="article-header__summary">数值变文本求和是 0，日期变文本时间轴就废</p><div class="article-meta"><span>第 15 讲</span><span>清洗</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#场景" data-toc-link="场景">场景</a><a class="toc__link" href="#四种类型各管什么" data-toc-link="四种类型各管什么">四种类型，各管什么</a><a class="toc__link" href="#正确改法在-power-query-里改不在报表里改" data-toc-link="正确改法在-power-query-里改不在报表里改">正确改法（在 Power Query 里改，不在报表里改）</a><a class="toc__link" href="#三个高频问题及解法" data-toc-link="三个高频问题及解法">三个高频问题及解法</a><a class="toc__link" href="#一个必查的细节订单号是文本" data-toc-link="一个必查的细节订单号是文本">一个必查的细节：订单号是文本</a><a class="toc__link" href="#做完怎么验" data-toc-link="做完怎么验">做完怎么验</a><a class="toc__link" href="#今天就做一次5-分钟" data-toc-link="今天就做一次5-分钟">今天就做一次（5 分钟）</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>数值变成文本，求和就是 0；日期变成文本，时间轴就废了。</p>
+</blockquote>
+<h2 id="场景">场景</h2>
+<p>导入后 <code>金额</code> 列左边显示 <code>ABC</code>（文本），拖到图上只会计数，求和算不出来。</p>
+<p>或者 <code>日期</code> 列排序是 <code>2024/1/10, 2024/1/2, 2024/1/3</code>——按字符排了。</p>
+<h2 id="四种类型各管什么">四种类型，各管什么</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>图标</th>
+<th>用来</th>
+<th>常见错用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文本</td>
+<td><code>ABC</code></td>
+<td>编号、名称、地址</td>
+<td>把编号改成数字（丢前导零）</td>
+</tr>
+<tr>
+<td>整数</td>
+<td><code>123</code></td>
+<td>数量、件数</td>
+<td>把金额设为整数（丢小数）</td>
+</tr>
+<tr>
+<td>小数</td>
+<td><code>1.2</code></td>
+<td>金额、比率</td>
+<td>—</td>
+</tr>
+<tr>
+<td>日期</td>
+<td>日历</td>
+<td>任何时间</td>
+<td>存成文本 <code>20240105</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="正确改法在-power-query-里改不在报表里改">正确改法（在 Power Query 里改，不在报表里改）</h2>
+<p><strong>操作</strong>：选中列标题左侧的类型图标 → 选目标类型；或者 转换 → 数据类型 → 选。</p>
+<p><strong>关键是顺序</strong>：先改类型，再做计算。类型不对时加的计算列，改完类型还要重做。</p>
+<h2 id="三个高频问题及解法">三个高频问题及解法</h2>
+<h3 id="问题一金额带千分位识别成文本">问题一：金额带千分位，识别成文本</h3>
+<p>数据长这样：<code>1,234.50</code>、<code>¥1,234.50</code></p>
+<p><strong>解法</strong>：先替换掉 <code>,</code> 和 <code>¥</code>，再改类型。</p>
+<p>操作：选中列 → 转换 → 替换值 → <code>,</code> 替换为空 → 再替换 <code>¥</code> → 最后改类型为「小数」。</p>
+<h3 id="问题二日期是-20240105-这种纯数字">问题二：日期是 <code>20240105</code> 这种纯数字</h3>
+<p><strong>解法一（简单）</strong>：转换 → 数据类型 → 日期，Power Query 通常能识别。</p>
+<p><strong>解法二（可靠）</strong>：添加自定义列</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>= #date(Number.From(Text.Start([日期],4)), Number.From(Text.Middle([日期],4,2)), Number.From(Text.End([日期],2)))</span></span></code></pre>
+<p>然后删掉原列，把新列改成日期类型。</p>
+<h3 id="问题三小数点是逗号欧洲格式">问题三：小数点是逗号（欧洲格式）</h3>
+<p><code>1.234,56</code> 在中国看起来像「一千二百三十四，五十六」，实际是一千二百三十四点五六。</p>
+<p><strong>解法</strong>：转换 → 数据类型 → <strong>使用区域设置</strong> → 选对应国家（如「德语（德国）」）→ 类型选小数。</p>
+<p><strong>不指定区域，一定识别错。</strong> 而且错了不会报错，只会算出离谱的数。</p>
+<h2 id="一个必查的细节订单号是文本">一个必查的细节：订单号是文本</h2>
+<p>订单号、客户编号、手机号、身份证号——<strong>一律设为文本</strong>。</p>
+<p>理由：这些「数字」不参与加减，但前导零有意义（<code>00123</code> 不能变 <code>123</code>），位数也有意义。</p>
+<p>改类型时，Power Query 会问「是否替换现有步骤」——选「替换当前」，不要在末尾追加一个类型步骤（会导致前面步骤按旧类型算过一遍）。</p>
+<h2 id="做完怎么验">做完怎么验</h2>
+<ol>
+<li>看列标题图标是否为目标类型</li>
+<li>数值列：拖到图上，看能否<strong>求和</strong>（不是计数）</li>
+<li>日期列：拖到轴上，看是否按时间顺序排列（不是字符顺序）</li>
+<li>文本列：随机抽三行，比对原 Excel 的前导零是否还在</li>
+</ol>
+<h2 id="今天就做一次5-分钟">今天就做一次（5 分钟）</h2>
+<ol>
+<li>找一张表，把 <code>金额</code> 列故意改成文本类型</li>
+<li>拖到图上，观察它只能计数</li>
+<li>改回小数，观察能求和</li>
+</ol>
+<p><strong>亲手错一次，比看十遍正确做法记得牢。</strong></p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>类型决定能做什么运算。编号用文本、金额用小数、时间用日期——导入后第一件事就是逐列核对。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 15 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/text-cleaning/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">看不见的字符，让两个值不相等</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/folder-combine/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">每月一个文件，别再手工拼</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

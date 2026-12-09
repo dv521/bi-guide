@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="下钻、工具提示、书签、按钮四样配齐"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/interactions/"><meta property="og:title" content="34 让人能自己点下去 | Power BI 零基础教程"><meta property="og:description" content="下钻、工具提示、书签、按钮四样配齐"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/interactions/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="可视化"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>34 让人能自己点下去 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>34 让人能自己点下去</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 进阶 · 更新 2026.12.08</span></p><p class="article-header__summary">下钻、工具提示、书签、按钮四样配齐</p><div class="article-meta"><span>第 34 讲</span><span>可视化</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#场景" data-toc-link="场景">场景</a><a class="toc__link" href="#四个开箱可用的交互" data-toc-link="四个开箱可用的交互">四个开箱可用的交互</a><a class="toc__link" href="#一个组合效果最好" data-toc-link="一个组合效果最好">一个组合，效果最好</a><a class="toc__link" href="#三个注意点" data-toc-link="三个注意点">三个注意点</a><a class="toc__link" href="#今天就做一次10-分钟" data-toc-link="今天就做一次10-分钟">今天就做一次（10 分钟）</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>报表不是一张图，是一套能钻到底的入口。</p>
+</blockquote>
+<h2 id="场景">场景</h2>
+<p>老板看到「华南下滑」这根柱子，问：「哪个品类拖的？」</p>
+<p>你的回答只能是：回去改图，明天给你。</p>
+<p><strong>如果能点一下这根柱子就展开到品类，这个对话当场就结束了。</strong></p>
+<h2 id="四个开箱可用的交互">四个开箱可用的交互</h2>
+<h3 id="1-下钻drill-down">1. 下钻（Drill down）</h3>
+<p><strong>前提</strong>：轴上要有层级（年 → 月，大区 → 省 → 城市）。</p>
+<p><strong>操作</strong>：</p>
+<ol>
+<li>把 <code>年</code>、<code>月</code> 先后拖到 X 轴，形成层级</li>
+<li>图表右上角会出现「向下箭头」（展开下一级别）</li>
+<li>点箭头，或点某根柱子再点上方的双下箭头（钻取到该项）</li>
+</ol>
+<p><strong>验证</strong>：点一下柱子，看其他柱子是否保持、只有目标展开。</p>
+<h3 id="2-工具提示页tooltip-page">2. 工具提示页（Tooltip page）</h3>
+<p>鼠标悬停显示的那张小卡片。</p>
+<p><strong>做一页专用的</strong>：</p>
+<ol>
+<li>新建页 → 页面信息 → <strong>允许用作工具提示</strong> → 页面大小选「工具提示」（320×240）</li>
+<li>在这页放两三个关键数字（如该区域的客户数、退货率）</li>
+<li>回到主页面 → 选中图表 → 格式 → 工具提示 → 页面 → 选刚才那页</li>
+</ol>
+<p>效果：悬停任何一根柱子，弹出这个小页，且<strong>自动按那根柱子的筛选算数</strong>。</p>
+<p><strong>这是最被低估的功能</strong>——不占主画面，却能补三层信息。</p>
+<h3 id="3-书签bookmark">3. 书签（Bookmark）</h3>
+<p>把「当前筛选 + 可见图表」的状态存成一个快照。</p>
+<p><strong>操作</strong>：视图 → 书签 → 添加 → 起名（如「只看华东」）→ 勾选「数据」「显示」按需。</p>
+<p><strong>典型用法</strong>：做三个按钮「华东 / 华南 / 全部」，各自绑一个书签，读者点按钮就切换视图。</p>
+<h3 id="4-按钮--导航">4. 按钮 + 导航</h3>
+<p><strong>操作</strong>：插入 → 按钮 → 空白 → 格式里设文字和图标 → 操作 → 类型选「书签」或「页面导航」。</p>
+<p>多页报表一定要做导航，否则读者不知道有几页。</p>
+<h2 id="一个组合效果最好">一个组合，效果最好</h2>
+<p><strong>主页放结论 → 点击柱子钻取到明细页 → 明细页右上角「返回」按钮</strong></p>
+<p>明细页的「返回」：插入 → 按钮 → 操作 → 类型「返回」。</p>
+<p>这一套做完，一张报表就从「看图」变成「查数」。</p>
+<h2 id="三个注意点">三个注意点</h2>
+<p><strong>一、交互要有提示</strong></p>
+<p>加一行小字：「点击柱子可查看明细」。没人会自己发现可以点。</p>
+<p><strong>二、别做太多层</strong></p>
+<p>三层以上（大区→省→市→客户）读者会迷路。控制在两层，第三层放下钻表。</p>
+<p><strong>三、书签会和筛选器冲突</strong></p>
+<p>书签记录的是「当时的筛选状态」。如果页面还有切片器，点击书签可能把切片器重置——测试时务必点一遍所有按钮。</p>
+<h2 id="今天就做一次10-分钟">今天就做一次（10 分钟）</h2>
+<ol>
+<li>建一个 320×240 的「工具提示」页，放两个数字</li>
+<li>绑定到主图</li>
+<li>悬停任意一根柱子，看是否弹出且数字正确</li>
+</ol>
+<p><strong>做完这一步，你的报表第一次有了「会回答问题」的能力。</strong></p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>下钻给路径，工具提示给细节，书签给视角，按钮给导航。四样配齐，报表才真的能被用起来。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 34 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/color-discipline/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">一页用七种颜色，就没人看得出重点</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/publish-refresh/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">从自己电脑，到别人能打开</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

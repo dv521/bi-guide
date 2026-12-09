@@ -1,7 +1,7 @@
 ---
-title: "06 空值不是 0"
+title: "09 空值不是 0"
 slug: "null-is-not-zero"
-order: 6
+order: 9
 category: "清洗"
 summary: "空值是信息，填 0 等于把信息销毁"
 fields: 4
@@ -69,4 +69,4 @@ draft: false
 
 ---
 
-*这是「Power BI 零基础」免费教程的第 6 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*
+*这是「Power BI 零基础」免费教程的第 9 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*

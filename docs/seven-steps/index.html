@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="不用先学函数，第一次做就按这个顺序走一遍"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/seven-steps/"><meta property="og:title" content="04 拿到一张表，先走完这七步 | Power BI 零基础教程"><meta property="og:description" content="不用先学函数，第一次做就按这个顺序走一遍"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/seven-steps/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="认知"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>04 拿到一张表，先走完这七步 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>04 拿到一张表，先走完这七步</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 5 · 难度 入门 · 更新 2026.12.08</span></p><p class="article-header__summary">不用先学函数，第一次做就按这个顺序走一遍</p><div class="article-meta"><span>第 04 讲</span><span>认知</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#场景" data-toc-link="场景">场景</a><a class="toc__link" href="#七步每步做什么" data-toc-link="七步每步做什么">七步，每步做什么</a><a class="toc__link" href="#每步的自查" data-toc-link="每步的自查">每步的自查</a><a class="toc__link" href="#最容易卡住的地方" data-toc-link="最容易卡住的地方">最容易卡住的地方</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>不用先学函数。第一次做，就按这个顺序走一遍。</p>
+</blockquote>
+<h2 id="场景">场景</h2>
+<p>同事发来一个 Excel：<code>2024销售明细.xlsx</code>，一万多行，8 列。领导说：「看看哪个区域卖得不好。」</p>
+<p>你要从这张表，走到一页能给人看的结论。中间有七步，一步都不能跳。</p>
+<h2 id="七步每步做什么">七步，每步做什么</h2>
+<h3 id="第-1-步先看不动手">第 1 步：先看，不动手</h3>
+<p>打开 Excel，滚到底，看三件事：</p>
+<ul>
+<li>一共多少行（滚到最底看行号）</li>
+<li>有没有合并单元格、小计行</li>
+<li>日期列长什么样（<code>2024/1/5</code>？<code>2024-01-05</code>？还是 <code>20240105</code>？）</li>
+</ul>
+<p><strong>别急着改，先判断这表的形状。</strong></p>
+<h3 id="第-2-步导入-power-bi">第 2 步：导入 Power BI</h3>
+<p>Power BI Desktop → 主页 → <strong>获取数据</strong> → Excel 工作簿 → 选文件 → 勾选表 → <strong>转换数据</strong>（不要点「加载」，进 Power Query）。</p>
+<blockquote>
+<p>点「加载」就跳过了清洗，后面返工更麻烦。</p>
+</blockquote>
+<h3 id="第-3-步在-power-query-清洗">第 3 步：在 Power Query 清洗</h3>
+<p>按顺序做四件事，每做一步都有记录（右侧「应用的步骤」）：</p>
+<ol>
+<li><strong>删掉顶部空行/说明行</strong>：主页 → 删除行 → 删除顶部行</li>
+<li><strong>首行作标题</strong>：主页 → 将第一行用作标题（确认列名对）</li>
+<li><strong>删掉小计行</strong>：筛选掉「区域」列里的「合计」</li>
+<li><strong>改类型</strong>：日期列 → 日期，金额列 → 小数，订单号 → 文本</li>
+</ol>
+<p>做完点 <strong>关闭并应用</strong>。</p>
+<h3 id="第-4-步拖一张图出来">第 4 步：拖一张图出来</h3>
+<p>报表视图 → 拖一个「条形图」→ X 轴放 <code>金额</code>，Y 轴放 <code>区域</code>。</p>
+<p>右上角三个点 → 排序轴 → 按金额降序。</p>
+<p><strong>这一步只为看形状，不求好看。</strong></p>
+<h3 id="第-5-步找到谁不好">第 5 步：找到「谁不好」</h3>
+<p>看排序：最后那一根是谁？差多少？</p>
+<p>算一下占比：那根 ÷ 总金额。用一张「卡片」图放总额，心里有个分母。</p>
+<h3 id="第-6-步加一个对比维度">第 6 步：加一个对比维度</h3>
+<p>只看金额不公平——可能这个区域单量本来就少。</p>
+<p>再算一个「客单价」或「平均每单金额」：新建度量值</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>客单价 = DIVIDE(SUM('明细'[金额]), DISTINCTCOUNT('明细'[订单号]))</span></span></code></pre>
+<p>放进柱状图旁边，一起看。</p>
+<h3 id="第-7-步写成一句话再排版">第 7 步：写成一句话，再排版</h3>
+<p>标题写结论：<strong>「华南销售额最低，占 12%，客单价也低于均值」</strong></p>
+<p>数字、图、结论三者对得上，这页才算完成。</p>
+<h2 id="每步的自查">每步的自查</h2>
+<table>
+<thead>
+<tr>
+<th>步</th>
+<th>做完要能回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>多少行？有没有小计行？日期是什么格式？</td>
+</tr>
+<tr>
+<td>2</td>
+<td>是「转换数据」还是「加载」？</td>
+</tr>
+<tr>
+<td>3</td>
+<td>列名对不对？四列类型对不对？</td>
+</tr>
+<tr>
+<td>4</td>
+<td>图能出来吗？排序对不对？</td>
+</tr>
+<tr>
+<td>5</td>
+<td>最差的是谁？差多少？占比多少？</td>
+</tr>
+<tr>
+<td>6</td>
+<td>换一个指标，结论还成立吗？</td>
+</tr>
+<tr>
+<td>7</td>
+<td>标题的每个数字，图上找得到吗？</td>
+</tr>
+</tbody>
+</table>
+<h2 id="最容易卡住的地方">最容易卡住的地方</h2>
+<p><strong>卡在第 3 步</strong>：列名有空格或括号，后面写 DAX 报错 → 在 Power Query 里先重命名。</p>
+<p><strong>卡在第 6 步</strong>：<code>DISTINCTCOUNT</code> 算出来比订单数多 → 订单号有重复或前后有空格，回去 Power Query 修整。</p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>看 → 导入 → 清洗 → 出图 → 找差异 → 加对比 → 写结论。七步走完，你就完成了一次完整的分析。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 4 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/first-import/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">第一次导入数据，先看这三列</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/six-terms/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">六个词，先记住再做</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

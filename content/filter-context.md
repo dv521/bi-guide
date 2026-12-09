@@ -1,7 +1,7 @@
 ---
-title: "12 占比算不对，是筛选没管住"
+title: "20 占比算不对，是筛选没管住"
 slug: "filter-context"
-order: 12
+order: 20
 category: "建模"
 summary: "CALCULATE 只做一件事：改筛选再算"
 fields: 5
@@ -111,4 +111,4 @@ CALCULATE(表达式, 筛选1, 筛选2, ...)
 
 ---
 
-*这是「Power BI 零基础」免费教程的第 12 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*
+*这是「Power BI 零基础」免费教程的第 20 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*

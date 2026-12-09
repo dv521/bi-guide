@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="订阅给老板，PDF 给转发，PPT 给汇报"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/export-subscribe/"><meta property="og:title" content="39 不是所有人都会打开网页 | Power BI 零基础教程"><meta property="og:description" content="订阅给老板，PDF 给转发，PPT 给汇报"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/export-subscribe/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="落地"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>39 不是所有人都会打开网页 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>39 不是所有人都会打开网页</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 入门 · 更新 2026.12.08</span></p><p class="article-header__summary">订阅给老板，PDF 给转发，PPT 给汇报</p><div class="article-meta"><span>第 39 讲</span><span>落地</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#场景" data-toc-link="场景">场景</a><a class="toc__link" href="#四种交付方式对应四种人" data-toc-link="四种交付方式对应四种人">四种交付方式，对应四种人</a><a class="toc__link" href="#方法一导出-pdf最通用" data-toc-link="方法一导出-pdf最通用">方法一：导出 PDF（最通用）</a><a class="toc__link" href="#方法二导出-powerpoint要能编辑时" data-toc-link="方法二导出-powerpoint要能编辑时">方法二：导出 PowerPoint（要能编辑时）</a><a class="toc__link" href="#方法三订阅自动发最省事" data-toc-link="方法三订阅自动发最省事">方法三：订阅（自动发，最省事）</a><a class="toc__link" href="#方法四截图排版最快也最脆" data-toc-link="方法四截图排版最快也最脆">方法四：截图排版（最快，也最脆）</a><a class="toc__link" href="#一个务实的组合" data-toc-link="一个务实的组合">一个务实的组合</a><a class="toc__link" href="#三个注意" data-toc-link="三个注意">三个注意</a><a class="toc__link" href="#今天就做一次10-分钟" data-toc-link="今天就做一次10-分钟">今天就做一次（10 分钟）</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>老板要的可能是 PPT 里的一页图，不是链接。</p>
+</blockquote>
+<h2 id="场景">场景</h2>
+<p>报表发布好了，链接也发了。三天后老板说：「我手机上打不开，你截个图给我。」</p>
+<p>于是你每周手动截图，一周三次。</p>
+<h2 id="四种交付方式对应四种人">四种交付方式，对应四种人</h2>
+<table>
+<thead>
+<tr>
+<th>对方是谁</th>
+<th>给什么</th>
+<th>怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有账号、会看</td>
+<td>报表链接 / 应用</td>
+<td>上两篇说过</td>
+</tr>
+<tr>
+<td>有账号、但要转发</td>
+<td>导出 PDF</td>
+<td>报表 → 导出 → PDF</td>
+</tr>
+<tr>
+<td>没账号、只看一眼</td>
+<td>图片 / PPT</td>
+<td>导出 → PowerPoint，或直接截图</td>
+</tr>
+<tr>
+<td>每天固定看</td>
+<td>订阅邮件</td>
+<td>服务 → 订阅 → 设定时间与收件人</td>
+</tr>
+</tbody>
+</table>
+<h2 id="方法一导出-pdf最通用">方法一：导出 PDF（最通用）</h2>
+<p><strong>操作</strong>：Power BI 服务 → 打开报表 → 导出 → <strong>PDF</strong> → 选「当前页」或「所有页」。</p>
+<p><strong>注意</strong>：</p>
+<ul>
+<li>导出的是当前筛选状态</li>
+<li>交互（下钻、工具提示）在 PDF 里全部消失</li>
+<li>页数多时，文件会很大</li>
+</ul>
+<p><strong>适合</strong>：周报、汇报材料、存档。</p>
+<h2 id="方法二导出-powerpoint要能编辑时">方法二：导出 PowerPoint（要能编辑时）</h2>
+<p><strong>操作</strong>：导出 → <strong>PowerPoint</strong> → 选「在 PowerPoint 中嵌入图像」或「嵌入实时数据」。</p>
+<ul>
+<li><strong>图像</strong>：谁都能看，静态</li>
+<li><strong>实时数据</strong>：需要对方有账号和权限，且装插件</li>
+</ul>
+<p><strong>日常汇报选图像</strong>——稳。</p>
+<h2 id="方法三订阅自动发最省事">方法三：订阅（自动发，最省事）</h2>
+<p><strong>操作</strong>：报表 → <strong>订阅</strong> → 新建 → 填收件人邮箱 → 选频率（每天/每周）→ 选时间 → 存。</p>
+<p>可选附件：附上 PDF 或 PPT。</p>
+<p><strong>前提</strong>：需要 Pro 许可；订阅发的是邮件，不是微信。</p>
+<p><strong>最适合</strong>：「每周一早上 8 点把上周数据发给老板」。</p>
+<h2 id="方法四截图排版最快也最脆">方法四：截图排版（最快，也最脆）</h2>
+<p>手机截图 → 拼长图 → 发微信。</p>
+<p><strong>优点</strong>：零门槛。
+<strong>缺点</strong>：口径没法更新，数字是死的；下次还得重截。</p>
+<p>建议只用于临时沟通，别当固定流程。</p>
+<h2 id="一个务实的组合">一个务实的组合</h2>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>日常：订阅（每周一自动发 PDF 给老板）</span></span>
+<span class="line"><span>临时：报表链接（给自己和同事）</span></span>
+<span class="line"><span>汇报：导出 PPT（嵌图像）</span></span>
+<span class="line"><span>存档：月度 PDF 存进共享盘</span></span></code></pre>
+<p>四条线各管一段，不用互相替代。</p>
+<h2 id="三个注意">三个注意</h2>
+<p><strong>一、导出前先调好筛选</strong></p>
+<p>导出用的是<strong>当前状态</strong>。默认在「全部历史」上导出，老板看到的是几个月前的大数。</p>
+<p><strong>二、PDF 里的日期要写清</strong></p>
+<p>在页面角落放「数据截至 2026-12-07」的文本框。导出后没有刷新时间，读者不知道新旧。</p>
+<p><strong>三、别把含敏感数据的 PDF 到处发</strong></p>
+<p>PDF 一旦发出，<strong>无法收回、无法改权限</strong>。含客户名、成本的报表，导出前先确认收件人。</p>
+<h2 id="今天就做一次10-分钟">今天就做一次（10 分钟）</h2>
+<ol>
+<li>打开常发的报表，导出一次 PDF</li>
+<li>看三件事：筛选状态对不对、日期写没写、敏感字段在不在</li>
+<li>配一个每周一 07:30 的订阅，发给自己</li>
+</ol>
+<p><strong>明天早上收到那封邮件，你就知道自己配对了。</strong></p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>链接给会看的人，PDF 给要转发的人，订阅给每天要看的人，PPT 给要汇报的人。四条线，别互相硬套。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 39 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/readme-page/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">报表里要有一页「怎么用」</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/maintainability/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">做得再好，也会有人接手</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

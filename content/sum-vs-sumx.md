@@ -1,7 +1,7 @@
 ---
-title: "11 SUM 和 SUMX，差一行代码的钱"
+title: "19 SUM 和 SUMX，差一行代码的钱"
 slug: "sum-vs-sumx"
-order: 11
+order: 19
 category: "建模"
 summary: "一个加一列，一个加每一行的算式"
 fields: 4
@@ -92,4 +92,4 @@ SUMX(订单, 订单[单价] * COALESCE(订单[数量], 0))
 
 ---
 
-*这是「Power BI 零基础」免费教程的第 11 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*
+*这是「Power BI 零基础」免费教程的第 19 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*

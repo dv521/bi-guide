@@ -1,7 +1,7 @@
 ---
-title: "23 图不好看，多半是没对齐"
+title: "31 图不好看，多半是没对齐"
 slug: "layout-alignment"
-order: 23
+order: 31
 category: "可视化"
 summary: "排版不是审美，是让眼睛少花力气"
 fields: 4
@@ -90,4 +90,4 @@ draft: false
 
 ---
 
-*这是「Power BI 零基础」免费教程的第 23 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*
+*这是「Power BI 零基础」免费教程的第 31 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*

@@ -1,7 +1,7 @@
 ---
-title: "20 图表标题别写「各区域销售额」"
+title: "28 图表标题别写「各区域销售额」"
 slug: "conclusion-titles"
-order: 20
+order: 28
 category: "可视化"
 summary: "标题是结论位，不是栏目名"
 fields: 4
@@ -90,4 +90,4 @@ draft: false
 
 ---
 
-*这是「Power BI 零基础」免费教程的第 20 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*
+*这是「Power BI 零基础」免费教程的第 28 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。*
