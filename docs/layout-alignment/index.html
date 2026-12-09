@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="排版不是审美，是让眼睛少花力气"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/layout-alignment/"><meta property="og:title" content="23 图不好看，多半是没对齐 | Power BI 零基础教程"><meta property="og:description" content="排版不是审美，是让眼睛少花力气"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/layout-alignment/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="可视化"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>23 图不好看，多半是没对齐 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>23 图不好看，多半是没对齐</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 入门 · 更新 2026.12.08</span></p><p class="article-header__summary">排版不是审美，是让眼睛少花力气</p><div class="article-meta"><span>第 23 讲</span><span>可视化</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#九成问题在这三件事" data-toc-link="九成问题在这三件事">九成问题在这三件事</a><a class="toc__link" href="#三个可以立刻用的规则" data-toc-link="三个可以立刻用的规则">三个可以立刻用的规则</a><a class="toc__link" href="#颜色不是在调色是在分区" data-toc-link="颜色不是在调色是在分区">颜色不是在调色，是在分区</a><a class="toc__link" href="#最常见的错误" data-toc-link="最常见的错误">最常见的错误</a><a class="toc__link" href="#自查清单发布前三十秒过一遍" data-toc-link="自查清单发布前三十秒过一遍">自查清单（发布前三十秒过一遍）</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>排版不是审美，是让眼睛少花力气。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>自己做的报表，总觉得「差一点」，但说不出哪里不对。</p>
+<p>图都挺好看，颜色也搭，可就是不如人家那份干净。</p>
+<h2 id="九成问题在这三件事">九成问题在这三件事</h2>
+<p><strong>一、没有对齐</strong></p>
+<p>图与图之间的左边缘差 3 像素、标题和数字没对齐、KPI 卡高低不一。</p>
+<p>眼睛会自动去比这些线——差一点点，整页就显得「廉价」。</p>
+<p><strong>二、没有留白</strong></p>
+<p>图和图之间贴得太紧，或者留白忽大忽小。</p>
+<p>留白不是浪费，是<strong>分组信号</strong>：间距大的地方，读者自然认为「这是另一块」。</p>
+<p><strong>三、字太多</strong></p>
+<p>标题两行、坐标轴十二级、图例占一半、数据标签全打开。</p>
+<h2 id="三个可以立刻用的规则">三个可以立刻用的规则</h2>
+<p><strong>规则一：一个栅格，全部对齐</strong></p>
+<p>在 Power BI 的「视图」里打开网格和参考线，或者自己定 8 像素的倍数：</p>
+<ul>
+<li>卡片宽 240、间距 8——不要 247.5</li>
+<li>所有图左边缘对齐同一条线</li>
+<li>标题基线对齐</li>
+</ul>
+<p><strong>规则二：间距只有两种</strong></p>
+<ul>
+<li><strong>组内间距</strong>：8 或 12 像素</li>
+<li><strong>组间距</strong>：24 或 32 像素</li>
+</ul>
+<p>不要出现 8、10、13、17 这种随手拖出来的间距。</p>
+<p><strong>规则三：字号只用三级</strong></p>
+<ul>
+<li>页面标题 20–24</li>
+<li>图表标题 12–14</li>
+<li>正文/标签 9–10</li>
+</ul>
+<p>字号超过三级，读者会分不清层次。</p>
+<h2 id="颜色不是在调色是在分区">颜色不是在调色，是在分区</h2>
+<ul>
+<li>主色 1 个（品牌色）</li>
+<li>强调色 1 个（只给最重要的那条线/那个数）</li>
+<li>中性灰用于其他</li>
+</ul>
+<p><strong>同一页上，被强调的只应该有一个。</strong> 两个都强调，等于都不强调。</p>
+<h2 id="最常见的错误">最常见的错误</h2>
+<blockquote>
+<p>用「对齐」面板的「平均分布」把图铺满。</p>
+</blockquote>
+<p>铺满会让间距变得又小又乱。宁可少放一张图，也不要挤。</p>
+<h2 id="自查清单发布前三十秒过一遍">自查清单（发布前三十秒过一遍）</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> 所有左边缘在同一条线上</li>
+<li class="task-list-item"><input type="checkbox" disabled> 间距只有两种，且是 8 的倍数</li>
+<li class="task-list-item"><input type="checkbox" disabled> 字号不超过三级</li>
+<li class="task-list-item"><input type="checkbox" disabled> 只有一处强调色</li>
+<li class="task-list-item"><input type="checkbox" disabled> 页面上没有一张「为了填满而放」的图</li>
+</ul>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>好看来自对齐、留白和克制。三条守住，普通图也能显得专业。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 23 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/slicers/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">切片器放十个，没人知道该点哪个</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/mobile-report/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">手机上打不开的报表，等于没做</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

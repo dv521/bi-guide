@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="筛选是给读者的工具，不是百宝箱"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/slicers/"><meta property="og:title" content="22 切片器放十个，没人知道该点哪个 | Power BI 零基础教程"><meta property="og:description" content="筛选是给读者的工具，不是百宝箱"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/slicers/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="可视化"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>22 切片器放十个，没人知道该点哪个 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>22 切片器放十个，没人知道该点哪个</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 入门 · 更新 2026.12.08</span></p><p class="article-header__summary">筛选是给读者的工具，不是百宝箱</p><div class="article-meta"><span>第 22 讲</span><span>可视化</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#切片器不是越多越好" data-toc-link="切片器不是越多越好">切片器不是越多越好</a><a class="toc__link" href="#三层筛选设计" data-toc-link="三层筛选设计">三层筛选设计</a><a class="toc__link" href="#三个具体做法" data-toc-link="三个具体做法">三个具体做法</a><a class="toc__link" href="#一个被忽略的细节默认状态" data-toc-link="一个被忽略的细节默认状态">一个被忽略的细节：默认状态</a><a class="toc__link" href="#最常见的错误" data-toc-link="最常见的错误">最常见的错误</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>筛选是给读者的工具，不是给自己看的百宝箱。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>报表左边竖着一列切片器：日期、大区、省份、城市、渠道、品类、价格带、客户等级、业务员、是否退货……</p>
+<p>十个。读者点了一个，图上数字变了，然后就不知道怎么回到原样了。</p>
+<h2 id="切片器不是越多越好">切片器不是越多越好</h2>
+<p>每多一个切片器，读者就多一次决策：<strong>我要不要点它？</strong></p>
+<ul>
+<li>3 个以内：读者会尝试</li>
+<li>5 个以上：读者会放弃，直接看默认状态</li>
+</ul>
+<p>判断标准：<strong>这个筛选，读者真的会自己调吗？</strong> 不会调的，就别放。</p>
+<h2 id="三层筛选设计">三层筛选设计</h2>
+<p><strong>第一层：常用筛选（1–3 个，放页面上）</strong></p>
+<ul>
+<li>时间范围（本月/上月/本季）</li>
+<li>大区或业务线</li>
+</ul>
+<p><strong>第二层：次要筛选（收进筛选器面板）</strong></p>
+<p>品类、渠道这些偶尔用的，放在页面右侧的「筛选器」区域，默认收起。</p>
+<p><strong>第三层：备用筛选（放到明细页）</strong></p>
+<p>业务员、客户等级这类，只在明细页提供。</p>
+<h2 id="三个具体做法">三个具体做法</h2>
+<p><strong>一、日期用相对日期切片器</strong></p>
+<p>「最近 7 天 / 最近 30 天 / 本季度」比日历控件好用得多——读者不用自己算起止日期。</p>
+<p><strong>二、层级切片器</strong></p>
+<p>大区→省份→城市，用一个切片器做层级下钻，而不是三个切片器各占一列。</p>
+<p><strong>三、多页同步</strong></p>
+<p>同一个切片器放在第一页，其他页也要跟着筛——用「同步切片器」（视图 → 同步切片器），勾选要同步的页面。</p>
+<p>否则读者在第一页筛了「华东」，跳到第二页发现又是全国，会以为数据错了。</p>
+<h2 id="一个被忽略的细节默认状态">一个被忽略的细节：默认状态</h2>
+<p>报表打开时的默认筛选，就是大多数读者看到的唯一状态。</p>
+<ul>
+<li>默认显示「本月」，而不是「全部历史」——后者数字大、故事弱</li>
+<li>默认按金额降序，让第一名在左上角</li>
+<li>默认不要叠加太多条件，否则读者一打开就是空白</li>
+</ul>
+<h2 id="最常见的错误">最常见的错误</h2>
+<blockquote>
+<p>把自己分析时用的所有筛选都放上去，包括测试用的。</p>
+</blockquote>
+<p>读者不知道哪个是「正式的」。<strong>留三个最常用的，剩下的收起来。</strong></p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>切片器每多一个，读者的耐心就少一分。留常用的，其余的收进面板或明细页。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 22 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/one-page-one-question/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">一页报表，只回答一个问题</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/layout-alignment/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">图不好看，多半是没对齐</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

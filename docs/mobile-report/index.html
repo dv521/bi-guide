@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="一半以上的老板是在手机上看数的"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/mobile-report/"><meta property="og:title" content="24 手机上打不开的报表，等于没做 | Power BI 零基础教程"><meta property="og:description" content="一半以上的老板是在手机上看数的"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/mobile-report/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="可视化"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>24 手机上打不开的报表，等于没做 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>24 手机上打不开的报表，等于没做</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 进阶 · 更新 2026.12.08</span></p><p class="article-header__summary">一半以上的老板是在手机上看数的</p><div class="article-meta"><span>第 24 讲</span><span>可视化</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#手机视图不是缩放" data-toc-link="手机视图不是缩放">手机视图不是缩放</a><a class="toc__link" href="#手机版的三条硬规则" data-toc-link="手机版的三条硬规则">手机版的三条硬规则</a><a class="toc__link" href="#最重要的一条结论放最上" data-toc-link="最重要的一条结论放最上">最重要的一条：结论放最上</a><a class="toc__link" href="#一个现实问题竖屏-vs-横屏" data-toc-link="一个现实问题竖屏-vs-横屏">一个现实问题：竖屏 vs 横屏</a><a class="toc__link" href="#最常见的错误" data-toc-link="最常见的错误">最常见的错误</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>一半以上的老板是在手机上看数的。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>电脑上排版精良的报表，手机上打开：</p>
+<ul>
+<li>字小到要放大</li>
+<li>横着看要左右拖</li>
+<li>KPI 卡片挤成一列，看不到底</li>
+<li>图表标签全糊在一起</li>
+</ul>
+<h2 id="手机视图不是缩放">手机视图不是缩放</h2>
+<p>Power BI 服务和移动端支持「手机布局」：给每一页单独排一版竖屏。</p>
+<p><strong>路径</strong>：Power BI 服务 → 打开报表 → 编辑 → 视图 → 手机布局 → 把字段拖进手机画布。</p>
+<p>这不是把桌面版缩小，而是<strong>重新排一版</strong>：同一条数据，换一种摆法。</p>
+<h2 id="手机版的三条硬规则">手机版的三条硬规则</h2>
+<p><strong>一、一屏只放一件事</strong></p>
+<p>桌面一页放四个图，手机一屏只放 1–2 个。其余往下滚。</p>
+<p>竖屏的高宽比是 2:1 左右，横向空间极少——横向并排的内容全部要改成纵向堆叠。</p>
+<p><strong>二、字要大</strong></p>
+<ul>
+<li>正文最小 12，建议 14</li>
+<li>KPI 数字 32 以上</li>
+<li>图表标签能省则省，靠工具提示补</li>
+</ul>
+<p><strong>三、图表换形态</strong></p>
+<table>
+<thead>
+<tr>
+<th>桌面</th>
+<th>手机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>横向条形图（10 项）</td>
+<td>前 5 项，其余归「其他」</td>
+</tr>
+<tr>
+<td>折线图（24 个月）</td>
+<td>最近 6–12 个月</td>
+</tr>
+<tr>
+<td>明细表（15 列）</td>
+<td>换卡片列表，只留 3 列</td>
+</tr>
+</tbody>
+</table>
+<h2 id="最重要的一条结论放最上">最重要的一条：结论放最上</h2>
+<p>手机屏幕只有一屏高。<strong>第一屏必须能看到结论</strong>，不能让人先滚两屏才看到关键数字。</p>
+<p>顺序：结论句 → 核心数字（1–3 个）→ 趋势 → 明细。</p>
+<h2 id="一个现实问题竖屏-vs-横屏">一个现实问题：竖屏 vs 横屏</h2>
+<ul>
+<li>微信、钉钉里打开，多数是竖屏</li>
+<li>老板可能横过来看</li>
+</ul>
+<p>稳妥做法：竖屏布局为主，关键图表宽度占满屏、高度适中——横过来也不至于变形太厉害。</p>
+<h2 id="最常见的错误">最常见的错误</h2>
+<blockquote>
+<p>只做桌面版，然后在群里说「手机上也能看」。</p>
+</blockquote>
+<p>能打开不等于能看。<strong>读者打不开、看不清，就会退回「你直接告诉我数字」</strong>——那这张报表的意义就没了。</p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>手机版是重新排一版，不是缩小一版。第一屏给结论，一屏一件事，字要大。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 24 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/layout-alignment/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">图不好看，多半是没对齐</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/color-discipline/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">一页用七种颜色，就没人看得出重点</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

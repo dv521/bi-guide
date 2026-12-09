@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="颜色是信息，不是装饰"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/color-discipline/"><meta property="og:title" content="25 一页用七种颜色，就没人看得出重点 | Power BI 零基础教程"><meta property="og:description" content="颜色是信息，不是装饰"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/color-discipline/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="可视化"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>25 一页用七种颜色，就没人看得出重点 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>25 一页用七种颜色，就没人看得出重点</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 入门 · 更新 2026.12.08</span></p><p class="article-header__summary">颜色是信息，不是装饰</p><div class="article-meta"><span>第 25 讲</span><span>可视化</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#颜色的三个用途" data-toc-link="颜色的三个用途">颜色的三个用途</a><a class="toc__link" href="#具体做法" data-toc-link="具体做法">具体做法</a><a class="toc__link" href="#三个易犯的错误" data-toc-link="三个易犯的错误">三个易犯的错误</a><a class="toc__link" href="#自查" data-toc-link="自查">自查</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>颜色是信息，不是装饰。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>Power BI 默认会给每个系列自动配色：蓝、橙、灰、黄、青、紫、绿。</p>
+<p>七个系列七个颜色，图看着挺热闹。领导问：「哪个是问题？」</p>
+<h2 id="颜色的三个用途">颜色的三个用途</h2>
+<table>
+<thead>
+<tr>
+<th>用途</th>
+<th>怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>分类</strong></td>
+<td>不同类别不同色——类别 ≤4 个时才成立</td>
+</tr>
+<tr>
+<td><strong>强调</strong></td>
+<td>一个主色 + 一个强调色，只突出一个对象</td>
+</tr>
+<tr>
+<td><strong>状态</strong></td>
+<td>绿=好、红=坏、灰=中性，全站统一</td>
+</tr>
+</tbody>
+</table>
+<p>第 2 种和第 3 种最有用，第 1 种最容易被滥用。</p>
+<h2 id="具体做法">具体做法</h2>
+<p><strong>一、主色 + 强调色</strong></p>
+<ul>
+<li>主色：品牌色（或一个沉稳的蓝）</li>
+<li>强调色：只给「要说的那一条」</li>
+<li>其余统一用灰</li>
+</ul>
+<p>比如「华东连续三月下滑」——华东那根柱用强调色，其他全灰。一眼就看到。</p>
+<p><strong>二、状态色要固定</strong></p>
+<ul>
+<li>达标 = 绿 <code>#2E7D5B</code></li>
+<li>预警 = 橙 <code>#C4703A</code></li>
+<li>危险 = 红 <code>#B3403C</code></li>
+</ul>
+<p>不要今天用红表示「下降」，明天用红表示「促销」。</p>
+<p><strong>三、不要用红绿区分唯一信息</strong></p>
+<p>约 8% 的男性有红绿色弱。红绿是最常见的搭配，也是最不该单独依赖的搭配。</p>
+<p>判断标准：<strong>把图转成灰度，信息还在不在？</strong> 不在，就加第二个信号（标签、形状、位置）。</p>
+<h2 id="三个易犯的错误">三个易犯的错误</h2>
+<p><strong>一、彩虹色阶</strong></p>
+<p>从蓝到红连续渐变表示金额——中间那些颜色没有直觉含义，读者读不出来。</p>
+<p>金额用单色深浅，或者直接用条形长度。</p>
+<p><strong>二、品牌色硬套</strong></p>
+<p>品牌色是玫红，于是所有图都用玫红——同质化后没有重点。</p>
+<p>品牌色可以只用在标题、页签，图表里用中性色 + 一个强调。</p>
+<p><strong>三、背景用深色，配浅灰字</strong></p>
+<p>看着高级，手机上反光、看久了累。</p>
+<p><strong>正文底用纸白，字用深墨</strong>——这也是本书所有示例的做法。</p>
+<h2 id="自查">自查</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> 一页的主色 ≤3 个</li>
+<li class="task-list-item"><input type="checkbox" disabled> 只有一个对象被强调</li>
+<li class="task-list-item"><input type="checkbox" disabled> 状态色全站一致</li>
+<li class="task-list-item"><input type="checkbox" disabled> 转灰度后信息仍可读</li>
+<li class="task-list-item"><input type="checkbox" disabled> 文字与背景对比度够（正文至少 4.5:1）</li>
+</ul>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>颜色用来指路，不用来装饰。一个主色、一个强调色、一套状态色，够了。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 25 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/mobile-report/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">手机上打不开的报表，等于没做</span></a><span class="article-nav__item article-nav__item--empty article-nav__item--next"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">已经是最后一篇</span></span></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

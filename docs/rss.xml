@@ -7,6 +7,46 @@
     <language>zh-CN</language>
     <lastBuildDate>Mon, 07 Dec 2026 16:00:00 GMT</lastBuildDate>
     <item>
+      <title>25 一页用七种颜色，就没人看得出重点</title>
+      <link>https://dv521.github.io/bi-guide/color-discipline/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/color-discipline/</guid>
+      <description>颜色是信息，不是装饰</description>
+      <category>可视化</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>24 手机上打不开的报表，等于没做</title>
+      <link>https://dv521.github.io/bi-guide/mobile-report/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/mobile-report/</guid>
+      <description>一半以上的老板是在手机上看数的</description>
+      <category>可视化</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>23 图不好看，多半是没对齐</title>
+      <link>https://dv521.github.io/bi-guide/layout-alignment/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/layout-alignment/</guid>
+      <description>排版不是审美，是让眼睛少花力气</description>
+      <category>可视化</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>22 切片器放十个，没人知道该点哪个</title>
+      <link>https://dv521.github.io/bi-guide/slicers/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/slicers/</guid>
+      <description>筛选是给读者的工具，不是百宝箱</description>
+      <category>可视化</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>21 一页报表，只回答一个问题</title>
+      <link>https://dv521.github.io/bi-guide/one-page-one-question/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/one-page-one-question/</guid>
+      <description>什么都想放，等于什么都没说清</description>
+      <category>可视化</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>20 图表标题别写「各区域销售额」</title>
       <link>https://dv521.github.io/bi-guide/conclusion-titles/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/conclusion-titles/</guid>
