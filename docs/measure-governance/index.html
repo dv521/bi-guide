@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="命名和分组不是洁癖，是让别人看得懂"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/measure-governance/"><meta property="og:title" content="19 度量值堆到 40 个，就没人敢改了 | Power BI 零基础教程"><meta property="og:description" content="命名和分组不是洁癖，是让别人看得懂"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/measure-governance/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="建模"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>19 度量值堆到 40 个，就没人敢改了 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>19 度量值堆到 40 个，就没人敢改了</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 进阶 · 更新 2026.12.08</span></p><p class="article-header__summary">命名和分组不是洁癖，是让别人看得懂</p><div class="article-meta"><span>第 19 讲</span><span>建模</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#三个动作管半年" data-toc-link="三个动作管半年">三个动作，管半年</a><a class="toc__link" href="#基础度量--业务度量" data-toc-link="基础度量--业务度量">基础度量 + 业务度量</a><a class="toc__link" href="#格式也统一" data-toc-link="格式也统一">格式也统一</a><a class="toc__link" href="#最常见的错误" data-toc-link="最常见的错误">最常见的错误</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>命名和分组，不是洁癖，是让别人看得懂。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>做了两个月，度量值面板里变成这样：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>销售额</span></span>
+<span class="line"><span>销售额2</span></span>
+<span class="line"><span>销售额_修正</span></span>
+<span class="line"><span>销售额(含税)</span></span>
+<span class="line"><span>销售额 最终</span></span>
+<span class="line"><span>销售额最终2</span></span>
+<span class="line"><span>测试用的</span></span></code></pre>
+<p>四十多个，没人知道哪个是现在用的。改一个字怕影响别的图，于是又复制一个「最终3」。</p>
+<h2 id="三个动作管半年">三个动作，管半年</h2>
+<p><strong>一、命名统一</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>基础：销售额 / 订单数 / 客户数</span></span>
+<span class="line"><span>比率：客单价 / 毛利率 / 退款率</span></span>
+<span class="line"><span>对比：销售额同比 / 销售额环比 / 销售额占比</span></span></code></pre>
+<p>规则：</p>
+<ul>
+<li>中文名，不用拼音缩写</li>
+<li>不加「最终」「新版」「测试」——要改就改，别复制</li>
+<li>比率类一定带「率」或「占比」，一看就知道是百分比</li>
+</ul>
+<p><strong>二、用显示文件夹分组</strong></p>
+<p>在「模型」视图里给度量值设置「显示文件夹」：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>01 基础度量</span></span>
+<span class="line"><span>02 比率</span></span>
+<span class="line"><span>03 对比</span></span>
+<span class="line"><span>04 图表辅助（动态标题、颜色标记）</span></span></code></pre>
+<p>面板立刻从一坨变成四组。</p>
+<p><strong>三、建一张空表专放度量值</strong></p>
+<p>新建一张只含一列的占位表（比如 <code>_度量值</code>），把所有度量值放进去。</p>
+<p>好处：度量值不再散落在各张业务表下，一眼能找到全部；也避免「这个度量值属于哪张表」的混乱。</p>
+<h2 id="基础度量--业务度量">基础度量 + 业务度量</h2>
+<p>分两层写：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>基础层（只算，不带筛选逻辑）</span></span>
+<span class="line"><span>销售额 = SUM(订单[实付金额])</span></span>
+<span class="line"><span>订单数 = DISTINCTCOUNT(订单[订单号])</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>业务层（引用基础层，加口径）</span></span>
+<span class="line"><span>客单价 = DIVIDE([销售额], [订单数])</span></span>
+<span class="line"><span>销售额同比 = DIVIDE([销售额] - [去年同期], [去年同期])</span></span></code></pre>
+<p>好处：口径变了只改一层；排查问题也能逐层验证——先看基础层对不对，再看业务层。</p>
+<p><strong>别把 <code>SUM(...)</code> 直接写进每一个业务度量值</strong>，那等于把口径抄了十遍。</p>
+<h2 id="格式也统一">格式也统一</h2>
+<ul>
+<li>金额：千分位，0 或 2 位小数</li>
+<li>百分比：1 位小数</li>
+<li>数量：整数</li>
+</ul>
+<p>在度量值的「格式」里设死。否则同一页上会出现「1,234」「1234.5」「1234.50」三种写法。</p>
+<h2 id="最常见的错误">最常见的错误</h2>
+<blockquote>
+<p>为了「不改动原来的」，每改一次就复制一个新度量值。</p>
+</blockquote>
+<p>三个月后没人记得哪个在用，报表上挂了三个版本的「销售额」，数字还不一样。</p>
+<p><strong>要改就改原处</strong>——Power BI 的度量值被引用，改一次全部生效，这才是它比复制粘贴强的地方。</p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>度量值要像指标字典一样管理：命名有规则、分组有层次、口径只有一份。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 19 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/model-performance/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">报表打开要等半分钟，问题在模型</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/conclusion-titles/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">图表标题别写「各区域销售额」</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

@@ -7,6 +7,46 @@
     <language>zh-CN</language>
     <lastBuildDate>Mon, 07 Dec 2026 16:00:00 GMT</lastBuildDate>
     <item>
+      <title>20 图表标题别写「各区域销售额」</title>
+      <link>https://dv521.github.io/bi-guide/conclusion-titles/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/conclusion-titles/</guid>
+      <description>标题是结论位，不是栏目名</description>
+      <category>可视化</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>19 度量值堆到 40 个，就没人敢改了</title>
+      <link>https://dv521.github.io/bi-guide/measure-governance/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/measure-governance/</guid>
+      <description>命名和分组不是洁癖，是让别人看得懂</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>18 报表打开要等半分钟，问题在模型</title>
+      <link>https://dv521.github.io/bi-guide/model-performance/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/model-performance/</guid>
+      <description>卡顿九成不是电脑不行，是模型太重</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>17 大宽表好做，但会越用越痛</title>
+      <link>https://dv521.github.io/bi-guide/star-schema/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/star-schema/</guid>
+      <description>一张表什么都有，一年后没人改得动</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>16 口径不定死，报表就永远对不上</title>
+      <link>https://dv521.github.io/bi-guide/metric-definition/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/metric-definition/</guid>
+      <description>同一个客单价，两个人能算出三个数</description>
+      <category>建模</category>
+      <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>15 双向筛选看着好用，其实是隐患</title>
       <link>https://dv521.github.io/bi-guide/bidirectional-filter/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/bidirectional-filter/</guid>
