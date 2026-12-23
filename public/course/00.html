@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>路线图：10 讲学会数据分析</title><style>
+:root{--bg:#fbf8f2;--card:#ffffff;--ink:#1c1a17;--muted:#605c54;--line:#e6dfd2;--accent:#0b6e7a}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:17px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+ padding:18px 16px 64px;max-width:820px;margin:0 auto;word-break:break-word}
+h1{font-size:23px;line-height:1.4;margin:6px 0 14px;letter-spacing:.3px}
+h2{font-size:19px;margin:26px 0 8px;padding-left:10px;border-left:4px solid var(--accent);line-height:1.4}
+h3{font-size:17px;margin:18px 0 6px;color:var(--accent)}
+p{margin:8px 0}
+ul{padding-left:20px;margin:8px 0}
+li{margin:5px 0}
+strong{font-weight:700}
+code{background:#f1ebdd;padding:1px 5px;border-radius:4px;font-size:.92em}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+th{background:#f2ecdf;font-weight:700;font-size:13.5px;color:#4a463f}
+tr:last-child td{border-bottom:0}
+.hint{background:#eef6f6;border-left:3px solid var(--accent);border-radius:8px;padding:10px 12px;margin:14px 0;font-size:15.5px;color:#26464b}
+.nav{display:flex;justify-content:space-between;gap:10px;margin:30px 0 0;font-size:15px}
+.nav a,.home{color:var(--accent);text-decoration:none;border:1px solid #bfd9dc;padding:8px 14px;border-radius:999px;background:#fff}
+.home{display:inline-block;margin-bottom:6px;font-size:14px}
+@media (max-width:640px){
+ table{background:none;border-radius:0}
+ thead{display:none}
+ tbody,tr,td,th{display:block;width:100%}
+ tr{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px 12px}
+ td{border:0;padding:6px 0;font-size:15.5px;display:flex;gap:8px;align-items:flex-start}
+ td::before{content:attr(data-label);flex:0 0 30%;color:#8a8477;font-size:13px;line-height:1.9}
+ td:first-child{font-weight:700;font-size:16.5px;display:block;padding-top:8px}
+ td:first-child::before{display:none}
+}
+</style></head>
+<body><a class="home" href="./index.html">全流程数据分析 · 目录</a>
+<h1>全流程数据分析 · 新手路线图（10 讲）</h1>
+<p><strong>目标</strong>：一个没做过分析的人，跟着做完 10 讲，能独立完成一次完整的经营分析——从接到需求，到出报告，再到落地与监控。</p>
+<p><strong>案例</strong>：内蒙古某批发商（4 店 / 6 品 / 7 业务员 / 260 客户 / 35 个月），数据在本包 <code>数据/</code> 里，全程只用这一套。</p>
+<p><strong>工具</strong>：Excel（第 1–4 讲）＋ Power BI Desktop（第 5 讲起，免费版够用）。</p>
+<h2>十讲安排</h2>
+<table><thead><tr><th>讲</th><th>对应阶段</th><th>你会学到</th><th>学完的产出</th></tr></thead><tbody><tr><td data-label="讲">1</td><td data-label="对应阶段">阶段 0</td><td data-label="你会学到">什么是数据分析、8 阶段地图、写《分析任务书》</td><td data-label="学完的产出">你的一份任务书</td></tr><tr><td data-label="讲">2</td><td data-label="对应阶段">阶段 1</td><td data-label="你会学到">数据从哪来、一张表「一行是什么」、粒度与主键</td><td data-label="学完的产出">数据源清单</td></tr><tr><td data-label="讲">3</td><td data-label="对应阶段">阶段 2（上）</td><td data-label="你会学到">数据体检六项、原始版 12 个坑怎么查</td><td data-label="学完的产出">质量问题清单</td></tr><tr><td data-label="讲">4</td><td data-label="对应阶段">阶段 2（下）</td><td data-label="你会学到">Power Query 清洗 12 步（去重、小计、日期、金额、别名）</td><td data-label="学完的产出">一张能用的干净表</td></tr><tr><td data-label="讲">5</td><td data-label="对应阶段">阶段 3</td><td data-label="你会学到">探索性分析：规模、趋势、结构、分布（均值 vs 中位）</td><td data-label="学完的产出">一页 EDA 摘要</td></tr><tr><td data-label="讲">6</td><td data-label="对应阶段">阶段 4</td><td data-label="你会学到">指标与度量值、星型模型、时间智能</td><td data-label="学完的产出">数据模型 + 6 个度量值</td></tr><tr><td data-label="讲">7</td><td data-label="对应阶段">阶段 5</td><td data-label="你会学到">拆解与归因：量价拆分、贡献度、促销期对比</td><td data-label="学完的产出">归因瀑布图</td></tr><tr><td data-label="讲">8</td><td data-label="对应阶段">阶段 6</td><td data-label="你会学到">图表选型、一页结论、报告骨架</td><td data-label="学完的产出">一份 PDF 报告</td></tr><tr><td data-label="讲">9</td><td data-label="对应阶段">阶段 7</td><td data-label="你会学到">把结论变成动作：责任人、目标、期限、优先级</td><td data-label="学完的产出">行动建议表</td></tr><tr><td data-label="讲">10</td><td data-label="对应阶段">阶段 8</td><td data-label="你会学到">看板、月度监控、复盘、口径沉淀</td><td data-label="学完的产出">月度经营看板</td></tr></tbody></table>
+<h2>每一讲的固定结构（学会一次，以后自己也能学）</h2>
+<p>1. <strong>这一讲解决什么问题</strong>（1 句）</p>
+<p>2. <strong>讲清楚</strong>（概念 + 为什么，不超过 300 字）</p>
+<p>3. <strong>动手</strong>（点哪个菜单、填什么，一步一步）</p>
+<p>4. <strong>检查点</strong>（做到什么程度算过，2–4 条）</p>
+<p>5. <strong>常见错法</strong>（把新手最常踩的列出来）</p>
+<p>6. <strong>动手作业</strong>（10 分钟内能完成，用你手上真实的数据）</p>
+<h2>三条学习原则</h2>
+<ul><li><strong>每一步都有产出物</strong>，不是只看不做</li><li><strong>所有结论必须有对比</strong>（同比 / 目标 / 同类），没有基线不下结论</li><li><strong>数字要能对上</strong>：先对账（总额对得上），再分析</li></ul>
+<h2>起点材料（本包内）</h2>
+<ul><li><code>数据/1-0 总销售数据_原始版.xlsx</code>（脏数据，第 3–4 讲用）</li><li><code>数据/1-0 总销售数据_修订版.xlsx</code>（干净数据，第 5 讲起用）</li><li><code>说明与报告/数据字典_销售分析教学数据集_v4.pdf</code>（第 2 讲起随时查）</li><li><code>说明与报告/案例数据包说明.pdf</code>（第 1 讲的任务书在第二节）</li><li><code>说明与报告/销售结构分析报告_v4_2024-2026.pdf</code>（第 8 讲的成品参考）</li></ul>
+<div class="nav"><span></span><a href="01.html">下一讲 →</a></div></body></html>
