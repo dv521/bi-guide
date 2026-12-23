@@ -67,3 +67,7 @@ draft: false
 范围（要写「不含什么」）：
 验收（谁看、看什么算完成）：
 ```
+
+---
+
+**本篇数据**：[下载 总销售数据_修订版_v4.xlsx](/bi-guide/files/sales-data-v4.xlsx)
