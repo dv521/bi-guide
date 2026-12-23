@@ -12,7 +12,7 @@ export const volumes: Volume[] = [
   {
     id: "practice",
     number: "01",
-    title: "实战",
+    title: "全流程",
     total: 10,
     description: "拿一套真实业务数据，从问题定义一路做到看板与复盘。",
     placeholder: "动手之前，先把问题问对",

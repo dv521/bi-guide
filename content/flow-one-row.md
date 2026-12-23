@@ -2,7 +2,7 @@
 title: "02 一张表里，一行到底是什么"
 slug: "flow-one-row"
 order: 2
-category: "实战"
+category: "全流程"
 summary: "一行是订单、还是订单里的一种商品？这一步错了，后面每个数都错。"
 fields: 4
 pitfalls: 3
