@@ -971,3 +971,7 @@ a.article-nav__item:hover {
 @media (max-width: 400px) {
   .hero h1 { font-size: clamp(27px, 8.2vw, 36px); }
 }
+
+.course-head{margin:34px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line,#e6dfd2);font-size:15px;color:#5c5850}
+.course-head b{color:#0b6e7a;margin-right:6px}
+.course-head span{float:right;font-size:13px;color:#8a8477}

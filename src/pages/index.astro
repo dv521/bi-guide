@@ -29,7 +29,7 @@ const displayTitle = (title: string) => title.replace(/^\d+\s+/, "");
     <section class="hero" aria-labelledby="home-title">
       <p class="eyebrow">Power BI / Field notes</p>
       <h1 id="home-title"><span class="hero-line">把脏数据，</span><span class="hero-line">变成可复用的模型。</span></h1>
-      <p class="hero__copy">六辑五十篇，一篇只解决一个问题。</p>
+      <p class="hero__copy">课程 1 讲流程，课程 2 讲工具；五十篇，一篇只解决一个问题。</p>
       <div class="hero__meta" aria-label="教程概况">
         <span>{publishedTotal} / {plannedTotal} 已发布</span>
       </div>
@@ -37,11 +37,18 @@ const displayTitle = (title: string) => title.replace(/^\d+\s+/, "");
 
     <section class="catalog" id="catalog" aria-labelledby="catalog-title">
       <div class="catalog__head">
-        <h2 class="catalog__title" id="catalog-title">分析目录</h2>
-        <span class="catalog__count">按学习顺序排列</span>
+        <h2 class="catalog__title" id="catalog-title">课程目录</h2>
+        <span class="catalog__count">先流程，后工具</span>
       </div>
       {
-        volumesWithArticles.map((volume) => (
+        [1, 2].map((courseNo) => (
+          <>
+            <p class="course-head">
+              <b>课程 {courseNo}</b>
+              {courseNo === 1 ? "全流程数据分析" : "Power BI 零基础"}
+              <span>{courseNo === 1 ? "讲流程 · 10 篇" : "讲工具 · 40 篇"}</span>
+            </p>
+            {volumesWithArticles.filter((volume) => volume.course === courseNo).map((volume) => (
           <section class="volume" id={volume.id} aria-labelledby={`${volume.id}-title`}>
             <div class="volume__label">
               <a class="volume__number" href={`${base}v/${volume.id}/`}>{volume.number}</a>
@@ -85,6 +92,8 @@ const displayTitle = (title: string) => title.replace(/^\d+\s+/, "");
               }
             </ul>
           </section>
+            ))}
+          </>
         ))
       }
     </section>
