@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="一行是订单、还是订单里的一种商品？这一步错了，后面每个数都错。"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/flow-02-one-row/"><meta property="og:title" content="02 一张表里，一行到底是什么 | Power BI 零基础教程"><meta property="og:description" content="一行是订单、还是订单里的一种商品？这一步错了，后面每个数都错。"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/flow-02-one-row/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="全流程"><meta property="article:modified_time" content="2026-12-13T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>02 一张表里，一行到底是什么 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.C7bLAhe7.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>02 一张表里，一行到底是什么</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 入门 · 更新 2026.12.13</span></p><p class="article-header__summary">一行是订单、还是订单里的一种商品？这一步错了，后面每个数都错。</p><div class="article-meta"><span>第 02 讲</span><span>全流程</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#现象" data-toc-link="现象">现象</a><a class="toc__link" href="#怎么查30-秒出答案" data-toc-link="怎么查30-秒出答案">怎么查（30 秒出答案）</a><a class="toc__link" href="#顺带认清两类表" data-toc-link="顺带认清两类表">顺带认清两类表</a><a class="toc__link" href="#最常见的错误" data-toc-link="最常见的错误">最常见的错误</a><a class="toc__link" href="#今天就做一次5-分钟" data-toc-link="今天就做一次5-分钟">今天就做一次（5 分钟）</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>一行是什么，决定了你能怎么算。</p>
+</blockquote>
+<h2 id="现象">现象</h2>
+<p>拿到销售明细，第一反应是「一共多少条，一共多少钱」。</p>
+<p>但导出表里，<strong>一行往往不是一笔订单</strong>，而是订单里的<strong>一种商品</strong>。一个客户买了 3 种东西，就是 3 行。</p>
+<p>这时候你算「平均每单多少钱」：</p>
+<ul>
+<li>按行数算：2,497 万 ÷ 1,000 行 = 2.50 万 —— <strong>这是「每个产品行」的平均</strong></li>
+<li>按订单算：2,497 万 ÷ 723 单 = 3.45 万 —— <strong>这才是客单价</strong></li>
+</ul>
+<p>同一份数据，两个数差 38%。<strong>不是谁算错，是「一行」理解不同。</strong></p>
+<h2 id="怎么查30-秒出答案">怎么查（30 秒出答案）</h2>
+<p>打开案例数据，做三件事：</p>
+<ol>
+<li><strong>看去重后的数量</strong>：销售数据有 1,000 行，但 <code>订单ID</code> 去重后只有 <strong>723</strong> 个 → 说明有订单多行</li>
+<li><strong>看分布</strong>：每单行数 = 1 的有 514 单、2 的有 141 单、3 的有 68 单 → <strong>28.9% 的订单是多产品</strong></li>
+<li><strong>找主键</strong>：<code>订单ID</code> 单独不唯一；<code>订单ID + 产品ID</code> 才唯一 → 所以这一行是「订单 × 产品」</li>
+</ol>
+<p>这三步在 Excel 里就能做（数据 → 删除重复，看剩几行），不用写代码。</p>
+<h2 id="顺带认清两类表">顺带认清两类表</h2>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>长什么样</th>
+<th>本例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>事实表</strong>（一行是一次发生的事）</td>
+<td>行数多、每行有数字</td>
+<td>销售数据（1,000 行）</td>
+</tr>
+<tr>
+<td><strong>维度表</strong>（一行是一个「谁」）</td>
+<td>行数少、用来分类</td>
+<td>产品 6、客户 260、促销 18、店铺 4、业务员 7</td>
+</tr>
+</tbody>
+</table>
+<p>四张计划表（店铺 / 人员 / 月度）比较特殊：既是维度，也是目标——<strong>建模型时不能和销售数据混在一起直接加总</strong>。</p>
+<h2 id="最常见的错误">最常见的错误</h2>
+<blockquote>
+<p><strong>把「行数」当成「订单数」。</strong> 客单价、单笔件数、连单率全都会错，而且错得看不出来。</p>
+</blockquote>
+<p>第二个：<strong>拿 <code>订单ID</code> 当唯一键去关联</strong>。它是「订单级」，但每行都有——关联一对多会带来重复计数。</p>
+<p>第三个：<strong>忘了计划表是年度的、另一张是月度的</strong>。年度 2,500 万和月度 950 万不是一回事，相加必错。</p>
+<h2 id="今天就做一次5-分钟">今天就做一次（5 分钟）</h2>
+<p>打开 <code>数据/总销售数据_修订版_v4.xlsx</code>：</p>
+<ol>
+<li>选 <code>订单ID</code> 列 → 数据 → 删除重复 → 看剩几行（答案是 <strong>723</strong>）</li>
+<li>算两个数：总金额 ÷ 1,000 行，和 总金额 ÷ 723 单 —— 记下差值</li>
+<li>写下你手上数据里「一行」代表什么，一句话</li>
+</ol>
+<p><strong>这一句话，写不出来就先别导数据。</strong></p>
+<hr>
+<p><strong>本篇数据</strong>：<a href="/bi-guide/files/sales-data-v4.xlsx">下载 总销售数据_修订版_v4.xlsx</a></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/flow-01-ask-first/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">动手之前，先把问题问对</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/wrong-edition/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">装错版本，后面全白做</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

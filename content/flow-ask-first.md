@@ -1,6 +1,6 @@
 ---
 title: "01 动手之前，先把问题问对"
-slug: "flow-ask-first"
+slug: "flow-01-ask-first"
 order: 1
 category: "全流程"
 summary: "「帮我分析下销售」不是一个能回答的问题。加上时间、维度、对比，它才是。"

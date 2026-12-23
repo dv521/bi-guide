@@ -10,7 +10,7 @@ export interface Volume {
 
 export const volumes: Volume[] = [
   {
-    id: "practice",
+    id: "workflow",
     number: "01",
     title: "全流程",
     total: 10,
