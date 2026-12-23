@@ -319,6 +319,22 @@
       <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
     </item>
     <item>
+      <title>02 一张表里，一行到底是什么</title>
+      <link>https://dv521.github.io/bi-guide/flow-one-row/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/flow-one-row/</guid>
+      <description>一行是订单、还是订单里的一种商品？这一步错了，后面每个数都错。</description>
+      <category>实战</category>
+      <pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>01 动手之前，先把问题问对</title>
+      <link>https://dv521.github.io/bi-guide/flow-ask-first/</link>
+      <guid isPermaLink="true">https://dv521.github.io/bi-guide/flow-ask-first/</guid>
+      <description>「帮我分析下销售」不是一个能回答的问题。加上时间、维度、对比，它才是。</description>
+      <category>实战</category>
+      <pubDate>Sat, 12 Dec 2026 16:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>01 Power BI 和 Excel 到底差在哪</title>
       <link>https://dv521.github.io/bi-guide/excel-vs-bi/</link>
       <guid isPermaLink="true">https://dv521.github.io/bi-guide/excel-vs-bi/</guid>

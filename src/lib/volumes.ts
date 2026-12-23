@@ -48,6 +48,14 @@ export const volumes: Volume[] = [
     description: "从一次分析，走向可以重复交付的报表。",
     placeholder: "刷新、发布与交付",
   },
+  {
+    id: "practice",
+    number: "06",
+    title: "实战",
+    total: 10,
+    description: "拿一套真实业务数据，从问题定义一路做到看板与复盘。",
+    placeholder: "动手之前，先把问题问对",
+  },
 ];
 
 export const plannedTotal = volumes.reduce((sum, v) => sum + v.total, 0);

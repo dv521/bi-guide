@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="一行公式、一次验证、服务端分配"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/row-level-security/"><meta property="og:title" content="37 一份报表，十个人看十份数据 | Power BI 零基础教程"><meta property="og:description" content="一行公式、一次验证、服务端分配"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/row-level-security/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="落地"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>37 一份报表，十个人看十份数据 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>37 一份报表，十个人看十份数据</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 5 · 坑 4 · 难度 高阶 · 更新 2026.12.08</span></p><p class="article-header__summary">一行公式、一次验证、服务端分配</p><div class="article-meta"><span>第 37 讲</span><span>落地</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#场景" data-toc-link="场景">场景</a><a class="toc__link" href="#需要准备什么" data-toc-link="需要准备什么">需要准备什么</a><a class="toc__link" href="#三步配置" data-toc-link="三步配置">三步配置</a><a class="toc__link" href="#三种常见写法" data-toc-link="三种常见写法">三种常见写法</a><a class="toc__link" href="#四个必测点" data-toc-link="四个必测点">四个必测点</a><a class="toc__link" href="#三个坑" data-toc-link="三个坑">三个坑</a><a class="toc__link" href="#今天就做一次15-分钟" data-toc-link="今天就做一次15-分钟">今天就做一次（15 分钟）</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>行级安全（RLS）：同一条链接，每个人只看到自己那部分。</p>
+</blockquote>
+<h2 id="场景">场景</h2>
+<p>10 个区域经理共用一份「销售看板」。</p>
+<p>发一个链接，等于把全部区域的数据发给每个人——谁都能看到别人的客户和毛利。</p>
+<p>做 10 份报表？维护成本会把你压垮。</p>
+<h2 id="需要准备什么">需要准备什么</h2>
+<p><strong>一张能对应到人的维表</strong>，至少两列：</p>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>区域负责人邮箱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>华东</td>
+<td><a href="mailto:zhang@company.com">zhang@company.com</a></td>
+</tr>
+<tr>
+<td>华南</td>
+<td><a href="mailto:li@company.com">li@company.com</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>邮箱必须是他们登录 Power BI 用的那个账号</strong>，不是企业微信、不是手机号。</p>
+<h2 id="三步配置">三步配置</h2>
+<h3 id="第-1-步在-desktop-里建角色">第 1 步：在 Desktop 里建角色</h3>
+<p>建模 → <strong>管理角色</strong> → 创建 → 命名 <code>区域经理</code></p>
+<p>选中 <code>区域表</code> → 在公式框输入：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[区域负责人邮箱] = USERPRINCIPALNAME()</span></span></code></pre>
+<p>保存。</p>
+<h3 id="第-2-步用以角色查看验证">第 2 步：用「以角色查看」验证</h3>
+<p>建模 → <strong>以角色查看</strong> → 勾选 <code>区域经理</code> → 输入一个测试邮箱（如 <code>zhang@company.com</code>）→ 确定。</p>
+<p><strong>看三处</strong>：</p>
+<ul>
+<li>表格里是否只剩华东</li>
+<li>KPI 卡片的数字是否跟着变小</li>
+<li>筛选器里是否只列出华东</li>
+</ul>
+<p>有一处没变 → 说明关系没打通，先回去查关系方向（区域表必须是「一」端）。</p>
+<h3 id="第-3-步发布后在服务里分配">第 3 步：发布后在服务里分配</h3>
+<p>数据集 → 安全性 → 选 <code>区域经理</code> → 添加成员 → 粘贴邮箱 → 添加 → 保存。</p>
+<p><strong>这一步最容易漏</strong>：Desktop 里配好了，服务里没分配人，所有人看到全量。</p>
+<h2 id="三种常见写法">三种常见写法</h2>
+<p><strong>按人过滤（最简单）</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[负责人邮箱] = USERPRINCIPALNAME()</span></span></code></pre>
+<p><strong>按角色过滤（一人管多区域）</strong></p>
+<p>先建一张「用户-区域」映射表，然后：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[区域] IN CALCULATETABLE(VALUES(映射表[区域]), 映射表[邮箱] = USERPRINCIPALNAME())</span></span></code></pre>
+<p><strong>按部门过滤</strong></p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[部门] = LOOKUPVALUE(员工表[部门], 员工表[邮箱], USERPRINCIPALNAME())</span></span></code></pre>
+<h2 id="四个必测点">四个必测点</h2>
+<table>
+<thead>
+<tr>
+<th>测什么</th>
+<th>怎么测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主角色的过滤生效吗</td>
+<td>「以角色查看」+ 测试邮箱</td>
+</tr>
+<tr>
+<td>有没有人能看全部</td>
+<td>用管理员邮箱测：管理员默认绕过 RLS</td>
+</tr>
+<tr>
+<td>汇总数对不对</td>
+<td>单人看的总数 = 全量里属于他的部分</td>
+</tr>
+<tr>
+<td>空白页面</td>
+<td>该区域没数据时，页面是否显示「无数据」而不是报错</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三个坑">三个坑</h2>
+<p><strong>坑一：邮箱大小写/域名不一致</strong></p>
+<p><code>Zhang@Company.com</code> 和 <code>zhang@company.com</code> 可能不匹配。统一转小写：<code>LOWER([负责人邮箱]) = LOWER(USERPRINCIPALNAME())</code></p>
+<p><strong>坑二：关系缺失</strong></p>
+<p>RLS 的过滤是靠关系传到事实表的。区域表和订单表之间没有关系 → 过滤不生效，人人看全量。</p>
+<p><strong>坑三：只给了一个人配</strong></p>
+<p>10 个经理，只加了 2 个 → 其余 8 人打开是空白（不是看到全部，是看到没有）。空白也要提前解释。</p>
+<h2 id="今天就做一次15-分钟">今天就做一次（15 分钟）</h2>
+<ol>
+<li>建一张「区域-邮箱」对照表（三行就够）</li>
+<li>建角色，写 <code>[负责人邮箱] = USERPRINCIPALNAME()</code></li>
+<li>用「以角色查看」模拟两个不同邮箱，看数据是否不同</li>
+</ol>
+<p><strong>能看到两个不同的数，RLS 才算配通。</strong></p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>RLS 是「一行公式 + 一次验证 + 服务端分配」三件事。三件缺一件，安全就是假的。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 37 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/sharing-permissions/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">共享给谁，给到哪一层</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/readme-page/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">报表里要有一页「怎么用」</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="「发个链接」是最容易出事的共享方式"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/sharing-permissions/"><meta property="og:title" content="36 共享给谁，给到哪一层 | Power BI 零基础教程"><meta property="og:description" content="「发个链接」是最容易出事的共享方式"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/sharing-permissions/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="落地"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>36 共享给谁，给到哪一层 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>36 共享给谁，给到哪一层</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 5 · 坑 4 · 难度 进阶 · 更新 2026.12.08</span></p><p class="article-header__summary">「发个链接」是最容易出事的共享方式</p><div class="article-meta"><span>第 36 讲</span><span>落地</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#场景" data-toc-link="场景">场景</a><a class="toc__link" href="#三种共享方式按安全性排" data-toc-link="三种共享方式按安全性排">三种共享方式，按安全性排</a><a class="toc__link" href="#工作区的四个角色" data-toc-link="工作区的四个角色">工作区的四个角色</a><a class="toc__link" href="#行级安全rls让每个人只看自己的" data-toc-link="行级安全rls让每个人只看自己的">行级安全（RLS）：让每个人只看自己的</a><a class="toc__link" href="#三个真实事故" data-toc-link="三个真实事故">三个真实事故</a><a class="toc__link" href="#今天就做一次10-分钟" data-toc-link="今天就做一次10-分钟">今天就做一次（10 分钟）</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>「发个链接」是最容易出事的共享方式。</p>
+</blockquote>
+<h2 id="场景">场景</h2>
+<p>你把报表链接发进群里，第二天发现：<strong>外人也能打开</strong>，还看到了成本数据。</p>
+<p>因为共享链接的默认权限，往往比你以为的宽。</p>
+<h2 id="三种共享方式按安全性排">三种共享方式，按安全性排</h2>
+<h3 id="方式一工作区--应用推荐给团队">方式一：工作区 + 应用（推荐给团队）</h3>
+<p><strong>工作区</strong>是一组人共同维护报表的地方；<strong>应用</strong>是打包好发给读者的成品。</p>
+<p><strong>操作</strong>：</p>
+<ol>
+<li>建工作区（如「销售分析」），把报表发布进去</li>
+<li>工作区 → 创建应用 → 选要包含的报表 → 选择受众</li>
+<li>读者从「应用」进入，看到的是整理好的页面，不是你的编辑界面</li>
+</ol>
+<p><strong>优点</strong>：读者只能看，不能改；权限按受众组统一管理。</p>
+<h3 id="方式二直接共享报表给小范围">方式二：直接共享报表（给小范围）</h3>
+<p>报表右上角 → <strong>共享</strong> → 输入邮箱 → 勾选「允许收件人共享」<strong>务必不勾</strong>。</p>
+<p>默认允许转发，等于你把控制权交出去了。</p>
+<h3 id="方式三发布到-web公开慎用">方式三：发布到 Web（公开，慎用）</h3>
+<p>设置 → 嵌入 → 发布到 Web → 生成公开链接。</p>
+<p><strong>任何人拿到链接都能看，无需登录。</strong> 只适合确实要公开的内容（官网展示、公开数据）。</p>
+<p><strong>含客户名、成本、毛利的报表，绝对不要用这个。</strong></p>
+<h2 id="工作区的四个角色">工作区的四个角色</h2>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>能做什么</th>
+<th>给谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>管理员</td>
+<td>全部权限，可删工作区</td>
+<td>1–2 人</td>
+</tr>
+<tr>
+<td>成员</td>
+<td>建/改报表、发布</td>
+<td>制作者</td>
+</tr>
+<tr>
+<td>参与者</td>
+<td>改内容，不能管权限</td>
+<td>协作同事</td>
+</tr>
+<tr>
+<td>查看者</td>
+<td>只能看</td>
+<td>业务读者</td>
+</tr>
+</tbody>
+</table>
+<p><strong>给读者「查看者」，不要图省事给「成员」。</strong></p>
+<h2 id="行级安全rls让每个人只看自己的">行级安全（RLS）：让每个人只看自己的</h2>
+<p>场景：10 个区域经理共用一份报表，各自只能看自己区域。</p>
+<p><strong>操作（Desktop 里定义角色）</strong>：</p>
+<ol>
+<li>建模 → <strong>管理角色</strong> → 新建角色 <code>区域经理</code></li>
+<li>选表 <code>区域表</code> → 切换 DAX 编辑器 → 输入：</li>
+</ol>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>[区域负责人] = USERPRINCIPALNAME()</span></span></code></pre>
+<ol start="3">
+<li>保存 → <strong>以角色查看</strong> → 验证数据是否只剩自己那行</li>
+</ol>
+<p><strong>操作（服务里分配人）</strong>：数据集 → 安全性 → 选角色 → 添加成员邮箱。</p>
+<p><strong>两个必查点</strong>：</p>
+<ul>
+<li><code>USERPRINCIPALNAME()</code> 返回的是登录邮箱，必须和表里的值<strong>完全一致</strong></li>
+<li>关系要能传过去：区域表 → 订单表 之间必须是有效关系，否则过滤不生效</li>
+</ul>
+<h2 id="三个真实事故">三个真实事故</h2>
+<ol>
+<li><strong>把「允许重新共享」勾上了</strong> → 链接被转发到客户群</li>
+<li><strong>给了「成员」角色</strong> → 对方误改了一版度量值，第二天所有人数字都变了</li>
+<li><strong>RLS 只在 Desktop 测过</strong> → 服务里没分配角色，所有人看到全量</li>
+</ol>
+<h2 id="今天就做一次10-分钟">今天就做一次（10 分钟）</h2>
+<ol>
+<li>打开任意报表的「共享」窗口，确认「允许收件人共享」是关的</li>
+<li>看一个工作区的成员列表，把不该是「成员」的人改成「查看者」</li>
+<li>如果做过 RLS，用「以角色查看」再验一遍</li>
+</ol>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>共享的默认值是「方便」，不是「安全」。每次共享前，问一句：拿到这个链接的人，配看到这些数吗？</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 36 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/publish-refresh/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">从自己电脑，到别人能打开</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/row-level-security/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">一份报表，十个人看十份数据</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

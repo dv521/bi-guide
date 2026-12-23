@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="术语不用全学，六个词够看懂界面"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/six-terms/"><meta property="og:title" content="05 六个词，先记住再做 | Power BI 零基础教程"><meta property="og:description" content="术语不用全学，六个词够看懂界面"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/six-terms/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="认知"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>05 六个词，先记住再做 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>05 六个词，先记住再做</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 入门 · 更新 2026.12.08</span></p><p class="article-header__summary">术语不用全学，六个词够看懂界面</p><div class="article-meta"><span>第 05 讲</span><span>认知</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#1-表table" data-toc-link="1-表table">1. 表（Table）</a><a class="toc__link" href="#2-列column" data-toc-link="2-列column">2. 列（Column）</a><a class="toc__link" href="#3-度量值measure" data-toc-link="3-度量值measure">3. 度量值（Measure）</a><a class="toc__link" href="#4-计算列calculated-column" data-toc-link="4-计算列calculated-column">4. 计算列（Calculated Column）</a><a class="toc__link" href="#5-关系relationship" data-toc-link="5-关系relationship">5. 关系（Relationship）</a><a class="toc__link" href="#6-筛选上下文filter-context" data-toc-link="6-筛选上下文filter-context">6. 筛选上下文（Filter Context）</a><a class="toc__link" href="#一张对照表" data-toc-link="一张对照表">一张对照表</a><a class="toc__link" href="#三个常见误解" data-toc-link="三个常见误解">三个常见误解</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>术语不用全学，但下面六个词不懂，菜单看不懂。</p>
+</blockquote>
+<p>每个词后面配一个操作——看完就能在界面上找到它。</p>
+<h2 id="1-表table">1. 表（Table）</h2>
+<p>一张有列名、一行一条记录的数据。</p>
+<p><strong>在哪儿看</strong>：左侧「数据」视图，点任意表。</p>
+<p><strong>注意</strong>：Power BI 里的一切都从表开始。多个表可以建关系（见第 6 个词）。</p>
+<h2 id="2-列column">2. 列（Column）</h2>
+<p>表里的一竖列，比如 <code>金额</code>、<code>日期</code>。</p>
+<p><strong>在哪儿看</strong>：数据视图里表头；Power Query 里每列顶上。</p>
+<p><strong>关键区分</strong>：列有「数据类型」。<code>金额</code> 是小数，<code>订单号</code> 应该是文本（否则前面的 0 会丢）。</p>
+<h2 id="3-度量值measure">3. 度量值（Measure）</h2>
+<p>一个<strong>算出来的数</strong>，不存进表，出图时才算。</p>
+<p><strong>怎么做</strong>：建模 → 新建度量值 → 输入</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>销售额 = SUM('明细'[金额])</span></span></code></pre>
+<p><strong>特征</strong>：前面有个 <code>fx</code> 图标，拖到图上会随筛选变化。</p>
+<h2 id="4-计算列calculated-column">4. 计算列（Calculated Column）</h2>
+<p>表里新加的一列，<strong>每行都存一个值</strong>。</p>
+<p><strong>怎么做</strong>：数据视图 → 表工具 → 新建列 → 输入 <code>= '明细'[单价] * '明细'[数量]</code></p>
+<p><strong>区别</strong>：度量值是「一个数」，计算列是「一列数」。比率、同比用度量值；要当行标签的分组用计算列。</p>
+<h2 id="5-关系relationship">5. 关系（Relationship）</h2>
+<p>告诉模型「两张表靠哪一列对起来」。</p>
+<p><strong>在哪儿建</strong>：左侧最下面「模型」视图 → 把一个表的 <code>客户ID</code> 拖到另一个表的 <code>客户ID</code>。</p>
+<p><strong>特征</strong>：连线上有一个 <code>1</code> 和一个 <code>*</code>——一是维表，多是事实表。</p>
+<h2 id="6-筛选上下文filter-context">6. 筛选上下文（Filter Context）</h2>
+<p>每个数字都在「某个筛选条件」下算出来。</p>
+<p><strong>在哪儿能看见</strong>：把 <code>区域</code> 拖到图的轴上，每根柱子的数就是「那个区域」的上下文。</p>
+<p><strong>为什么重要</strong>：占比、同比算错，几乎都是上下文没管住（见第 20 篇）。</p>
+<h2 id="一张对照表">一张对照表</h2>
+<table>
+<thead>
+<tr>
+<th>中文</th>
+<th>界面英文</th>
+<th>一句话</th>
+<th>遇到问题先看它</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表</td>
+<td>Table</td>
+<td>数据的容器</td>
+<td>数据在不在</td>
+</tr>
+<tr>
+<td>列</td>
+<td>Column</td>
+<td>一类数据</td>
+<td>类型对不对</td>
+</tr>
+<tr>
+<td>度量值</td>
+<td>Measure</td>
+<td>算出来的一个数</td>
+<td>公式对不对</td>
+</tr>
+<tr>
+<td>计算列</td>
+<td>Calculated Column</td>
+<td>存下来的一列值</td>
+<td>是不是该用度量值</td>
+</tr>
+<tr>
+<td>关系</td>
+<td>Relationship</td>
+<td>表之间怎么连</td>
+<td>数字对不上时</td>
+</tr>
+<tr>
+<td>筛选上下文</td>
+<td>Filter Context</td>
+<td>当前算的是哪一块</td>
+<td>占比/同比对不对</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三个常见误解">三个常见误解</h2>
+<p><strong>「度量值和计算列差不多」</strong> —— 差在存不存。存下来的不随筛选变，算出来的才变。</p>
+<p><strong>「关系随便连就行」</strong> —— 连错方向会让数据安静地少一截（第 17 篇）。</p>
+<p><strong>「上下文是高级话题」</strong> —— 不是。你把任何字段拖到图上，就已经在用它了。</p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>表装数据，列分类型，度量值算数，计算列存值，关系连线，上下文定范围——六个词，够看懂整个界面。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 5 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/seven-steps/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">拿到一张表，先走完这七步</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/troubleshoot-layers/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">卡住了，按这个顺序查</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

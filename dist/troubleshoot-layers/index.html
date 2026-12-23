@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="九成报错跑不出这五个检查点"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/troubleshoot-layers/"><meta property="og:title" content="06 卡住了，按这个顺序查 | Power BI 零基础教程"><meta property="og:description" content="九成报错跑不出这五个检查点"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/troubleshoot-layers/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="认知"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>06 卡住了，按这个顺序查 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>06 卡住了，按这个顺序查</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 5 · 坑 5 · 难度 入门 · 更新 2026.12.08</span></p><p class="article-header__summary">九成报错跑不出这五个检查点</p><div class="article-meta"><span>第 06 讲</span><span>认知</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#用法" data-toc-link="用法">用法</a><a class="toc__link" href="#第-1-层数据进来没有" data-toc-link="第-1-层数据进来没有">第 1 层：数据进来没有</a><a class="toc__link" href="#第-2-层类型对不对" data-toc-link="第-2-层类型对不对">第 2 层：类型对不对</a><a class="toc__link" href="#第-3-层关系对不对" data-toc-link="第-3-层关系对不对">第 3 层：关系对不对</a><a class="toc__link" href="#第-4-层度量值对不对" data-toc-link="第-4-层度量值对不对">第 4 层：度量值对不对</a><a class="toc__link" href="#第-5-层筛选对不对" data-toc-link="第-5-层筛选对不对">第 5 层：筛选对不对</a><a class="toc__link" href="#一分钟速查表" data-toc-link="一分钟速查表">一分钟速查表</a><a class="toc__link" href="#一个通用习惯" data-toc-link="一个通用习惯">一个通用习惯</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>九成的报错，跑不出这五个检查点。</p>
+</blockquote>
+<h2 id="用法">用法</h2>
+<p>遇到问题别乱试。从上往下走，一层一层排除——<strong>每一层都是「先证明它是对的」，再往下走。</strong></p>
+<h2 id="第-1-层数据进来没有">第 1 层：数据进来没有</h2>
+<p><strong>症状</strong>：字段列表里没有那张表，或者行数明显不对。</p>
+<p><strong>查</strong>：</p>
+<ol>
+<li>主页 → 转换数据 → 看右侧「应用的步骤」有没有红色</li>
+<li>看最后一步的行数（左下角「行」计数）</li>
+<li>回 Excel 数一遍总行数，对比</li>
+</ol>
+<p><strong>常见原因</strong>：源文件被移动/改名；筛选被无意中加了一步；合并单元格导致只读到第一行。</p>
+<h2 id="第-2-层类型对不对">第 2 层：类型对不对</h2>
+<p><strong>症状</strong>：求和是 0、日期排不了序、<code>DISTINCTCOUNT</code> 结果偏大。</p>
+<p><strong>查</strong>：</p>
+<ol>
+<li>数据视图 → 选中列 → 看顶部工具条显示的类型</li>
+<li>数值列显示 <code>ABC</code> → 当成文本了</li>
+<li>日期列显示 <code>1.2</code> → 是数字或文本</li>
+</ol>
+<p><strong>常见原因</strong>：Excel 里混了 <code>1,234.00</code> 这种带分隔符的文本；日期是 <code>20240105</code> 这种纯数字。</p>
+<h2 id="第-3-层关系对不对">第 3 层：关系对不对</h2>
+<p><strong>症状</strong>：按维度汇总，总数比 Excel 少；或者某些维度全空。</p>
+<p><strong>查</strong>：</p>
+<ol>
+<li>模型视图 → 看连线上的 <code>1</code> 和 <code>*</code> 在哪边</li>
+<li>点连线 → 看「基数」是「一对多」还是「多对多」</li>
+<li>交叉验证：<code>COUNTROWS('订单')</code> 和按客户分组的合计是否一致</li>
+</ol>
+<p><strong>常见原因</strong>：方向反了；键的类型一边文本一边数字；维表键有重复。</p>
+<h2 id="第-4-层度量值对不对">第 4 层：度量值对不对</h2>
+<p><strong>症状</strong>：单个卡片数对，但放在图里就错。</p>
+<p><strong>查</strong>：</p>
+<ol>
+<li>把度量值单独放一张卡片（无筛选）→ 和手算对比</li>
+<li>再放到按维度分组的表里 → 看合计是否等于卡片</li>
+<li>合计对不上 → 多半用了 <code>SUM</code> 之外的手写聚合，或分母算错</li>
+</ol>
+<p><strong>拆分法</strong>：先算分子、分母各放一张卡片，看哪个偏了。</p>
+<h2 id="第-5-层筛选对不对">第 5 层：筛选对不对</h2>
+<p><strong>症状</strong>：图上是空的，或者数字明显偏小。</p>
+<p><strong>查</strong>：</p>
+<ol>
+<li>右上角「筛选器」面板 → 看有没有多余条件</li>
+<li>页面上有没有切片器在起作用</li>
+<li>图本身的「筛选器」→ 有没有拖进了不该有的字段</li>
+</ol>
+<p><strong>常见原因</strong>：切片器默认选了某一天；图的筛选器里残留了旧条件；关系缺失导致空值。</p>
+<h2 id="一分钟速查表">一分钟速查表</h2>
+<table>
+<thead>
+<tr>
+<th>症状</th>
+<th>先查</th>
+<th>高频原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>字段列表没表</td>
+<td>第 1 层</td>
+<td>文件路径变了、步骤报错</td>
+</tr>
+<tr>
+<td>求和是 0</td>
+<td>第 2 层</td>
+<td>数值被当文本</td>
+</tr>
+<tr>
+<td>汇总偏小</td>
+<td>第 3 层</td>
+<td>关系方向/类型/重复键</td>
+</tr>
+<tr>
+<td>卡片对、图里错</td>
+<td>第 4 层</td>
+<td>上下文、分母口径</td>
+</tr>
+<tr>
+<td>图是空白</td>
+<td>第 5 层</td>
+<td>多余筛选、关系缺失</td>
+</tr>
+</tbody>
+</table>
+<h2 id="一个通用习惯">一个通用习惯</h2>
+<p><strong>改一件事，测一次。</strong></p>
+<p>一次改三处，问题解决了也不知道是哪一处——下次遇到还是不会。</p>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>数据 → 类型 → 关系 → 度量值 → 筛选，五层从上往下查，比乱试快十倍。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 6 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/six-terms/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">六个词，先记住再做</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/merged-cells/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">合并单元格，是数据处理的毒</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="先定义「重复什么」，再谈删"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/dedupe-keys/"><meta property="og:title" content="13 重复行，比你想的难判 | Power BI 零基础教程"><meta property="og:description" content="先定义「重复什么」，再谈删"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/dedupe-keys/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="清洗"><meta property="article:modified_time" content="2026-12-08T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>13 重复行，比你想的难判 | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.Ox9GHpew.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>13 重复行，比你想的难判</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 4 · 坑 3 · 难度 进阶 · 更新 2026.12.08</span></p><p class="article-header__summary">先定义「重复什么」，再谈删</p><div class="article-meta"><span>第 13 讲</span><span>清洗</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#场景" data-toc-link="场景">场景</a><a class="toc__link" href="#三步判断" data-toc-link="三步判断">三步判断</a><a class="toc__link" href="#特别注意删除重复项只保留第一行" data-toc-link="特别注意删除重复项只保留第一行">特别注意：删除重复项只保留第一行</a><a class="toc__link" href="#主键重复的三种常见原因" data-toc-link="主键重复的三种常见原因">主键重复的三种常见原因</a><a class="toc__link" href="#复合主键怎么建" data-toc-link="复合主键怎么建">复合主键怎么建</a><a class="toc__link" href="#今天就做一次5-分钟" data-toc-link="今天就做一次5-分钟">今天就做一次（5 分钟）</a><a class="toc__link" href="#一句话总结" data-toc-link="一句话总结">一句话总结</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><blockquote>
+<p>「重复」要先定义清楚：重复什么，才算重复。</p>
+</blockquote>
+<h2 id="场景">场景</h2>
+<p>订单表 5000 行，你怀疑有重复。删之前先回答一个问题：</p>
+<p><strong>订单号相同就算重复？还是整行完全相同才算？</strong></p>
+<ul>
+<li>订单号相同、金额不同 → 可能是同一单的两条明细，<strong>不能删</strong></li>
+<li>整行完全相同 → 几乎一定是重复录入</li>
+</ul>
+<h2 id="三步判断">三步判断</h2>
+<h3 id="第-1-步先查主键有没有重复">第 1 步：先查「主键有没有重复」</h3>
+<p>主键是唯一标识一行的那一列（订单号、客户编号）。</p>
+<p><strong>操作</strong>：Power Query → 选中 <code>订单号</code> 列 → 转换选项卡 → <strong>统计信息</strong> → 选「非重复值计数」；再用「行计数」对比。</p>
+<ul>
+<li>两个数相等 → 主键唯一，OK</li>
+<li>行计数更大 → 有重复，继续查</li>
+</ul>
+<h3 id="第-2-步看看重复长什么样">第 2 步：看看重复长什么样</h3>
+<p><strong>操作</strong>：选中主键列 → 主页 → <strong>分组依据</strong> → 新列名 <code>出现次数</code>，操作选「对行进行计数」。</p>
+<p>筛出 <code>出现次数 &gt; 1</code> 的行，逐页看——金额一样吗？日期一样吗？</p>
+<h3 id="第-3-步按情况处理">第 3 步：按情况处理</h3>
+<table>
+<thead>
+<tr>
+<th>情况</th>
+<th>怎么做</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整行完全重复</td>
+<td>主页 → 删除行 → <strong>删除重复项</strong>（保留第一行）</td>
+</tr>
+<tr>
+<td>主键重复但明细不同</td>
+<td>不删。这说明主键选错了，真实主键应该是「订单号 + 商品编码」</td>
+</tr>
+<tr>
+<td>主键重复且有新旧两条</td>
+<td>按时间保留最新：先排序再删除重复项，或按「修改时间」筛最大</td>
+</tr>
+</tbody>
+</table>
+<h2 id="特别注意删除重复项只保留第一行">特别注意：删除重复项只保留第一行</h2>
+<p>「删除重复项」会按<strong>当前顺序</strong>保留第一条，其余删除。</p>
+<p>顺序没排过 → 保留哪条全看运气。</p>
+<p>所以删之前先排序：想留最新的，先按日期降序。</p>
+<h2 id="主键重复的三种常见原因">主键重复的三种常见原因</h2>
+<ol>
+<li><strong>订单号带空格</strong>：<code>10001</code> 和 <code>10001 </code> 是两个值。先「修整」再判断</li>
+<li><strong>合并单元格</strong>：Excel 合并后导出，订单号只在第一行有值 → 其余是 null，看起来不重复</li>
+<li><strong>一单多商品</strong>：这是正常结构，主键本来就该是复合键</li>
+</ol>
+<h2 id="复合主键怎么建">复合主键怎么建</h2>
+<p>如果一行是「订单 × 商品」，主键要两列一起：</p>
+<p><strong>操作</strong>：选中 <code>订单号</code> 和 <code>商品编码</code> → 转换 → <strong>合并列</strong> → 分隔符 <code>|</code> → 命名 <code>明细键</code>。</p>
+<p>然后对这个新列查重复。合并列只在 Power Query 里有效，不会影响原表。</p>
+<h2 id="今天就做一次5-分钟">今天就做一次（5 分钟）</h2>
+<ol>
+<li>打开任意一张订单表，用「分组依据」算出 <code>订单号</code> 的出现次数</li>
+<li>筛出次数 &gt; 1 的行，看第一条：是整行重复，还是同单多品？</li>
+<li>写下你的结论——<strong>这一行到底是重复，还是正常明细？</strong></li>
+</ol>
+<h2 id="一句话总结">一句话总结</h2>
+<p><strong>先定义「重复什么」，再谈删。整行重复可以删；主键重复多半是数据结构问题，删了会丢明细。</strong></p>
+<hr>
+<p><em>这是「Power BI 零基础」免费教程的第 13 篇。完整 37 讲的项目实操在课程里，含 23 份练习数据。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><a class="article-nav__item" href="/bi-guide/split-columns/"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">一列塞了两件事，先拆开</span></a><a class="article-nav__item article-nav__item--next" href="/bi-guide/text-cleaning/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">看不见的字符，让两个值不相等</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>

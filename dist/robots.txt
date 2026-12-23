@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dv521.github.io/bi-guide/sitemap.xml
