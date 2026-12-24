@@ -1,10 +1,10 @@
 :root {
-  --color-bg-start: #f1f9fd;
-  --color-bg-end: #dcecf6;
-  --color-ink: #1a1916;
-  --color-muted: #55524b;
-  --color-subtle: #8a857a;
-  --color-accent: #0b7f8c;
+  --color-bg-start: #ffffff;
+  --color-bg-end: #f5f7fa;
+  --color-ink: #1b1f24;
+  --color-muted: #5b6472;
+  --color-subtle: #8b95a3;
+  --color-accent: #1f5fbf;
   --color-accent-ink: #ffffff;
   --color-viz-purple: #5b62c9;
   --color-warning: #b23a45;
