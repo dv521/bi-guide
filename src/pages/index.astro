@@ -41,12 +41,12 @@ const displayTitle = (title: string) => title.replace(/^\d+\s+/, "");
         <span class="catalog__count">先流程，后工具</span>
       </div>
       {
-        [1, 2].map((courseNo) => (
+        [1, 2, 3].map((courseNo) => (
           <>
             <p class="course-head">
               <b>课程 {courseNo}</b>
-              {courseNo === 1 ? "全流程数据分析" : "Power BI 零基础"}
-              <span>{courseNo === 1 ? "讲流程 · 10 篇" : "讲工具 · 40 篇"}</span>
+              {courseNo === 1 ? "全流程数据分析" : courseNo === 2 ? "Power BI 零基础" : "项目 · 案例与报价"}
+              <span>{courseNo === 1 ? "讲流程 · 10 篇" : courseNo === 2 ? "讲工具 · 40 篇" : "可对外 · 2 篇"}</span>
             </p>
             {volumesWithArticles.filter((volume) => volume.course === courseNo).map((volume) => (
           <section class="volume" id={volume.id} aria-labelledby={`${volume.id}-title`}>

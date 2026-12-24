@@ -63,6 +63,15 @@ export const volumes: Volume[] = [
     placeholder: "刷新、发布与交付",
     course: 2,
   },
+  {
+    id: "projects",
+    number: "07",
+    title: "项目",
+    total: 2,
+    description: "一份可以拿去谈客户的样品：诊断报告 + 服务说明与报价。",
+    placeholder: "销售结构诊断报告（样品）",
+    course: 3,
+  },
 ];
 
 export const plannedTotal = volumes.reduce((sum, v) => sum + v.total, 0);

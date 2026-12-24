@@ -1,0 +1,961 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="4 店 6 品批发商，3 年 35 个月：促销让利 212 万、毛利少 127.5 万。"><meta name="robots" content="index, follow"><meta name="generator" content="Astro v7.4.14"><link rel="canonical" href="https://dv521.github.io/bi-guide/case-01-sales-diagnosis/"><meta property="og:title" content="01 销售结构诊断报告（样品） | Power BI 零基础教程"><meta property="og:description" content="4 店 6 品批发商，3 年 35 个月：促销让利 212 万、毛利少 127.5 万。"><meta property="og:type" content="article"><meta property="og:url" content="https://dv521.github.io/bi-guide/case-01-sales-diagnosis/"><meta property="og:site_name" content="Power BI 零基础教程"><meta property="og:locale" content="zh_CN"><meta property="article:section" content="项目"><meta property="article:modified_time" content="2026-12-23T00:00:00+08:00"><meta name="twitter:card" content="summary"><title>01 销售结构诊断报告（样品） | Power BI 零基础教程</title><link rel="stylesheet" href="/bi-guide/_astro/BaseLayout.DvLAp7Lj.css"></head><body data-base="/bi-guide/"><a class="skip-link" href="#main">跳到正文</a><header class="site-header"><div class="page-shell site-header__inner"><a class="brand" href="/bi-guide/" aria-label="Power BI 零基础教程首页"><span class="brand__mark" aria-hidden="true">BI</span><span>零基础</span></a><nav class="primary-nav" aria-label="主导航"><a class="nav-pill" href="/bi-guide/">首页</a><a class="nav-pill" href="/bi-guide/#catalog">教程</a><a class="nav-pill" href="/bi-guide/search/">搜索</a><a class="nav-pill" href="/bi-guide/about/">关于</a></nav><a class="site-logo" href="/bi-guide/" aria-label="网云企航" title="网云企航"><img src="/bi-guide/logo.png" alt="" width="26" height="26" loading="eager"><span class="site-logo__text">网云企航</span></a></div></header><main id="main"><div class="article-main page-shell"><article class="article-shell"><a class="breadcrumb" href="/bi-guide/">← 全部教程</a><header class="article-header"><h1>01 销售结构诊断报告（样品）</h1><p class="dataset-meta" aria-label="数据集信息"><span class="dataset-meta__label">数据集信息</span><span>字段 6 · 坑 3 · 难度 实操 · 更新 2026.12.23</span></p><p class="article-header__summary">4 店 6 品批发商，3 年 35 个月：促销让利 212 万、毛利少 127.5 万。</p><div class="article-meta"><span>第 01 讲</span><span>项目</span></div></header><nav class="toc" aria-label="文章目录"><div class="toc__inner"><span class="toc__label">本篇目录</span><div class="toc__list"><a class="toc__link" href="#摘要" data-toc-link="摘要">摘要</a><a class="toc__link" href="#一分析目的与范围" data-toc-link="一分析目的与范围">一、分析目的与范围</a><a class="toc__link" href="#二数据来源与口径" data-toc-link="二数据来源与口径">二、数据来源与口径</a><a class="toc__link" href="#三数据质量核查" data-toc-link="三数据质量核查">三、数据质量核查</a><a class="toc__link" href="#四总体经营表现" data-toc-link="四总体经营表现">四、总体经营表现</a><a class="toc__link" href="#五结构分析" data-toc-link="五结构分析">五、结构分析</a><a class="toc__link" href="#六促销与折扣" data-toc-link="六促销与折扣">六、促销与折扣</a><a class="toc__link" href="#七问题与风险" data-toc-link="七问题与风险">七、问题与风险</a><a class="toc__link" href="#八结论与行动建议" data-toc-link="八结论与行动建议">八、结论与行动建议</a><a class="toc__link" href="#附录-a指标口径" data-toc-link="附录-a指标口径">附录 A　指标口径</a><a class="toc__link" href="#附录-b待业务确认清单" data-toc-link="附录-b待业务确认清单">附录 B　待业务确认清单</a><a class="toc__link" href="#附录-c复现方法" data-toc-link="附录-c复现方法">附录 C　复现方法</a></div></div></nav><script type="module">var e=Array.from(document.querySelectorAll(`[data-toc-link]`)),t=e.map(e=>document.getElementById(e.dataset.tocLink??``)).filter(e=>!!e);function n(t){for(let n of e){let e=n.dataset.tocLink===t;n.classList.toggle(`is-active`,e),e?n.setAttribute(`aria-current`,`location`):n.removeAttribute(`aria-current`)}}function r(){let e=t[0]?.id;for(let n of t)if(n.getBoundingClientRect().top<=136)e=n.id;else break;e&&n(e)}var i=!1;window.addEventListener(`scroll`,()=>{i||(i=!0,requestAnimationFrame(()=>{r(),i=!1}))},{passive:!0}),r();</script><div class="prose"><p><strong>客户</strong>：某批发商（4 家门店 / 6 个产品 / 7 名业务员，名称已脱敏）　<strong>出具</strong>：网云企航 · 数据分析
+<strong>一句话结论</strong>：收入连续两年下滑，且促销让利 212 万元、毛利反少 127.5 万元。</p>
+<p><strong>数据范围</strong>：2024-01-01 至 2026-11-24，1,000 行销售明细、723 个订单<br>
+<strong>出具日期</strong>：2026-12-13　<strong>用途</strong>：经营复盘（样品，仅作演示）</p>
+<h2 id="摘要">摘要</h2>
+<ol>
+<li><strong>连续两年下滑。</strong> 2024 年 962.0 万元，2025 年 863.6 万元（-10.2%），2026 年 1–11 月 671.5 万元（同期 -11.6%）；月均由 80.2 万元降至 61.0 万元。</li>
+<li><strong>整体毛利率 27.9%</strong>（696.4 万元）。家电家具贡献收入 30.3%、毛利 35.7%，是最赚钱的品类；体育用品收入占 2.1%、毛利占 1.6%，两年均未成气候。</li>
+<li><strong>促销可以用数据评估了，结论是不划算。</strong> 促销期（每年 5/1–7/31）占 22.5% 的明细行、26.8% 的销售额，件单价低 9.8%，毛利率只有 <strong>13.9%</strong>（非促销 33.0%）。让利 212 万元，换来件数 +17.0%、收入 +5.6%，<strong>促销期毛利 93.1 万元，按非促销毛利率本应 220.6 万元，少赚 127.5 万元</strong>。</li>
+<li><strong>促销效力逐年衰减。</strong> 2024 年促销月均 95.4 万元（非促销 75.1 万元），2025 年促销月均 62.4 万元（非促销 75.4 万元，<strong>促销已经不如不打折</strong>），2026 年 65.9 万元（非促销 58.6 万元）。</li>
+<li><strong>门店与人员两极。</strong> 四分店达成 141.6%、三分店 119.0%、二分店 99.2%、一分店 40.2%；人员从冯七 149.4% 到赵六 40.2%、钱九 61.2%。</li>
+<li><strong>客户与渠道。</strong> 194 家客户成交，前 10 家占 38.5%，复购客户 62.9%，户均 3.7 单；A 级客户 7 家占 33.5% 销售额，2026 年新客 21 家仅占 3.4%；直营 37.5%、经销 35.4%、线上 27.1%；退货 28 行、1,422 件、金额 49.8 万元（占 2.0%），家电家具退货率最高（3.0%）。</li>
+</ol>
+<p><strong>首要建议</strong>：停掉「全品类、长周期、深折扣」的促销方式（一年 3 个月、折扣低至 0.65），改成「高毛利品类 + 短周期（4 周）+ 限量」；同时查一分店和赵六、钱九的单笔结构。</p>
+<h2 id="一分析目的与范围">一、分析目的与范围</h2>
+<p><strong>目的</strong>：回答四个经营问题——收入为什么在掉、靠什么撑着、哪里在漏、下一步动谁。</p>
+<p><strong>范围</strong>：4 家门店、6 个产品、7 名业务员、5 个城市、3 个大区、194 家成交客户；时间 2024 年 1 月—2026 年 11 月（35 个月），覆盖 2024–2026 三轮促销。</p>
+<p><strong>不在范围</strong>：费用与净利（无费用数据）；库存与供应链（无库存数据）。</p>
+<h2 id="二数据来源与口径">二、数据来源与口径</h2>
+<table>
+<thead>
+<tr>
+<th>数据表</th>
+<th>内容</th>
+<th>行数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>销售数据</td>
+<td>订单、日期、门店、业务员、区域、城市、产品、促销、数量、金额、成本、客户、渠道、退货</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td>店铺销售计划</td>
+<td>4 家店年度计划（合计 2,500 万元）</td>
+<td>4</td>
+</tr>
+<tr>
+<td>业务人员销售计划</td>
+<td>7 人计划（合计 2,500 万元，与门店计划一致）</td>
+<td>7</td>
+</tr>
+<tr>
+<td>产品信息</td>
+<td>6 个品名、编码、单价（牌价）</td>
+<td>6</td>
+</tr>
+<tr>
+<td>促销信息</td>
+<td>18 条：3 轮次 × 6 产品 × 3 年，含<strong>开始日期、结束日期</strong></td>
+<td>18</td>
+</tr>
+<tr>
+<td>客户信息</td>
+<td>260 家客户：类型、渠道、<strong>所属城市、首次下单日期、累计金额、客户等级</strong></td>
+<td>260</td>
+</tr>
+<tr>
+<td>月度销售计划</td>
+<td>2026 年 12 个月目标（合计 950 万元）</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p>核心口径：<strong>销售额 = 金额合计</strong>；<strong>订单数 = 订单 ID 去重</strong>（平均 1.38 行/单）；<strong>件单价 = 金额 ÷ 数量</strong>；<strong>毛利率 =（金额 − 成本）÷ 金额</strong>，其中成本按<strong>牌价</strong>计（促销只影响收入，不影响成本）；<strong>达成率 = 实际 ÷ 计划</strong>；<strong>同比一律取同期</strong>（2026 年 1–11 月对 2025 年 1–11 月）；<strong>促销期 = 销售日期落在促销起止日期内的记录</strong>；<strong>净销售额 = 金额 − 退货金额</strong>；<strong>城市/区域归客户</strong>（客户维度），门店不承载城市层级，避免门店→城市多对多。</p>
+<h2 id="三数据质量核查">三、数据质量核查</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>核查项</th>
+<th>结果</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1</td>
+<td>金额与单价、折扣一致性</td>
+<td>金额 = 数量 × 牌价 × 折扣，逐行误差 0</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>3.2</td>
+<td>成本口径</td>
+<td>按牌价 ×（1−成本率），毛利率 21.0%–32.9%</td>
+<td>通过；促销期毛利率下降可被正确反映</td>
+</tr>
+<tr>
+<td>3.3</td>
+<td>区域维度</td>
+<td>蒙东 / 蒙中 / 蒙西三个大区，覆盖 5 个城市</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>3.4</td>
+<td>促销时间窗口</td>
+<td>18 个促销 ID（3 轮次 × 6 产品 × 3 年），每年 5/1–7/31</td>
+<td><strong>已补录</strong>，可做促销前/中/后与同比对照</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td>促销对照</td>
+<td>促销 225 行（22.5%）、非促销 775 行（77.5%）</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>3.6</td>
+<td>订单粒度</td>
+<td>723 单、1,000 行，28.9% 的订单含多产品</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>3.6b</td>
+<td>门店层级</td>
+<td>城市/区域改为客户属性（每客户一城市），门店不再映射城市</td>
+<td>通过；消除门店→城市多对多</td>
+</tr>
+<tr>
+<td>3.7</td>
+<td>完整性</td>
+<td>无空值（促销 ID 按业务留空 775 行）；无负数、无零数量</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>3.8</td>
+<td>时间范围</td>
+<td>2024、2025 为整年；2026 截至 11 月</td>
+<td>同比用同期，不用年化</td>
+</tr>
+<tr>
+<td>3.9</td>
+<td>计划一致性</td>
+<td>门店计划 2,500 万 = 人员计划合计 2,500 万</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>3.10</td>
+<td>标识唯一性</td>
+<td>7 名业务员 ID 唯一；客户 ID 唯一；促销 ID 唯一</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>3.11</td>
+<td>退货</td>
+<td><strong>28 行（2.8%）有退货；退货数量 1,422 件、退货金额 49.8 万元（2.0%）</strong>，含整单退与退一半</td>
+<td>通过；可算净销售额与退货率</td>
+</tr>
+</tbody>
+</table>
+<h2 id="四总体经营表现">四、总体经营表现</h2>
+<h3 id="41-规模">4.1 规模</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>销售额</td>
+<td>2,497.1 万元</td>
+</tr>
+<tr>
+<td>销售数量</td>
+<td>83,728 件</td>
+</tr>
+<tr>
+<td>订单数 / 明细行</td>
+<td>723 单 / 1,000 行</td>
+</tr>
+<tr>
+<td>单笔金额（均值 / 中位）</td>
+<td>2.50 万元 / 2.03 万元</td>
+</tr>
+<tr>
+<td>最大单笔</td>
+<td>15.83 万元（2025-06-07 二分店 空气炸锅 280 件）</td>
+</tr>
+<tr>
+<td>毛利额 / 毛利率</td>
+<td>696.4 万元 / 27.9%</td>
+</tr>
+<tr>
+<td>退货金额 / 净销售额</td>
+<td>49.8 万元 / 2,447.0 万元</td>
+</tr>
+</tbody>
+</table>
+<p>单笔均值与中位接近（2.50 万 vs 2.03 万），收入分布均衡，无单笔畸大订单主导。</p>
+<h3 id="42-趋势">4.2 趋势</h3>
+<table>
+<thead>
+<tr>
+<th>年度</th>
+<th>销售额</th>
+<th>月均</th>
+<th>同比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024</td>
+<td>962.0 万元</td>
+<td>80.2 万元</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>863.6 万元</td>
+<td>72.0 万元</td>
+<td>-10.2%</td>
+</tr>
+<tr>
+<td>2026（1–11 月）</td>
+<td>671.5 万元</td>
+<td>61.0 万元</td>
+<td>-11.6%（同期）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>季度高点：2024Q3 288.6 万元、2024Q4 264.4 万元；低点在 2025Q2 155.4 万元；</li>
+<li>月度最高 2024-09 的 135.0 万元，最低 2025-05 的 15.3 万元；</li>
+<li>三年月均 80.2 → 72.0 → 61.0 万元，<strong>逐级下台阶，未见止跌</strong>；</li>
+<li>2026 年月度计划 950 万元，1–11 月计划 860 万元、实际 671.1 万元，<strong>进度达成 78.0%</strong>，缺口 189 万元。</li>
+</ul>
+<h3 id="43-单笔结构">4.3 单笔结构</h3>
+<ul>
+<li>平均每单 1.38 行，连单（多产品）占 28.9%；</li>
+<li>平均每单 116 件，属批量采购；</li>
+<li>最大单笔为促销期空气炸锅，15.83 万元。</li>
+</ul>
+<h2 id="五结构分析">五、结构分析</h2>
+<h3 id="51-品类结构">5.1 品类结构</h3>
+<table>
+<thead>
+<tr>
+<th>品类</th>
+<th>销售额</th>
+<th>占比</th>
+<th>毛利率</th>
+<th>毛利占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>家电家具</td>
+<td>755.3 万元</td>
+<td>30.3%</td>
+<td>32.9%</td>
+<td>35.7%</td>
+</tr>
+<tr>
+<td>办公用品</td>
+<td>468.7 万元</td>
+<td>18.8%</td>
+<td>27.2%</td>
+<td>18.3%</td>
+</tr>
+<tr>
+<td>厨具用品</td>
+<td>454.9 万元</td>
+<td>18.2%</td>
+<td>28.2%</td>
+<td>18.4%</td>
+</tr>
+<tr>
+<td>文化用品</td>
+<td>408.7 万元</td>
+<td>16.4%</td>
+<td>21.0%</td>
+<td>12.3%</td>
+</tr>
+<tr>
+<td>护肤用品</td>
+<td>357.6 万元</td>
+<td>14.3%</td>
+<td>26.6%</td>
+<td>13.6%</td>
+</tr>
+<tr>
+<td>体育用品</td>
+<td>51.5 万元</td>
+<td>2.1%</td>
+<td>21.5%</td>
+<td>1.6%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>收入与毛利结构基本匹配</strong>：家电家具占收入 30.3%、毛利 35.7%，是量价双优的主力；文化用品 21.0% 的毛利率最低但占比 16.4%，属「薄毛利跑量」；体育用品收入、毛利均不足 2.5%，应评估是否保留。</p>
+<h3 id="52-产品集中度">5.2 产品集中度</h3>
+<table>
+<thead>
+<tr>
+<th>产品</th>
+<th>销售额</th>
+<th>占比</th>
+<th>累计</th>
+<th>毛利率</th>
+<th>件单价</th>
+<th>折扣</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数字背投</td>
+<td>755.3 万元</td>
+<td>30.3%</td>
+<td>30.3%</td>
+<td>32.9%</td>
+<td>7,079 元</td>
+<td>0.65</td>
+</tr>
+<tr>
+<td>复打印机</td>
+<td>468.7 万元</td>
+<td>18.8%</td>
+<td>49.1%</td>
+<td>27.2%</td>
+<td>1,508 元</td>
+<td>0.70</td>
+</tr>
+<tr>
+<td>空气炸锅</td>
+<td>454.9 万元</td>
+<td>18.2%</td>
+<td>67.3%</td>
+<td>28.2%</td>
+<td>612 元</td>
+<td>0.90</td>
+</tr>
+<tr>
+<td>珠峰钢笔</td>
+<td>408.7 万元</td>
+<td>16.4%</td>
+<td>83.7%</td>
+<td>21.0%</td>
+<td>126 元</td>
+<td>0.95</td>
+</tr>
+<tr>
+<td>亮肤手霜</td>
+<td>357.6 万元</td>
+<td>14.3%</td>
+<td>98.0%</td>
+<td>26.6%</td>
+<td>94 元</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>比赛篮球</td>
+<td>51.5 万元</td>
+<td>2.1%</td>
+<td>100.0%</td>
+<td>21.5%</td>
+<td>275 元</td>
+<td>0.80</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CR3 = 67.3%</strong>。折扣最深（0.65、0.70）的正是两个大单品——促销让利集中在最能赚钱的产品上，是毛利被侵蚀的直接原因（见 6.4）。</p>
+<h3 id="53-店铺结构">5.3 店铺结构</h3>
+<table>
+<thead>
+<tr>
+<th>店铺</th>
+<th>销售额</th>
+<th>占比</th>
+<th>订单</th>
+<th>单笔均</th>
+<th>计划</th>
+<th>达成率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>二分店</td>
+<td>992.4 万元</td>
+<td>39.7%</td>
+<td>289</td>
+<td>3.43 万元</td>
+<td>1,000 万元</td>
+<td>99.2%</td>
+</tr>
+<tr>
+<td>四分店</td>
+<td>708.1 万元</td>
+<td>28.4%</td>
+<td>136</td>
+<td>5.21 万元</td>
+<td>500 万元</td>
+<td>141.6%</td>
+</tr>
+<tr>
+<td>三分店</td>
+<td>595.0 万元</td>
+<td>23.8%</td>
+<td>144</td>
+<td>4.13 万元</td>
+<td>500 万元</td>
+<td>119.0%</td>
+</tr>
+<tr>
+<td>一分店</td>
+<td>201.1 万元</td>
+<td>8.1%</td>
+<td>154</td>
+<td>1.31 万元</td>
+<td>500 万元</td>
+<td>40.2%</td>
+</tr>
+</tbody>
+</table>
+<p>二分店单量最多（289 单）但单笔最低（3.43 万元）；四分店单笔 5.21 万元、超额 41.6%；<strong>一分店 154 单、单笔 1.31 万元</strong>，属「有单没量」。</p>
+<h3 id="54-区域与城市">5.4 区域与城市</h3>
+<table>
+<thead>
+<tr>
+<th>区域</th>
+<th>销售额</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>蒙东区</td>
+<td>1,191.4 万元</td>
+<td>47.7%</td>
+</tr>
+<tr>
+<td>蒙中区</td>
+<td>969.0 万元</td>
+<td>38.8%</td>
+</tr>
+<tr>
+<td>蒙西区</td>
+<td>336.4 万元</td>
+<td>13.5%</td>
+</tr>
+</tbody>
+</table>
+<p>城市（按客户所在地）：赤峰 969.0 万元、通辽 585.0 万元、兴安盟 379.0 万元、锡林郭勒 336.0 万元、呼伦贝尔 228.0 万元。</p>
+<p>说明：<strong>城市与区域挂在客户维度</strong>（每个客户固定一个城市），门店可以服务多个城市的客户，因此不能做「门店→城市」的层级；若要看门店覆盖，应按 门店 × 客户城市 交叉分析。</p>
+<h3 id="55-人员与计划达成">5.5 人员与计划达成</h3>
+<table>
+<thead>
+<tr>
+<th>业务人员</th>
+<th>门店</th>
+<th>销售额</th>
+<th>订单</th>
+<th>计划</th>
+<th>达成率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>冯七</td>
+<td>四分店</td>
+<td>448.1 万元</td>
+<td>74</td>
+<td>300 万元</td>
+<td>149.4%</td>
+</tr>
+<tr>
+<td>马八</td>
+<td>四分店</td>
+<td>260.1 万元</td>
+<td>62</td>
+<td>200 万元</td>
+<td>130.0%</td>
+</tr>
+<tr>
+<td>王五</td>
+<td>三分店</td>
+<td>595.0 万元</td>
+<td>144</td>
+<td>500 万元</td>
+<td>119.0%</td>
+</tr>
+<tr>
+<td>李四</td>
+<td>二分店</td>
+<td>398.2 万元</td>
+<td>101</td>
+<td>350 万元</td>
+<td>113.8%</td>
+</tr>
+<tr>
+<td>张三</td>
+<td>二分店</td>
+<td>441.3 万元</td>
+<td>117</td>
+<td>400 万元</td>
+<td>110.3%</td>
+</tr>
+<tr>
+<td>钱九</td>
+<td>二分店</td>
+<td>152.9 万元</td>
+<td>71</td>
+<td>250 万元</td>
+<td>61.2%</td>
+</tr>
+<tr>
+<td>赵六</td>
+<td>一分店</td>
+<td>201.1 万元</td>
+<td>154</td>
+<td>500 万元</td>
+<td>40.2%</td>
+</tr>
+</tbody>
+</table>
+<p>钱九、赵六<strong>订单并不少（71、154 单）</strong>，缺的是单笔金额，指向产品结构与客户层级；四分店两人均超额，说明超额是团队性的，可复制。</p>
+<h3 id="56-客户与渠道">5.6 客户与渠道</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成交客户数（库内 260 家）</td>
+<td>194 家</td>
+</tr>
+<tr>
+<td>前 10 大客户占比</td>
+<td>38.5%</td>
+</tr>
+<tr>
+<td>复购客户占比</td>
+<td>62.9%</td>
+</tr>
+<tr>
+<td>户均订单数</td>
+<td>3.7 单</td>
+</tr>
+<tr>
+<td>企业客户金额占比</td>
+<td>61.8%</td>
+</tr>
+<tr>
+<td>A 级客户（7 家）金额占比</td>
+<td>33.5%</td>
+</tr>
+<tr>
+<td>2026 年新客（21 家）金额占比</td>
+<td>3.4%</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>渠道</th>
+<th>销售额</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直营</td>
+<td>935.6 万元</td>
+<td>37.5%</td>
+</tr>
+<tr>
+<td>经销</td>
+<td>883.0 万元</td>
+<td>35.4%</td>
+</tr>
+<tr>
+<td>线上</td>
+<td>676.7 万元</td>
+<td>27.1%</td>
+</tr>
+</tbody>
+</table>
+<p>客户等级：A 级 7 家（33.5%）、B 级 52 家（42.3%）、C 级 201 家（24.2%）；客户集中度中高（前 10 家近四成）；66 家客户（260−194）期内无成交，存在沉睡客户盘；2026 年新客仅 21 家、贡献 3.4%，新客获取偏弱。</p>
+<h2 id="六促销与折扣">六、促销与折扣</h2>
+<p><strong>促销安排</strong>：3 轮次（C001/C002/C003）× 6 个产品 × 3 年，共 18 个促销 ID，<strong>每年 5 月 1 日—7 月 31 日</strong>，折扣 0.65–0.95。</p>
+<h3 id="61-促销期-vs-非促销期">6.1 促销期 vs 非促销期</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>促销期（9 个月）</th>
+<th>非促销期（26 个月）</th>
+<th>差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>明细行 / 金额占比</td>
+<td>225 行 / 26.8%</td>
+<td>775 行 / 73.2%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>件单价</td>
+<td>276.8 元</td>
+<td>306.9 元</td>
+<td><strong>-9.8%</strong></td>
+</tr>
+<tr>
+<td>毛利率</td>
+<td><strong>13.9%</strong></td>
+<td>33.0%</td>
+<td><strong>-19.1 个百分点</strong></td>
+</tr>
+<tr>
+<td>月均金额</td>
+<td>74.2 万元</td>
+<td>70.3 万元</td>
+<td>+5.6%</td>
+</tr>
+<tr>
+<td>月均件数</td>
+<td>2,682 件</td>
+<td>2,292 件</td>
+<td><strong>+17.0%</strong></td>
+</tr>
+<tr>
+<td>月均毛利</td>
+<td>10.3 万元</td>
+<td>23.2 万元</td>
+<td><strong>-55.6%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>读法：促销确实拉动了件数（+17.0%）和收入（+5.6%），但毛利率从 33.0% 砍到 13.9%，<strong>每多卖的件数是用毛利买的</strong>。</p>
+<h3 id="62-让利与增量测算">6.2 让利与增量测算</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>促销期按牌价应收</td>
+<td>880.4 万元</td>
+</tr>
+<tr>
+<td>促销期实收</td>
+<td>668.3 万元</td>
+</tr>
+<tr>
+<td><strong>让利（少收）</strong></td>
+<td><strong>212.1 万元（24.1%）</strong></td>
+</tr>
+<tr>
+<td>促销期实际毛利</td>
+<td>93.1 万元</td>
+</tr>
+<tr>
+<td>按非促销毛利率（33.0%）应得毛利</td>
+<td>220.6 万元</td>
+</tr>
+<tr>
+<td><strong>毛利净损失</strong></td>
+<td><strong>127.5 万元</strong></td>
+</tr>
+</tbody>
+</table>
+<p>即：<strong>花 212 万元让利，换来 17.0% 的件数增长，毛利反而少 127.5 万元</strong>。</p>
+<h3 id="63-分年度促销效果">6.3 分年度促销效果</h3>
+<table>
+<thead>
+<tr>
+<th>年度</th>
+<th>促销月均</th>
+<th>非促销月均</th>
+<th>促销件数/月</th>
+<th>毛利率（促 / 非）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2024</td>
+<td>95.4 万元</td>
+<td>75.1 万元</td>
+<td>3,125</td>
+<td>13.1% / 33.2%</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>62.4 万元</td>
+<td>75.4 万元</td>
+<td>2,047</td>
+<td>14.4% / 33.2%</td>
+</tr>
+<tr>
+<td>2026（1–11）</td>
+<td>65.9 万元</td>
+<td>58.6 万元</td>
+<td>2,875</td>
+<td>14.6% / 32.4%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2025 年促销月均（62.4 万元）已经低于非促销月均（75.4 万元）</strong>——促销失效；2026 年金额略超（65.9 vs 58.6），但毛利率仍只有 14.6%，属「赔本赚吆喝」。</p>
+<h3 id="64-折扣与毛利结构">6.4 折扣与毛利结构</h3>
+<table>
+<thead>
+<tr>
+<th>产品</th>
+<th>折扣</th>
+<th>平时毛利率</th>
+<th>促销期毛利率</th>
+<th>促销期销售额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数字背投</td>
+<td>0.65</td>
+<td>42.0%（牌价口径）</td>
+<td>10.8%</td>
+<td>220.0 万元</td>
+</tr>
+<tr>
+<td>复打印机</td>
+<td>0.70</td>
+<td>35.0%</td>
+<td>7.1%</td>
+<td>131.0 万元</td>
+</tr>
+<tr>
+<td>比赛篮球</td>
+<td>0.80</td>
+<td>25.0%</td>
+<td>6.3%</td>
+<td>10.0 万元</td>
+</tr>
+<tr>
+<td>亮肤手霜</td>
+<td>0.85</td>
+<td>30.0%</td>
+<td>17.6%</td>
+<td>99.0 万元</td>
+</tr>
+<tr>
+<td>空气炸锅</td>
+<td>0.90</td>
+<td>30.0%</td>
+<td>22.2%</td>
+<td>105.0 万元</td>
+</tr>
+<tr>
+<td>珠峰钢笔</td>
+<td>0.95</td>
+<td>22.0%</td>
+<td>17.9%</td>
+<td>104.0 万元</td>
+</tr>
+</tbody>
+</table>
+<p><strong>折扣越深、毛利越薄</strong>：复打印机促销期毛利率仅 7.1%，数字背投 10.8%。促销季 32.9% 的促销销售额来自数字背投。</p>
+<h2 id="七问题与风险">七、问题与风险</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>问题</th>
+<th>证据</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>收入连续两年下滑</td>
+<td>2025 -10.2%，2026 同期 -11.6%；月均 80.2→61.0 万元</td>
+<td>目标缺口继续扩大</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>促销让利不划算</td>
+<td>让利 212.1 万元；毛利少 127.5 万元；促销期毛利率 13.9%</td>
+<td>直接侵蚀利润</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>促销效力衰减</td>
+<td>2025 促销月均 62.4 万元 &lt; 非促销 75.4 万元</td>
+<td>打折已不能换来增量</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>深折扣打在核心单品上</td>
+<td>数字背投 0.65、复打印机 0.70，合计占促销销售额 52.5%</td>
+<td>主力产品毛利被压到 7%–11%</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>门店两极</td>
+<td>一分店达成 40.2%、单笔 1.31 万元；四分店 141.6%</td>
+<td>资源与产出不匹配</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>人员两极</td>
+<td>赵六 40.2%、钱九 61.2%；其余 5 人 110%–149%</td>
+<td>问题可归因到个人</td>
+</tr>
+<tr>
+<td>P7</td>
+<td>客户集中 + 沉睡客户 + 新客弱</td>
+<td>前 10 家 38.5%；66 家无成交；2026 新客仅 3.4%</td>
+<td>大客户流失即冲击整体</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>退货集中在主力品类</td>
+<td>退货 49.8 万元（2.0%）；家电家具 3.0%、厨具 2.1%、文化 2.1%</td>
+<td>主力品类退货即损失毛利</td>
+</tr>
+</tbody>
+</table>
+<h2 id="八结论与行动建议">八、结论与行动建议</h2>
+<table>
+<thead>
+<tr>
+<th>优先级</th>
+<th>动作</th>
+<th>负责方</th>
+<th>目标</th>
+<th>期限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高</td>
+<td>停掉全品类长周期促销：改为「高毛利品类 + 4 周 + 限量」，数字背投/复打印机折扣不低于 0.85</td>
+<td>商品 + 市场</td>
+<td>促销期毛利率 ≥ 22%</td>
+<td>下轮促销前</td>
+</tr>
+<tr>
+<td>高</td>
+<td>一分店单笔 1.31 万元专项：查是客户层级还是产品结构问题</td>
+<td>运营</td>
+<td>单笔提至 2.5 万元以上</td>
+<td>1 个月</td>
+</tr>
+<tr>
+<td>高</td>
+<td>赵六、钱九一对一复盘，重排客户与产品结构</td>
+<td>销售管理</td>
+<td>达成率 ≥ 80%</td>
+<td>1 个月</td>
+</tr>
+<tr>
+<td>中</td>
+<td>促销改按「毛利额增量」考核，而非销售额增量；每轮促销后 2 周出评估</td>
+<td>数据</td>
+<td>建立促销评估表</td>
+<td>1 个季度</td>
+</tr>
+<tr>
+<td>中</td>
+<td>沉睡客户激活 + 新客补位：66 家无成交客户按历史金额排序回访，前 20 家；同时定新客目标</td>
+<td>销售</td>
+<td>激活 ≥ 8 家；新客金额占比升至 8%</td>
+<td>1 个季度</td>
+</tr>
+<tr>
+<td>中</td>
+<td>文化用品（毛利率 21.0%）重检定价或调结构</td>
+<td>商品</td>
+<td>毛利率 +3 个百分点</td>
+<td>2 个季度</td>
+</tr>
+<tr>
+<td>低</td>
+<td>月度经营看板：销售额、单笔、达成率（对比月度计划）、毛利率、促销期毛利率、退货率</td>
+<td>数据</td>
+<td>每月 5 日前更新</td>
+<td>持续</td>
+</tr>
+</tbody>
+</table>
+<h2 id="附录-a指标口径">附录 A　指标口径</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>销售额</td>
+<td>销售数据.金额 合计（未扣退货）</td>
+</tr>
+<tr>
+<td>销量</td>
+<td>销售数据.数量 合计</td>
+</tr>
+<tr>
+<td>订单数</td>
+<td>订单ID 去重计数</td>
+</tr>
+<tr>
+<td>单笔金额</td>
+<td>销售额 ÷ 订单数（均值与中位数同时报告）</td>
+</tr>
+<tr>
+<td>件单价</td>
+<td>金额 ÷ 数量</td>
+</tr>
+<tr>
+<td>毛利率</td>
+<td>（金额 − 成本）÷ 金额；成本按牌价 ×（1−成本率）</td>
+</tr>
+<tr>
+<td>达成率</td>
+<td>实际销售额 ÷ 计划金额</td>
+</tr>
+<tr>
+<td>同比（2026）</td>
+<td>2026 年 1–11 月 ÷ 2025 年 1–11 月 − 1</td>
+</tr>
+<tr>
+<td>促销期</td>
+<td>销售日期落在促销信息.开始日期—结束日期 内的记录</td>
+</tr>
+<tr>
+<td>让利</td>
+<td>Σ 促销行（数量 × 牌价） − Σ 促销行金额</td>
+</tr>
+<tr>
+<td>净销售额</td>
+<td>金额 − 退货金额</td>
+</tr>
+<tr>
+<td>客户等级</td>
+<td>按客户累计金额分档：A ≥ 50 万、B 10–50 万、C &lt; 10 万</td>
+</tr>
+</tbody>
+</table>
+<h2 id="附录-b待业务确认清单">附录 B　待业务确认清单</h2>
+<ol>
+<li>促销为什么定在 5–7 月？是否有淡季去库存的考虑？</li>
+<li>数字背投 0.65 的折扣是成本议价还是竞争所迫？能否收窄到 0.8 以上？</li>
+<li>一分店客单偏低是客户结构还是产品结构问题？</li>
+<li>退货金额是否应冲减销售额？当前口径不冲减。</li>
+<li>66 家无成交客户是流失、季节性还是新开未激活？</li>
+<li>2026 年 1–11 月只完成计划的 78.0%，全年 950 万目标是否调整？</li>
+</ol>
+<h2 id="附录-c复现方法">附录 C　复现方法</h2>
+<p>本报告数字均由 <code>总销售数据_修订版_v4.xlsx</code> 计算：按年、季、月、品类、产品、店铺、区域、城市、业务员、客户、渠道分组汇总；促销期以 <code>销售日期</code> 落在 <code>促销信息.开始日期—结束日期</code> 判定；成本按牌价 ×（1−成本率）；金额与单价一致性逐行校验。生成脚本：<code>脚本/生成_清洗版数据.py</code>。</p>
+<p><em>本报告基于修订版 v3 数据（1,000 行、723 单）；退货以标记披露、未冲减金额；促销以「5–7 月」为窗口，未做同产品跨年对照组设计。数据再次修改后结论需重算。</em></p>
+</div><nav class="article-nav" aria-label="文章翻页"><span class="article-nav__item article-nav__item--empty"><span class="article-nav__eyebrow">← 上一篇</span><span class="article-nav__title">已经是第一篇</span></span><a class="article-nav__item article-nav__item--next" href="/bi-guide/excel-vs-bi/"><span class="article-nav__eyebrow">下一篇 →</span><span class="article-nav__title">Power BI 和 Excel 到底差在哪</span></a></nav><aside class="course-card" aria-label="完整课程"><p class="course-card__meta">完整课程</p><h2>完整 37 讲 + 23 份练习数据</h2><p>免费教程讲清基础和常见问题；完整课程从导入、清洗到建模和报表，按项目顺序练完。</p><a class="button" href="https://dv521.github.io/fabric-book/" target="_blank" rel="noreferrer">看课程</a></aside></article></div></main><footer class="site-footer"><div class="page-shell site-footer__inner"><p>Power BI 零基础 · 一份安静的中文入门教程</p><p>静态页面，无账号，无追踪脚本</p></div></footer></body></html>
