@@ -1028,3 +1028,12 @@ html { scroll-padding-top: 76px; }
   .site-header__inner { gap: 8px; }
   .nav-pill { padding: 4px 6px; font-size: 13px; }
 }
+
+/* 手机端：品牌图标让位，商标（图形＋文字）横排在右侧一行 */
+@media (max-width: 720px) {
+  .brand { display: none; }
+  .site-header__inner { justify-content: space-between; }
+  .primary-nav { flex: 1 1 auto; justify-content: flex-start; gap: 4px; overflow: hidden; }
+  .site-logo { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 6px; margin-left: auto; }
+  .site-logo__text { display: inline-block; }
+}
