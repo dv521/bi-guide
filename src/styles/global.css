@@ -975,3 +975,15 @@ a.article-nav__item:hover {
 .course-head{margin:34px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line,#e6dfd2);font-size:15px;color:#5c5850}
 .course-head b{color:#0b6e7a;margin-right:6px}
 .course-head span{float:right;font-size:13px;color:#8a8477}
+
+/* 配色：深墨蓝头部 + 浅蓝灰底 + 青色强调（2026-12 定） */
+.site-header { background: rgba(18, 32, 43, 0.96); border-bottom-color: rgba(255, 255, 255, 0.1); }
+.site-header .brand,
+.site-header .nav-pill,
+.site-header .site-logo__text { color: #e8f1f7; }
+.site-header .brand__mark { background: #0f9aa8; color: #ffffff; }
+.site-header .site-logo img { filter: brightness(0) invert(1); }
+.hero { max-width: 100%; background: #12202b; color: #ffffff; border-radius: 18px; padding: 28px 24px 30px; }
+.hero h1, .hero h1 span, .hero__copy { color: #ffffff; }
+.hero .eyebrow { color: #7fd3da; }
+.hero__meta { color: rgba(232, 241, 247, 0.75); }
