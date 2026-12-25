@@ -1018,3 +1018,13 @@ html { scroll-padding-top: 76px; }
   .nav-pill { padding: 4px 8px; font-size: 13.5px; white-space: nowrap; }
   .brand { white-space: nowrap; }
 }
+
+/* 手机端：保留商标（图形+「网云企航」文字），压缩其它以保持单行 */
+@media (max-width: 720px) {
+  .site-logo { display: inline-flex; gap: 5px; }
+  .site-logo__text { display: inline; font-size: 12px; color: #e8f1f7; }
+  .site-logo img { width: 20px; height: 20px; filter: brightness(0) invert(1); }
+  .brand > span:not(.brand__mark) { display: none; }
+  .site-header__inner { gap: 8px; }
+  .nav-pill { padding: 4px 6px; font-size: 13px; }
+}
