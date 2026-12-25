@@ -12,8 +12,8 @@
   --surface-strong: rgba(23, 20, 16, 0.06);
   --border: rgba(23, 20, 16, 0.14);
   --hairline: rgba(23, 20, 16, 0.09);
-  --grid-line: rgba(20, 40, 70, 0.045);
-  --color-grid-subtle: rgba(20, 40, 70, 0.03);
+  --grid-line: transparent;
+  --color-grid-subtle: rgba(20, 40, 70, 0.0);
   --shadow-card: 0 10px 26px rgba(28, 22, 14, 0.07);
   --radius-card: 16px;
   --radius-code: 12px;
